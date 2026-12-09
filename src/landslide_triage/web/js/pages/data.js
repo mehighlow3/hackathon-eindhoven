@@ -145,10 +145,11 @@
     return '<div class="card onto"><div class="chart-head"><h3>Ontology: lst: terms aligned with the landslide ontology of Luo et al. (2024)</h3>' +
       '<a class="btn btn-sm" href="' + O.file + '" download>' + icon('download') + 'lst.ttl</a></div>' +
       '<p class="chart-note">OWL ontology v' + esc(O.version) + ': ' + O.classes + ' classes, ' + O.properties + ' properties, ' + fmt.int(O.triples) +
-      ' triples. It defines every lst: term in these graphs under the same IRIs. The triage does not read it, so scores and query results are unchanged.</p>' +
+      ' triples. It defines every lst: term in these graphs under the same IRIs, and every published graph includes it with what its rules infer. The triage does not read it, so scores and query results are unchanged.</p>' +
       '<div class="onto-cols">' + cols + '</div>' +
       '<h4 class="onto-h">Rules the triage applies (paper Table 1)</h4>' + rules +
       '<p class="chart-note">T = triggering factor, I = intrinsic factor (paper Table 1). Each rule is checked against the code by tests/test_ontology.py.</p>' +
+      '<h4 class="onto-h">Reasoning rules run on every published graph</h4><ul class="onto-aligned">' + O.reasoning.map(x => '<li>' + code(x.file) + ' ' + esc(x.does) + '</li>').join('') + '</ul>' +
       '<h4 class="onto-h">Our classes as paper concepts</h4><ul class="onto-aligned">' + aligned + '</ul>' +
       '<p class="chart-note">Source: ' + esc(O.source) + '</p></div>';
   }
@@ -162,7 +163,7 @@
     const r = R.byId[id];
     let h = '<div class="vocab">' + vocab.map(v => '<span><b>' + v[0] + '</b>' + v[1] + '</span>').join('') + '</div>';
     h += '<div class="kpis kpis-3" style="margin-bottom:14px">' + D.scenarios.map(s =>
-      '<div class="kpi"><div class="kpi-label">' + icon(U.SCEN[s.id].icon) + esc(U.SCEN[s.id].label) + '</div><div class="kpi-value">' + fmt.int(L[s.id].triples.shared) + '</div><div class="kpi-sub">RDF triples (' + fmt.int(L[s.id].triples.open) + ' open-only)</div></div>'
+      '<div class="kpi"><div class="kpi-label">' + icon(U.SCEN[s.id].icon) + esc(U.SCEN[s.id].label) + '</div><div class="kpi-value">' + fmt.int(L[s.id].triples.shared) + '</div><div class="kpi-sub">RDF triples (' + fmt.int(L[s.id].triples.open) + ' open-only) · ' + fmt.int(L[s.id].published.shared) + ' in the published file, with ontology and inferences</div></div>'
     ).join('') + '</div>';
     h += ontologyCard();
     if (r) {

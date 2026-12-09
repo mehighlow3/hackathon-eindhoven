@@ -35,13 +35,19 @@ VELOCITY_CLASSES = [
     (5e3, 6, "very rapid", 1.00),        # below 5 m/s
     (math.inf, 7, "extremely rapid", 1.00),
 ]
-# (upper bound of x, inclusive, stage, hazard), Cascini et al. 2022.
+# (upper bound of x, inclusive, stage, hazard). The stage names are the three deformation
+# stages of Luo et al. (2024): initial (slowing, x < 1), uniform (steady, x = 1) and
+# accelerated (x > 1); x within 0.1 below 1 counts as uniform, to absorb reading noise.
+# The hazard boundaries are Cascini et al. (2022), who split acceleration in three; they
+# are kept after the colon and set the hazard exactly as before.
 STAGES = [
-    (1.0, "steady or slowing", 0.0),
-    (2.0, "accelerating", 0.55),
-    (3.0, "failure very probable", 0.80),
-    (math.inf, "failure inevitable", 1.00),
+    (0.9, "initial deformation", 0.0),
+    (1.0, "uniform deformation", 0.0),
+    (2.0, "accelerated deformation", 0.55),
+    (3.0, "accelerated deformation: failure very probable", 0.80),
+    (math.inf, "accelerated deformation: failure inevitable", 1.00),
 ]
+PAPER_STAGES = ("initial deformation", "uniform deformation", "accelerated deformation")
 TREND_WINDOW_DAYS = 60       # readings this recent enter the power-law fit
 MIN_TREND_READINGS = 3
 MAX_READING_AGE_DAYS = 365   # an older latest reading no longer says how the slope moves now
@@ -77,6 +83,11 @@ def trend_exponent(readings: list[tuple[date, float]]) -> float | None:
     if sxx == 0:
         return None
     return round(sum((p[0] - mx) * (p[1] - my) for p in pts) / sxx, 2)
+
+
+def paper_stage(name: str) -> str:
+    """The paper's stage of a STAGES name: the part before any colon ('' for no trend)."""
+    return name.split(":")[0]
 
 
 def stage(x: float | None) -> tuple[str, float]:

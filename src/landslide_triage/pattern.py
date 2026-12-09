@@ -27,7 +27,6 @@ from pathlib import Path
 from .catalog import (
     CATALOG_PATH,
     CATEGORY_LABELS,
-    LARGE_SIZES,
     NON_WEATHER_TRIGGERS,
     SETTING_LABELS,
     TRIGGER_LABELS,
@@ -46,7 +45,10 @@ TRACKED_SETTINGS = (
     "deforested_slope", "retaining_wall", "bluff", "burned_area", "engineered_slope", "above_coast",
 )
 TRACKED_CATEGORIES = ("landslide", "mudslide", "rock_fall", "debris_flow", "complex", "riverbank_collapse")
-TRACKED_SIZES = ("small", "medium", "large_plus")
+# Size classes of Luo et al. (2024): small, medium, large, extra-large. NASA GLC has five;
+# its very_large and catastrophic events (105 of 11,033) are the extra-large class.
+TRACKED_SIZES = ("small", "medium", "large", "extra_large")
+EXTRA_LARGE_SIZES = {"very_large", "catastrophic"}
 TRACKED_CAUSES = (
     "downpour", "rain", "continuous_rain", "tropical_cyclone", "monsoon",
     "snowfall_snowmelt", "flooding", "freeze_thaw",
@@ -106,11 +108,16 @@ def _quantile(vals: list[float], q: float) -> float:
 
 
 def _norm_size(s: str) -> str:
-    if s in LARGE_SIZES:
-        return "large_plus"
-    if s in ("small", "medium"):
+    if s in EXTRA_LARGE_SIZES:
+        return "extra_large"
+    if s in ("small", "medium", "large"):
         return s
     return "unknown"
+
+
+def large_share(size_probs: dict[str, float]) -> float:
+    """Probability of a large or extra-large slide."""
+    return size_probs["large"] + size_probs["extra_large"]
 
 
 def _norm_cat(c: str) -> str:
@@ -282,7 +289,7 @@ def fit_pattern(
         tot_fat = sum(e["fatalities"] for e in grp)
         tot_inj = sum(e["injuries"] for e in grp)
         fatal_rate = round(fatal_ev / max(1, n), 4)
-        large_rate = round(size_probs["large_plus"], 4)
+        large_rate = round(large_share(size_probs), 4)
 
         top_cat = max(cat_probs.items(), key=lambda x: x[1])[0]
         second_cat = sorted(cat_probs.items(), key=lambda x: -x[1])[1][0]
@@ -351,7 +358,7 @@ def fit_pattern(
             "category_probs": cat_probs,
             "size_probs": size_probs,
             "fatal_rate": round(fatal_ev / max(1, n), 4),
-            "large_rate": round(size_probs["large_plus"], 4),
+            "large_rate": round(large_share(size_probs), 4),
             "total_fatalities": tot_fat,
         }
 
@@ -410,7 +417,7 @@ def fit_pattern(
             "settings": SETTING_LABELS,
             "triggers": TRIGGER_LABELS,
             "categories": CATEGORY_LABELS,
-            "sizes": {"small": "Small", "medium": "Medium", "large_plus": "Large / Very large"},
+            "sizes": {"small": "Small", "medium": "Medium", "large": "Large", "extra_large": "Extra-large"},
         },
         "seasonality": {
             "north": [north_months.get(m, 0) for m in range(1, 13)],
@@ -557,13 +564,16 @@ def predict_outcome(
     # Extreme rain or earthquake shifts expected size upward
     if rain_72h_mm >= tp["rain72_p75"] * 1.4 or "earthquake" in extras:
         bump = min(0.18, 0.08 + 0.08 * min(1.0, rain_72h_mm / max(1.0, thr)))
-        lp = min(0.65, size_probs["large_plus"] + bump)
+        big = large_share(size_probs)
+        lp = min(0.65, big + bump)
         rem = max(1e-4, 1.0 - lp)
         sm_tot = max(1e-4, size_probs["small"] + size_probs["medium"])
+        part = size_probs["large"] / big if big > 0 else 1.0
         size_probs = {
             "small": round(size_probs["small"] / sm_tot * rem, 3),
             "medium": round(size_probs["medium"] / sm_tot * rem, 3),
-            "large_plus": round(lp, 3),
+            "large": round(lp * part, 3),
+            "extra_large": round(lp - lp * part, 3),
         }
 
     top_cats = sorted(cat_probs.items(), key=lambda x: -x[1])
@@ -572,7 +582,7 @@ def predict_outcome(
     top_size = max(size_probs.items(), key=lambda x: x[1])[0]
 
     # Expected consequence: fatality risk probability
-    fatal_p = round(min(0.85, 0.55 * tp["fatal_rate"] + 0.45 * cp["fatal_rate"] + 0.15 * size_probs["large_plus"]), 3)
+    fatal_p = round(min(0.85, 0.55 * tp["fatal_rate"] + 0.45 * cp["fatal_rate"] + 0.15 * large_share(size_probs)), 3)
 
     # Plain-language forecast narrative
     t_lbl = tp["label"]

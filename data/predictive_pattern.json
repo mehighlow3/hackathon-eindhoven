@@ -40,8 +40,9 @@
     },
     "size": {
       "small": 0.272,
-      "medium": 0.6439,
-      "large_plus": 0.0841
+      "medium": 0.6438,
+      "large": 0.0738,
+      "extra_large": 0.0104
     },
     "fatal_rate": 0.2213
   },
@@ -226,12 +227,13 @@
         "riverbank_collapse": 0.0006
       },
       "size_probs": {
-        "small": 0.5088,
-        "medium": 0.4506,
-        "large_plus": 0.0406
+        "small": 0.5086,
+        "medium": 0.4504,
+        "large": 0.0384,
+        "extra_large": 0.0026
       },
       "fatal_rate": 0.0403,
-      "large_rate": 0.0406,
+      "large_rate": 0.041,
       "total_fatalities": 464,
       "total_injuries": 404,
       "summary": "Slope above road: 96% weather-driven (led by rainfall), median trigger 46 mm/72 h; reacts primarily with landslide (66%) and mudslide (17%), 4% fatal historically."
@@ -284,12 +286,13 @@
         "riverbank_collapse": 0.0019
       },
       "size_probs": {
-        "small": 0.264,
-        "medium": 0.5299,
-        "large_plus": 0.2062
+        "small": 0.2635,
+        "medium": 0.5288,
+        "large": 0.1827,
+        "extra_large": 0.025
       },
       "fatal_rate": 0.3013,
-      "large_rate": 0.2062,
+      "large_rate": 0.2077,
       "total_fatalities": 4240,
       "total_injuries": 299,
       "summary": "Natural slope: 89% weather-driven (led by intense downpour), median trigger 37 mm/72 h; reacts primarily with landslide (69%) and mudslide (16%), 30% fatal historically."
@@ -342,12 +345,13 @@
         "riverbank_collapse": 0.0111
       },
       "size_probs": {
-        "small": 0.3596,
-        "medium": 0.5843,
-        "large_plus": 0.0562
+        "small": 0.3582,
+        "medium": 0.5821,
+        "large": 0.0485,
+        "extra_large": 0.0112
       },
       "fatal_rate": 0.3447,
-      "large_rate": 0.0562,
+      "large_rate": 0.0597,
       "total_fatalities": 837,
       "total_injuries": 336,
       "summary": "Urban / built-up: 91% weather-driven (led by intense downpour), median trigger 40 mm/72 h; reacts primarily with landslide (74%) and mudslide (20%), 34% fatal historically."
@@ -400,12 +404,13 @@
         "riverbank_collapse": 0.0196
       },
       "size_probs": {
-        "small": 0.4467,
-        "medium": 0.5025,
-        "large_plus": 0.0508
+        "small": 0.4444,
+        "medium": 0.5,
+        "large": 0.0505,
+        "extra_large": 0.0051
       },
       "fatal_rate": 0.0201,
-      "large_rate": 0.0508,
+      "large_rate": 0.0556,
       "total_fatalities": 15,
       "total_injuries": 5,
       "summary": "Slope below road: 96% weather-driven (led by rainfall), median trigger 39 mm/72 h; reacts primarily with landslide (82%) and mudslide (14%), 2% fatal historically."
@@ -458,12 +463,13 @@
         "riverbank_collapse": 0.0064
       },
       "size_probs": {
-        "small": 0.2642,
-        "medium": 0.6164,
-        "large_plus": 0.1195
+        "small": 0.2625,
+        "medium": 0.6125,
+        "large": 0.0938,
+        "extra_large": 0.0312
       },
       "fatal_rate": 0.7389,
-      "large_rate": 0.1195,
+      "large_rate": 0.125,
       "total_fatalities": 1122,
       "total_injuries": 331,
       "summary": "Mine / quarry: 52% weather-driven (led by mining / excavation), median trigger 35 mm/72 h; reacts primarily with landslide (72%) and mudslide (14%), 74% fatal historically."
@@ -516,12 +522,13 @@
         "riverbank_collapse": 0.1806
       },
       "size_probs": {
-        "small": 0.3444,
-        "medium": 0.5099,
-        "large_plus": 0.1457
+        "small": 0.3421,
+        "medium": 0.5066,
+        "large": 0.125,
+        "extra_large": 0.0263
       },
       "fatal_rate": 0.1745,
-      "large_rate": 0.1457,
+      "large_rate": 0.1513,
       "total_fatalities": 672,
       "total_injuries": 682,
       "summary": "Riverbank / valley side: 85% weather-driven (led by intense downpour), median trigger 41 mm/72 h; reacts primarily with landslide (58%) and riverbank collapse (18%), 17% fatal historically."
@@ -574,12 +581,13 @@
         "riverbank_collapse": 0.0169
       },
       "size_probs": {
-        "small": 0.1964,
-        "medium": 0.625,
-        "large_plus": 0.1786
+        "small": 0.193,
+        "medium": 0.614,
+        "large": 0.1579,
+        "extra_large": 0.0351
       },
       "fatal_rate": 0.434,
-      "large_rate": 0.1786,
+      "large_rate": 0.193,
       "total_fatalities": 858,
       "total_injuries": 109,
       "summary": "Deforested slope: 96% weather-driven (led by intense downpour), median trigger 40 mm/72 h; reacts primarily with landslide (66%) and mudslide (22%), 43% fatal historically."
@@ -632,12 +640,13 @@
         "riverbank_collapse": 0.0556
       },
       "size_probs": {
-        "small": 0.6078,
-        "medium": 0.3529,
-        "large_plus": 0.0392
+        "small": 0.5962,
+        "medium": 0.3462,
+        "large": 0.0192,
+        "extra_large": 0.0385
       },
       "fatal_rate": 0.1667,
-      "large_rate": 0.0392,
+      "large_rate": 0.0577,
       "total_fatalities": 37,
       "total_injuries": 72,
       "summary": "Retaining wall / cut: 87% weather-driven (led by intense downpour), median trigger 41 mm/72 h; reacts primarily with landslide (72%) and mudslide (11%), 17% fatal historically."
@@ -690,12 +699,13 @@
         "riverbank_collapse": 0.0189
       },
       "size_probs": {
-        "small": 0.4118,
-        "medium": 0.5686,
-        "large_plus": 0.0196
+        "small": 0.4038,
+        "medium": 0.5577,
+        "large": 0.0192,
+        "extra_large": 0.0192
       },
       "fatal_rate": 0.0833,
-      "large_rate": 0.0196,
+      "large_rate": 0.0384,
       "total_fatalities": 16,
       "total_injuries": 5,
       "summary": "Bluff / cliff: 93% weather-driven (led by rainfall), median trigger 35 mm/72 h; reacts primarily with landslide (57%) and rock fall (23%), 8% fatal historically."
@@ -736,12 +746,13 @@
         "riverbank_collapse": 0.0294
       },
       "size_probs": {
-        "small": 0.4194,
-        "medium": 0.4839,
-        "large_plus": 0.0968
+        "small": 0.4062,
+        "medium": 0.4688,
+        "large": 0.0938,
+        "extra_large": 0.0312
       },
       "fatal_rate": 0.0714,
-      "large_rate": 0.0968,
+      "large_rate": 0.125,
       "total_fatalities": 15,
       "total_injuries": 0,
       "summary": "Wildfire burn scar: 100% weather-driven (led by intense downpour), median trigger 37 mm/72 h; reacts primarily with debris flow (50%) and mudslide (24%), 7% fatal historically."
@@ -794,12 +805,13 @@
         "riverbank_collapse": 0.0357
       },
       "size_probs": {
-        "small": 0.48,
-        "medium": 0.36,
-        "large_plus": 0.16
+        "small": 0.4615,
+        "medium": 0.3462,
+        "large": 0.1538,
+        "extra_large": 0.0385
       },
       "fatal_rate": 0.5,
-      "large_rate": 0.16,
+      "large_rate": 0.1923,
       "total_fatalities": 39,
       "total_injuries": 12,
       "summary": "Engineered slope: 50% weather-driven (led by construction / road cut), median trigger 46 mm/72 h; reacts primarily with landslide (50%) and mudslide (21%), 50% fatal historically."
@@ -852,12 +864,13 @@
         "riverbank_collapse": 0.0385
       },
       "size_probs": {
-        "small": 0.5217,
-        "medium": 0.2174,
-        "large_plus": 0.2609
+        "small": 0.5,
+        "medium": 0.2083,
+        "large": 0.1667,
+        "extra_large": 0.125
       },
       "fatal_rate": 0.1,
-      "large_rate": 0.2609,
+      "large_rate": 0.2917,
       "total_fatalities": 5,
       "total_injuries": 10,
       "summary": "Coastal cliff: 88% weather-driven (led by rainfall), median trigger 41 mm/72 h; reacts primarily with landslide (62%) and mudslide (15%), 10% fatal historically."
@@ -911,11 +924,12 @@
       },
       "size_probs": {
         "small": 0.272,
-        "medium": 0.6439,
-        "large_plus": 0.0841
+        "medium": 0.6438,
+        "large": 0.0738,
+        "extra_large": 0.0104
       },
       "fatal_rate": 0.2213,
-      "large_rate": 0.0841,
+      "large_rate": 0.0842,
       "total_fatalities": 31061,
       "total_injuries": 4029,
       "summary": "All slopes (global baseline): 96% weather-driven (led by intense downpour), median trigger 43 mm/72 h; reacts primarily with landslide (71%) and mudslide (19%), 22% fatal historically."
@@ -941,11 +955,12 @@
       },
       "size_probs": {
         "small": 0.2034,
-        "medium": 0.7064,
-        "large_plus": 0.0902
+        "medium": 0.7062,
+        "large": 0.0799,
+        "extra_large": 0.0105
       },
       "fatal_rate": 0.2412,
-      "large_rate": 0.0902,
+      "large_rate": 0.0904,
       "total_fatalities": 17338
     },
     "rain": {
@@ -966,12 +981,13 @@
         "riverbank_collapse": 0.0027
       },
       "size_probs": {
-        "small": 0.3577,
-        "medium": 0.5745,
-        "large_plus": 0.0678
+        "small": 0.3576,
+        "medium": 0.5743,
+        "large": 0.0596,
+        "extra_large": 0.0085
       },
       "fatal_rate": 0.1979,
-      "large_rate": 0.0678,
+      "large_rate": 0.0681,
       "total_fatalities": 3683
     },
     "continuous_rain": {
@@ -992,12 +1008,13 @@
         "riverbank_collapse": 0.0027
       },
       "size_probs": {
-        "small": 0.3469,
-        "medium": 0.5745,
-        "large_plus": 0.0786
+        "small": 0.3464,
+        "medium": 0.5737,
+        "large": 0.069,
+        "extra_large": 0.0108
       },
       "fatal_rate": 0.2286,
-      "large_rate": 0.0786,
+      "large_rate": 0.0798,
       "total_fatalities": 3572
     },
     "tropical_cyclone": {
@@ -1018,12 +1035,13 @@
         "riverbank_collapse": 0.0053
       },
       "size_probs": {
-        "small": 0.0798,
-        "medium": 0.8121,
-        "large_plus": 0.1082
+        "small": 0.0796,
+        "medium": 0.8106,
+        "large": 0.0903,
+        "extra_large": 0.0195
       },
       "fatal_rate": 0.3779,
-      "large_rate": 0.1082,
+      "large_rate": 0.1098,
       "total_fatalities": 2883
     },
     "monsoon": {
@@ -1044,12 +1062,13 @@
         "riverbank_collapse": 0.0075
       },
       "size_probs": {
-        "small": 0.1615,
-        "medium": 0.7231,
-        "large_plus": 0.1154
+        "small": 0.1603,
+        "medium": 0.7176,
+        "large": 0.0916,
+        "extra_large": 0.0305
       },
       "fatal_rate": 0.4574,
-      "large_rate": 0.1154,
+      "large_rate": 0.1221,
       "total_fatalities": 726
     },
     "snowfall_snowmelt": {
@@ -1070,12 +1089,13 @@
         "riverbank_collapse": 0.0071
       },
       "size_probs": {
-        "small": 0.3507,
-        "medium": 0.4776,
-        "large_plus": 0.1716
+        "small": 0.3481,
+        "medium": 0.4741,
+        "large": 0.1481,
+        "extra_large": 0.0296
       },
       "fatal_rate": 0.1111,
-      "large_rate": 0.1716,
+      "large_rate": 0.1777,
       "total_fatalities": 492
     },
     "flooding": {
@@ -1096,12 +1116,13 @@
         "riverbank_collapse": 0.0617
       },
       "size_probs": {
-        "small": 0.3151,
-        "medium": 0.5205,
-        "large_plus": 0.1644
+        "small": 0.3108,
+        "medium": 0.5135,
+        "large": 0.1622,
+        "extra_large": 0.0135
       },
       "fatal_rate": 0.1333,
-      "large_rate": 0.1644,
+      "large_rate": 0.1757,
       "total_fatalities": 151
     },
     "freeze_thaw": {
@@ -1122,12 +1143,13 @@
         "riverbank_collapse": 0.0213
       },
       "size_probs": {
-        "small": 0.5227,
-        "medium": 0.3636,
-        "large_plus": 0.1136
+        "small": 0.5111,
+        "medium": 0.3556,
+        "large": 0.0667,
+        "extra_large": 0.0667
       },
       "fatal_rate": 0.0732,
-      "large_rate": 0.1136,
+      "large_rate": 0.1334,
       "total_fatalities": 26
     },
     "mining": {
@@ -1148,12 +1170,13 @@
         "riverbank_collapse": 0.0104
       },
       "size_probs": {
-        "small": 0.3053,
-        "medium": 0.6,
-        "large_plus": 0.0947
+        "small": 0.3021,
+        "medium": 0.5938,
+        "large": 0.0729,
+        "extra_large": 0.0312
       },
       "fatal_rate": 0.7849,
-      "large_rate": 0.0947,
+      "large_rate": 0.1041,
       "total_fatalities": 382
     },
     "earthquake": {
@@ -1174,12 +1197,13 @@
         "riverbank_collapse": 0.0211
       },
       "size_probs": {
-        "small": 0.3258,
-        "medium": 0.5281,
-        "large_plus": 0.1461
+        "small": 0.3222,
+        "medium": 0.5222,
+        "large": 0.1333,
+        "extra_large": 0.0222
       },
       "fatal_rate": 0.3034,
-      "large_rate": 0.1461,
+      "large_rate": 0.1555,
       "total_fatalities": 455
     },
     "construction": {
@@ -1200,12 +1224,13 @@
         "riverbank_collapse": 0.0227
       },
       "size_probs": {
-        "small": 0.4167,
-        "medium": 0.5476,
-        "large_plus": 0.0357
+        "small": 0.4118,
+        "medium": 0.5412,
+        "large": 0.0353,
+        "extra_large": 0.0118
       },
       "fatal_rate": 0.5976,
-      "large_rate": 0.0357,
+      "large_rate": 0.0471,
       "total_fatalities": 142
     },
     "dam_embankment_collapse": {
@@ -1226,12 +1251,13 @@
         "riverbank_collapse": 0.1111
       },
       "size_probs": {
-        "small": 0.2667,
-        "medium": 0.4,
-        "large_plus": 0.3333
+        "small": 0.25,
+        "medium": 0.375,
+        "large": 0.1875,
+        "extra_large": 0.1875
       },
       "fatal_rate": 0.4167,
-      "large_rate": 0.3333,
+      "large_rate": 0.375,
       "total_fatalities": 310
     },
     "leaking_pipe": {
@@ -1252,12 +1278,13 @@
         "riverbank_collapse": 0.0625
       },
       "size_probs": {
-        "small": 0.8462,
-        "medium": 0.0769,
-        "large_plus": 0.0769
+        "small": 0.7857,
+        "medium": 0.0714,
+        "large": 0.0714,
+        "extra_large": 0.0714
       },
       "fatal_rate": 0.0,
-      "large_rate": 0.0769,
+      "large_rate": 0.1428,
       "total_fatalities": 0
     },
     "no_apparent_trigger": {
@@ -1278,12 +1305,13 @@
         "riverbank_collapse": 0.02
       },
       "size_probs": {
-        "small": 0.5106,
-        "medium": 0.3404,
-        "large_plus": 0.1489
+        "small": 0.5,
+        "medium": 0.3333,
+        "large": 0.125,
+        "extra_large": 0.0417
       },
       "fatal_rate": 0.1591,
-      "large_rate": 0.1489,
+      "large_rate": 0.1667,
       "total_fatalities": 10
     }
   },
@@ -1404,7 +1432,8 @@
     "sizes": {
       "small": "Small",
       "medium": "Medium",
-      "large_plus": "Large / Very large"
+      "large": "Large",
+      "extra_large": "Extra-large"
     }
   },
   "seasonality": {

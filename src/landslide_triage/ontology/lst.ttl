@@ -27,7 +27,7 @@
 
 <https://example.org/landslide-triage/def>
     a owl:Ontology ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
     dct:title "Landslide triage ontology (lst:)" ;
     rdfs:comment "Terms of the landslide early-warning triage graphs, aligned with the tripartite landslide knowledge framework of Luo et al. (2024). External vocabularies (GeoSPARQL, SOSA, PROV-O, ODRL) are referenced, not imported, so the file loads offline." ;
     dct:source lst:Luo2024 ;
@@ -44,6 +44,11 @@ lst:Luo2024
 # ---------------------------------------------------------------------------
 # Annotation properties
 # ---------------------------------------------------------------------------
+
+lst:evidenceKind
+    a owl:AnnotationProperty ;
+    rdfs:label "evidence kind" ;
+    rdfs:comment "The evidence kind (the lst:kind of a prov:Derivation: zone, rainfall, movement, landslide, inspection) under which a triage result reports this factor. Used by rules/considered_factors.rq." .
 
 lst:expressesFactor
     a owl:AnnotationProperty ;
@@ -97,8 +102,14 @@ lst:MovementType
 lst:LandslideScale
     a owl:Class ; rdfs:subClassOf lst:BasicInformation ;
     rdfs:label "Landslide scale" ;
-    rdfs:comment "Size classes. The paper uses extra-large, large, medium and small; the triage uses small, medium and large_plus (see lst:SizeCode)." ;
+    rdfs:comment "Size classes of the paper: small, medium, large and extra-large. The paper defines them by volume; NASA GLC sizes are reported qualitatively, so the alignment is by name. NASA very_large and catastrophic events form the extra-large class." ;
     dct:source lst:Luo2024 .
+
+lst:SmallLandslide      a owl:NamedIndividual, lst:LandslideScale ; rdfs:label "Small" ;       skos:notation "small" .
+lst:MediumLandslide     a owl:NamedIndividual, lst:LandslideScale ; rdfs:label "Medium" ;      skos:notation "medium" .
+lst:LargeLandslide      a owl:NamedIndividual, lst:LandslideScale ; rdfs:label "Large" ;       skos:notation "large" .
+lst:ExtraLargeLandslide a owl:NamedIndividual, lst:LandslideScale ; rdfs:label "Extra-large" ; skos:notation "extra_large" ;
+    rdfs:comment "NASA GLC very_large and catastrophic." .
 
 lst:VelocityClass
     a owl:Class ; rdfs:subClassOf lst:BasicInformation ;
@@ -154,7 +165,23 @@ lst:PhysicalParameter
 lst:DeformationStage
     a owl:Class ; rdfs:subClassOf lst:DeformationMechanism ;
     rdfs:label "Deformation stage" ;
-    rdfs:comment "The paper names three stages: initial, uniform and accelerated deformation (paper 4.1). movement.py uses the Cascini et al. (2022) stages instead; they are not mapped one to one yet." ;
+    rdfs:comment "The paper's three stages of deformation (paper 4.1). movement.py reads them from the power-law exponent x of displacement over time: initial below 0.9, uniform from 0.9 to 1, accelerated above 1." ;
+    dct:source lst:Luo2024 .
+
+lst:InitialDeformation
+    a owl:NamedIndividual, lst:DeformationStage ;
+    rdfs:label "Initial deformation" ; skos:notation "initial deformation" ;
+    rdfs:comment "Movement slowing down (x < 0.9)." ; dct:source lst:Luo2024 .
+
+lst:UniformDeformation
+    a owl:NamedIndividual, lst:DeformationStage ;
+    rdfs:label "Uniform deformation" ; skos:notation "uniform deformation" ;
+    rdfs:comment "Steady movement (0.9 <= x <= 1)." ; dct:source lst:Luo2024 .
+
+lst:AcceleratedDeformation
+    a owl:NamedIndividual, lst:DeformationStage ;
+    rdfs:label "Accelerated deformation" ; skos:notation "accelerated deformation" ;
+    rdfs:comment "Movement speeding up (x > 1). movement.py keeps the Cascini et al. (2022) sub-levels for the hazard: x up to 2, up to 3, above 3." ;
     dct:source lst:Luo2024 .
 
 lst:DeformationSign
@@ -212,6 +239,63 @@ lst:negativelyInhibits
 # Each rule below is a rule triage.py, movement.py or pattern.py already
 # applies; tests/test_ontology.py checks its direction against that code.
 
+lst:HazardGrade
+    a owl:Class ; rdfs:subClassOf lst:BasicInformation ;
+    rdfs:label "Hazard grade" ; skos:altLabel "gradation of hazard level" ;
+    rdfs:comment "The paper's five hazard levels, 0.2 wide (Table 3). A grade holds hazards above lst:gradeLowerBound up to and including lst:gradeUpperBound; rules/hazard_grade.rq assigns them. They sit next to the triage class (RED/AMBER/GREEN) and do not change it." ;
+    dct:source lst:Luo2024 .
+
+lst:gradeLowerBound a owl:DatatypeProperty ; rdfs:label "grade lower bound (exclusive)" ; rdfs:domain lst:HazardGrade ; rdfs:range xsd:decimal .
+lst:gradeUpperBound a owl:DatatypeProperty ; rdfs:label "grade upper bound (inclusive)" ; rdfs:domain lst:HazardGrade ; rdfs:range xsd:decimal .
+
+lst:ExtremelyLowHazard
+    a owl:NamedIndividual, lst:HazardGrade ;
+    rdfs:label "Extremely low hazard" ; skos:notation "extremely_low" ;
+    rdfs:comment "Essentially stable; no disaster conditions for now." ;
+    lst:gradeLowerBound 0.0 ; lst:gradeUpperBound 0.2 .
+
+lst:LowHazard
+    a owl:NamedIndividual, lst:HazardGrade ;
+    rdfs:label "Low hazard" ; skos:notation "low" ;
+    rdfs:comment "Local creep may occur; no disaster or significant harm for now." ;
+    lst:gradeLowerBound 0.2 ; lst:gradeUpperBound 0.4 .
+
+lst:ModerateHazard
+    a owl:NamedIndividual, lst:HazardGrade ;
+    rdfs:label "Moderate hazard" ; skos:notation "moderate" ;
+    rdfs:comment "Initial phase of destruction; small disasters, easily managed." ;
+    lst:gradeLowerBound 0.4 ; lst:gradeUpperBound 0.6 .
+
+lst:HighHazard
+    a owl:NamedIndividual, lst:HazardGrade ;
+    rdfs:label "High hazard" ; skos:notation "high" ;
+    rdfs:comment "Internal deterioration developing; can cause major disasters, manageable." ;
+    lst:gradeLowerBound 0.6 ; lst:gradeUpperBound 0.8 .
+
+lst:ExtremelyHighHazard
+    a owl:NamedIndividual, lst:HazardGrade ;
+    rdfs:label "Extremely high hazard" ; skos:notation "extremely_high" ;
+    rdfs:comment "Imminent sliding or accelerating destruction; enormous harm, very hard to manage." ;
+    lst:gradeLowerBound 0.8 ; lst:gradeUpperBound 1.0 .
+
+lst:hazardGrade
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "hazard grade" ;
+    rdfs:comment "Inferred by rules/hazard_grade.rq from lst:hazard; present in the published graphs." ;
+    rdfs:domain lst:HazardAssessment ; rdfs:range lst:HazardGrade .
+
+lst:deformationStage
+    a owl:ObjectProperty ;
+    rdfs:label "deformation stage" ;
+    rdfs:comment "The stage a compartment is in on the scenario date, from its measured movement." ;
+    rdfs:domain lst:SlopeCompartment ; rdfs:range lst:DeformationStage .
+
+lst:considersFactor
+    a owl:ObjectProperty ;
+    rdfs:label "considers factor" ;
+    rdfs:comment "The result was derived from evidence on this factor. Inferred by rules/considered_factors.rq." ;
+    rdfs:domain lst:HazardAssessment ; rdfs:range lst:Factor .
+
 lst:LandslideHazard
     a owl:NamedIndividual, lst:LandslideConcept ;
     rdfs:label "Landslide hazard degree" ;
@@ -221,20 +305,23 @@ lst:LandslideHazard
 lst:Rain72h
     a owl:NamedIndividual, sosa:ObservableProperty, lst:RoleOfWater, lst:TriggeringFactor ;
     rdfs:label "Rainfall in 72 h" ;
+    lst:evidenceKind "rainfall" ;
     rdfs:comment "triage.zone_hazard: the trigger term rises with rain up to RAIN_THRESHOLD_MM." ;
     lst:positivelyPromotes lst:LandslideHazard .
 
 lst:AntecedentRain14d
     a owl:NamedIndividual, lst:RoleOfWater, lst:TriggeringFactor ;
     rdfs:label "Antecedent rainfall over 14 days" ;
+    lst:evidenceKind "rainfall" ;
     rdfs:comment "pattern.py: the ant14 relative-risk curve rises with prior rain." ;
     lst:positivelyPromotes lst:LandslideHazard .
 
 lst:DroughtBeforeStorm
     a owl:NamedIndividual, lst:RoleOfWater, lst:TriggeringFactor ;
     rdfs:label "Dry spell before a storm" ;
-    rdfs:comment "triage.DROUGHT_AMPLIFIER: a storm after DROUGHT_DAYS dry days lifts the trigger." ;
-    lst:positivelyPromotes lst:LandslideHazard .
+    rdfs:comment "triage.DROUGHT_AMPLIFIER lifts the trigger for a storm after DROUGHT_DAYS dry days, but at Brienz dry spells slow the slope (docs/Case studies.md). The direction depends on the site, so the rule is Influence." ;
+    lst:evidenceKind "rainfall" ;
+    lst:influences lst:LandslideHazard .
 
 lst:Snowmelt
     a owl:NamedIndividual, lst:RoleOfWater, lst:TriggeringFactor ;
@@ -262,12 +349,14 @@ lst:Construction
 lst:BlockedDrainage
     a owl:NamedIndividual, lst:RoleOfWater, lst:IntrinsicFactor ;
     rdfs:label "Blocked drainage" ;
+    lst:evidenceKind "inspection" ;
     rdfs:comment "triage.DRAINAGE_BONUS, from operator inspections." ;
     lst:positivelyPromotes lst:LandslideHazard .
 
 lst:Susceptibility
     a owl:NamedIndividual, lst:IntrinsicFactor ;
     rdfs:label "Susceptibility class" ;
+    lst:evidenceKind "zone" ;
     rdfs:comment "Composite intrinsic factor from the susceptibility map (ELSUS-style class 1-5); triage.zone_hazard maps class 1 to 0.1 and class 5 to 1.0." ;
     lst:positivelyPromotes lst:LandslideHazard .
 
@@ -279,6 +368,7 @@ lst:SlopeGradient
 lst:TerrainSetting
     a owl:NamedIndividual, lst:GeomorphologicalFeature, lst:IntrinsicFactor ;
     rdfs:label "Terrain setting" ;
+    lst:evidenceKind "zone" ;
     rdfs:comment "pattern.py: the setting changes the predicted outcome and relative risk, up or down by setting, so the rule is Influence." ;
     lst:influences lst:LandslideHazard .
 
@@ -313,24 +403,28 @@ lst:DepthToBedrock
 lst:TensionCracks
     a owl:NamedIndividual, lst:DeformationSign, lst:IntrinsicFactor ;
     rdfs:label "Tension cracks" ;
+    lst:evidenceKind "inspection" ;
     rdfs:comment "triage.CRACKS_BONUS, from operator inspections." ;
     lst:positivelyPromotes lst:LandslideHazard .
 
 lst:VelocityMPerDay
     a owl:NamedIndividual, sosa:ObservableProperty, lst:VelocityClass, lst:Factor ;
     rdfs:label "Slope velocity (m/day)" ;
+    lst:evidenceKind "movement" ;
     rdfs:comment "movement.VELOCITY_CLASSES: hazard rises with the Cruden & Varnes class." ;
     lst:positivelyPromotes lst:LandslideHazard .
 
 lst:MovementAcceleration
     a owl:NamedIndividual, lst:DeformationStage, lst:Factor ;
     rdfs:label "Acceleration of movement" ;
+    lst:evidenceKind "movement" ;
     rdfs:comment "movement.STAGES: hazard rises with the power-law exponent x (Cascini et al. 2022)." ;
     lst:positivelyPromotes lst:LandslideHazard .
 
 lst:PastLandslideNearby
     a owl:NamedIndividual, lst:IntrinsicFactor ;
     rdfs:label "Past landslide nearby" ;
+    lst:evidenceKind "landslide" ;
     rdfs:comment "triage.HISTORY_BONUS for catalogued events within HISTORY_RADIUS_KM." ;
     lst:positivelyPromotes lst:LandslideHazard .
 
@@ -442,7 +536,7 @@ lst:TriageClassCode
 lst:SizeCode
     a rdfs:Datatype ;
     rdfs:label "Predicted size code" ;
-    owl:equivalentClass [ a rdfs:Datatype ; owl:oneOf ( "small" "medium" "large_plus" ) ] .
+    owl:equivalentClass [ a rdfs:Datatype ; owl:oneOf ( "small" "medium" "large" "extra_large" ) ] .
 
 lst:CategoryCode
     a rdfs:Datatype ;

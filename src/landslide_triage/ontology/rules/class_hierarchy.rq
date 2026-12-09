@@ -1,0 +1,14 @@
+# Types everything with the superclasses of its lst: classes, as an OWL reasoner would.
+# Class entailment (rdfs9), as a reasoner would infer it: anything typed with an lst: class
+# is also typed with that class's superclasses, so a plain "?x a lst:ElementAtRisk" finds
+# every road, bridge, railway, settlement and building.
+PREFIX lst:  <https://example.org/landslide-triage/def#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT { ?x a ?super }
+WHERE {
+  ?x a ?cls .
+  FILTER (STRSTARTS(STR(?cls), STR(lst:)))
+  ?cls rdfs:subClassOf+ ?super .
+  FILTER (isIRI(?super))
+}

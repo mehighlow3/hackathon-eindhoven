@@ -216,8 +216,15 @@ def build_graph(
     return g
 
 
+STAGE_TERMS = {
+    "initial deformation": LST.InitialDeformation,
+    "uniform deformation": LST.UniformDeformation,
+    "accelerated deformation": LST.AcceleratedDeformation,
+}
+
+
 def _add_movement(g: Graph, data: DataBundle, scenario_id: str) -> None:
-    from .movement import scenario_date
+    from .movement import compartment_state, paper_stage, scenario_date
     on = scenario_date(data, scenario_id)
     if on is None:
         return
@@ -226,6 +233,9 @@ def _add_movement(g: Graph, data: DataBundle, scenario_id: str) -> None:
         g.add((n, RDF.type, LST.SlopeCompartment))
         g.add((n, RDFS.label, Literal(c["name"])))
         g.add((n, PROV.wasDerivedFrom, ID["dataset/compartments"]))
+        state = compartment_state(data, c["compartment_id"], on)
+        if state and state["stage"]:
+            g.add((n, LST.deformationStage, STAGE_TERMS[paper_stage(state["stage"])]))
         for z in data.zones:
             if c["compartment_id"] in z.get("compartments", []):
                 g.add((n, LST.reaches, ID[f"zones/{z['zone_id']}"]))

@@ -576,6 +576,7 @@ details.more > .p-sec { border-top: 0; padding-top: 0; }
 .vocab b { font-size: 13.5px; color: var(--ink); }
 .prov { padding: 16px; overflow-x: auto; }
 .onto { padding: 16px; margin-bottom: 14px; }
+.grade-note { font-size: 11px; color: var(--ink-3); font-variant-numeric: normal; margin-top: 1px; }
 .onto-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 10px 0 6px; }
 .onto-col { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); padding: 12px; }
 .onto-col h4 { font-size: 14px; margin: 0; }

@@ -102,7 +102,7 @@
       h += '<tr class="row' + (open ? ' open' : '') + '" data-id="' + r.id + '" tabindex="0" aria-expanded="' + open + '">' +
         '<td>' + U.badge(c, { small: true }) + changed + '</td>' +
         '<td><div class="asset-cell"><span class="li-ic c-' + c.toLowerCase() + '">' + icon(U.assetIcon(a)) + '</span><div><b>' + esc(a.name) + '</b><small>' + U.TYPE[a.type].label + ' · ' + esc(a.owner) + (a.population ? ' · ' + fmt.int(a.population) + ' people' : '') + '</small></div></div></td>' +
-        (f ? '<td class="num">' + r.hazard.toFixed(2) + U.bar(r.hazard, 'hz') + '</td><td class="num">' + r.risk.toFixed(2) + U.bar(r.risk, 'rk') + '</td><td class="num">' + LST.pages.map.confBar(r.confidence) + '</td>'
+        (f ? '<td class="num">' + r.hazard.toFixed(2) + U.bar(r.hazard, 'hz') + '<div class="grade-note" title="Hazard grade, Luo et al. (2024)">' + M.hazardGrade(r.hazard).label + '</div></td><td class="num">' + r.risk.toFixed(2) + U.bar(r.risk, 'rk') + '</td><td class="num">' + LST.pages.map.confBar(r.confidence) + '</td>'
           : '<td class="num muted">–</td><td class="num muted">–</td><td class="num muted">–</td>') +
         '<td class="why">' + (f ? drivers(r).map(x => '<span class="tag" style="margin:1px 3px 1px 0">' + esc(x) + '</span>').join('') : '<span class="muted">level only</span>') + '</td>' +
         '<td>' + esc(next) + '</td><td>' + icon(open ? 'chevronDown' : 'chevron') + '</td></tr>';

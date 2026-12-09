@@ -24,7 +24,7 @@ from . import triage as T
 from .graph import QUERIES, build_graph, run_query
 from .guardrails import ACTIVE_STORM_MM, RULES
 from .movement import compartment_state, scenario_date
-from .ontology import ONTOLOGY_PATH
+from .ontology import ONTOLOGY_PATH, reason
 from .ontology import summary as ontology_summary
 from .policies import CITIZEN_MESSAGE, POLICIES, ROLES
 from .screening import FULL_EXPOSURE_PEOPLE, screen
@@ -54,6 +54,7 @@ def constants(data: DataBundle | None = None) -> dict:
         "RED_RISK": T.RED_RISK,
         "AMBER_HAZARD": T.AMBER_HAZARD,
         "AMBER_RISK": T.AMBER_RISK,
+        "HAZARD_GRADES": [list(g) for g in T.HAZARD_GRADES],
         "TODAY": T.TODAY.isoformat(),
         "FULL_EXPOSURE_PEOPLE": FULL_EXPOSURE_PEOPLE,
         "ACTIVE_STORM_MM": ACTIVE_STORM_MM,
@@ -108,14 +109,20 @@ def reference(data: DataBundle, sid: str) -> dict:
 
 
 def linked_data(data: DataBundle, sid: str, graph_dir: Path) -> dict:
-    """Write this scenario's graphs as Turtle and run the SPARQL queries the site shows."""
-    out = {"triples": {}}
+    """Write this scenario's graphs as Turtle and run the SPARQL queries the site shows.
+
+    The published file holds the data graph, the ontology and what its rules infer;
+    the queries run on the data graph alone, as before.
+    """
+    out = {"triples": {}, "published": {}}
     for shared in (True, False):
         name = f"{sid}_{'shared' if shared else 'open-only'}.ttl"
         g = build_graph(data, sid, T.triage(data, sid, use_shared_inspections=shared), shared,
                         screening=screen(data, sid))
-        g.serialize(graph_dir / name, format="turtle")
+        published = reason(g)
+        published.serialize(graph_dir / name, format="turtle")
         out["triples"]["shared" if shared else "open"] = len(g)
+        out["published"]["shared" if shared else "open"] = len(published)
         if shared:
             for q in QUERY_NAMES:
                 out[q] = run_query(g, q)

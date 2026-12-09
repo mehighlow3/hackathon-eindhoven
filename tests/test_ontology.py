@@ -28,7 +28,7 @@ from landslide_triage import graph as G
 from landslide_triage import movement as MV
 from landslide_triage import triage as T
 from landslide_triage.graph import LST, QUERIES, build_graph, run_query
-from landslide_triage.ontology import ONTOLOGY_IRI, load_ontology, summary, with_ontology
+from landslide_triage.ontology import ONTOLOGY_IRI, load_ontology, reason, summary, with_ontology
 from landslide_triage.pattern import EXTRA_CAUSES, TRACKED_SETTINGS, load_pattern
 from landslide_triage.screening import screen
 from landslide_triage.sources import ROOT, load_all
@@ -332,12 +332,23 @@ def ontology_rules(onto) -> dict[str, int]:
     return rules
 
 
+# Factors whose rule is Influence by decision, not by what the code computes: the dry spell
+# lifts hazard in the generic model but slows the Brienz slope (docs/Case studies.md).
+INFLUENCE_BY_DECISION = {"DroughtBeforeStorm", "TerrainSetting"}
+
+
 def test_every_asserted_rule_points_the_way_the_code_does(onto, bundles):
     effects = code_effects(bundles["default"], load_pattern())
     rules = ontology_rules(onto)
-    # Factors whose code effect is neutral must carry no rule; all others must carry one.
-    expected = {k: v for k, v in effects.items() if not (v == 0 and k != "TerrainSetting")}
-    assert rules == expected
+    assert set(rules) <= set(effects), "a rule has no code check in code_effects()"
+    for factor, effect in effects.items():
+        assert effect in (-1, 0, 1), f"{factor}: the code effect is not what the rule assumes"
+        if factor in INFLUENCE_BY_DECISION:
+            assert rules.get(factor) == 0, f"{factor} should be an Influence rule"
+        elif effect == 0:
+            assert factor not in rules, f"{factor} has no effect in the code but carries a rule"
+        else:
+            assert rules.get(factor) == effect, f"{factor}: rule {rules.get(factor)} but code {effect}"
 
 
 def test_rule_subjects_are_typed_factors(onto):
@@ -345,6 +356,98 @@ def test_rule_subjects_are_typed_factors(onto):
     for name in ontology_rules(onto):
         types = set(onto.objects(LST[name], RDF.type))
         assert types & factor_types, name
+
+
+# --- hazard grades, size classes and deformation stages of the paper ------------------
+
+def _notation(onto, ind) -> str:
+    return str(onto.value(ind, SKOS.notation))
+
+
+def test_hazard_grade_bounds_match_the_code(onto):
+    grades = sorted(((float(onto.value(g, LST.gradeLowerBound)), float(onto.value(g, LST.gradeUpperBound)), _notation(onto, g))
+                     for g in onto.subjects(RDF.type, LST.HazardGrade)))
+    assert [(hi, gid) for _, hi, gid in grades] == [(hi, gid) for hi, gid, _ in T.HAZARD_GRADES]
+    assert [lo for lo, _, _ in grades] == [0.0] + [hi for _, hi, _ in grades[:-1]]
+
+
+@pytest.mark.parametrize("hazard, grade", [
+    (0.0, "extremely_low"), (0.2, "extremely_low"), (0.201, "low"), (0.6, "moderate"),
+    # Table 4 of the paper: Xiangjiangtang 0.803 is extremely high, Hefeng 0.764 is high.
+    (0.764, "high"), (0.8, "high"), (0.803, "extremely_high"), (1.0, "extremely_high"),
+])
+def test_hazard_grade_follows_table_3(hazard, grade):
+    assert T.hazard_grade(hazard) == grade
+
+
+def test_size_classes_are_the_papers_and_cover_nasa_sizes(onto):
+    from landslide_triage.pattern import TRACKED_SIZES, _norm_size
+    scales = {_notation(onto, s) for s in onto.subjects(RDF.type, LST.LandslideScale)}
+    assert scales == set(TRACKED_SIZES) == _one_of(onto, LST.SizeCode)
+    assert [_norm_size(s) for s in ("small", "medium", "large", "very_large", "catastrophic", "unknown")] == [
+        "small", "medium", "large", "extra_large", "extra_large", "unknown"]
+    assert set(load_pattern()["priors"]["size"]) == set(TRACKED_SIZES), "regenerate data/predictive_pattern.json"
+
+
+def test_deformation_stages_are_the_papers(onto, graphs):
+    stages = {_notation(onto, s): s for s in onto.subjects(RDF.type, LST.DeformationStage)
+              if onto.value(s, SKOS.notation)}
+    assert set(stages) == set(MV.PAPER_STAGES) == set(G.STAGE_TERMS)
+    assert all(G.STAGE_TERMS[n] == stages[n] for n in stages)
+    insel = URIRef(str(G.ID) + "compartments/INSEL")
+    assert graphs["brienz"].value(insel, LST.deformationStage) == LST.AcceleratedDeformation
+
+
+# --- rule-based reasoning (rules/*.rq) ---------------------------------------------------
+
+@pytest.fixture(scope="module")
+def reasoned(graphs):
+    return {name: reason(g) for name, g in graphs.items()}
+
+
+def test_every_assessment_gets_the_grade_the_code_gives(onto, graphs, reasoned):
+    notation = {g: _notation(onto, g) for g in onto.subjects(RDF.type, LST.HazardGrade)}
+    for name, g in reasoned.items():
+        results = set(graphs[name].subjects(LST.hazard, None))
+        assert results
+        for r in results:
+            grades = list(g.objects(r, LST.hazardGrade))
+            assert len(grades) == 1, (name, r)
+            assert notation[grades[0]] == T.hazard_grade(float(g.value(r, LST.hazard))), (name, r)
+
+
+def test_reasoning_types_every_asset_as_an_element_at_risk(bundles, reasoned):
+    assets = set(reasoned["default"].subjects(RDF.type, LST.ElementAtRisk))
+    assert {lst_name(a) or str(a).rsplit("/", 1)[-1] for a in assets} == {a["asset_id"] for a in bundles["default"].assets}
+
+
+def test_reasoning_links_results_to_the_factors_of_their_evidence(reasoned):
+    g = reasoned["brienz"]
+    considered = set(g.subject_objects(LST.considersFactor))
+    assert considered
+    with_movement = {r for r, f in considered if f == LST.VelocityMPerDay}
+    assert with_movement, "a Brienz result derived from movement should consider velocity"
+    for r in with_movement:
+        kinds = {str(g.value(d, LST.kind)) for d in g.objects(r, G.PROV.qualifiedDerivation)}
+        assert "movement" in kinds
+
+
+def test_reasoning_settles_and_leaves_the_data_graph_alone(graphs, reasoned):
+    from landslide_triage.ontology import RULES_DIR
+    g = graphs["default"]
+    n = len(g)
+    reason(g)
+    assert len(g) == n
+    done = reasoned["default"]
+    for rule in RULES_DIR.glob("*.rq"):
+        new = [t for t in done.query(rule.read_text(encoding="utf-8")) if t not in done]
+        assert not new, f"{rule.name} still infers {len(new)} triples"
+
+
+@pytest.mark.parametrize("query", sorted(p.stem for p in QUERIES.glob("*.rq")))
+def test_queries_return_the_same_rows_on_the_published_graphs(graphs, reasoned, query):
+    for name, g in graphs.items():
+        assert _rows(run_query(reasoned[name], query)) == _rows(run_query(g, query)), f"{query} changed on {name}"
 
 
 # --- what the website shows -------------------------------------------------------

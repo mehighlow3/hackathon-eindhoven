@@ -1,0 +1,14 @@
+# Links every triage result to the paper factors its evidence covers.
+# Instance knowledge to concepts (paper Fig. 4): a triage result derived from evidence of
+# some kind (zone, rainfall, movement, ...) considers the factors reported under that kind.
+# Follow lst:considersFactor, then the factor's lst:positivelyPromotes / lst:negativelyInhibits
+# / lst:influences, to read the chain from data to hazard.
+PREFIX lst:  <https://example.org/landslide-triage/def#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+CONSTRUCT { ?result lst:considersFactor ?factor }
+WHERE {
+  ?result a lst:TriageResult ; prov:qualifiedDerivation ?d .
+  ?d lst:kind ?kind .
+  ?factor lst:evidenceKind ?kind .
+}

@@ -1,0 +1,16 @@
+# Gives every hazard assessment its paper hazard grade (Luo et al. 2024, Table 3).
+# Paper decision rule (Luo et al. 2024, Table 3): a result whose hazard lies above a grade's
+# lower bound and at or below its upper bound gets that grade. The bounds come from the
+# ontology (lst:HazardGrade individuals), so this rule and triage.HAZARD_GRADES must agree.
+# The hazard is compared as the exact decimal it is written as: graph.py makes the literal
+# from a Python float, and 0.8 as a float is slightly above the decimal bound 0.8.
+PREFIX lst: <https://example.org/landslide-triage/def#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT { ?result lst:hazardGrade ?grade }
+WHERE {
+  ?result lst:hazard ?value .
+  BIND (xsd:decimal(STR(?value)) AS ?h)
+  ?grade a lst:HazardGrade ; lst:gradeLowerBound ?lo ; lst:gradeUpperBound ?hi .
+  FILTER (?h <= ?hi && (?h > ?lo || (?lo = 0 && ?h = 0)))
+}

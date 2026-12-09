@@ -17,7 +17,8 @@
   const CASE = D.case || {};
   const BASE = CASE.base_scenario || D.scenarios[0].id;
   const TRACKED_CATEGORIES = ['landslide', 'mudslide', 'rock_fall', 'debris_flow', 'complex', 'riverbank_collapse'];
-  const TRACKED_SIZES = ['small', 'medium', 'large_plus'];
+  const TRACKED_SIZES = ['small', 'medium', 'large', 'extra_large'];  // Luo et al. (2024) size classes
+  const largeShare = p => p.large + p.extra_large;
 
   // ---- Python-compatible arithmetic ---------------------------------------
 
@@ -211,13 +212,16 @@
 
     if (rain72 >= tp.rain72_p75 * 1.4 || extras.indexOf('earthquake') >= 0) {
       const bump = Math.min(0.18, 0.08 + 0.08 * Math.min(1.0, rain72 / Math.max(1.0, thr)));
-      const lp = Math.min(0.65, sizeProbs.large_plus + bump);
+      const big = largeShare(sizeProbs);
+      const lp = Math.min(0.65, big + bump);
       const rem = Math.max(1e-4, 1.0 - lp);
       const smTot = Math.max(1e-4, sizeProbs.small + sizeProbs.medium);
+      const part = big > 0 ? sizeProbs.large / big : 1.0;
       sizeProbs = {
         small: pyRound(sizeProbs.small / smTot * rem, 3),
         medium: pyRound(sizeProbs.medium / smTot * rem, 3),
-        large_plus: pyRound(lp, 3),
+        large: pyRound(lp * part, 3),
+        extra_large: pyRound(lp - lp * part, 3),
       };
     }
 
@@ -225,7 +229,7 @@
     const topCat = sortedCats[0], secCat = sortedCats[1];
     const topCatP = catProbs[topCat], secCatP = catProbs[secCat];
     const topSize = TRACKED_SIZES.slice().sort((a, b) => sizeProbs[b] - sizeProbs[a])[0];
-    const fatalP = pyRound(Math.min(0.85, 0.55 * tp.fatal_rate + 0.45 * cp.fatal_rate + 0.15 * sizeProbs.large_plus), 3);
+    const fatalP = pyRound(Math.min(0.85, 0.55 * tp.fatal_rate + 0.45 * cp.fatal_rate + 0.15 * largeShare(sizeProbs)), 3);
 
     const tLbl = tp.label, cLbl = cp.label;
     const catLbl = PAT.labels.categories[topCat] || topCat;
@@ -908,6 +912,12 @@
     return { total, passed: total - fails.length, fails };
   }
 
+  // Hazard grade of Luo et al. (2024), Table 3: [upper bound, id, label], as triage.hazard_grade.
+  function hazardGrade(h) {
+    const g = K.HAZARD_GRADES.find(x => h <= x[0]) || K.HAZARD_GRADES[K.HAZARD_GRADES.length - 1];
+    return { id: g[1], label: g[2] };
+  }
+
   window.LST = window.LST || {};
   window.LST.model = {
     K, PAT, CLASSES, CODE, STEP, NC, PILOT_INDEX, CELL_INDEX, ASSET, INSPECTION, CLIMATE_PER_DEGREE, BASE,
@@ -916,6 +926,6 @@
     predictOutcome, detectActiveCause, predictDailyForecast, fetchLivePointForecast, offlinePointFallback, buildOfflineBulletin,
     zoneHazard, triggerOf, classify, cellExposure, assetExposure,
     cellWeather, screen, hotspots, zoneWeather, zoneHazards, triage, stormRain, midpoint,
-    immediateActions, measureAllowed, citizenMessage, plan, selfCheck,
+    immediateActions, measureAllowed, citizenMessage, plan, selfCheck, hazardGrade,
   };
 })();

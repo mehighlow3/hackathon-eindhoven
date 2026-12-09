@@ -57,6 +57,16 @@ def test_build_writes_every_page_real_data_and_graphs(site, bundle):
     assert len(list((site / "graph").glob("*_open-only.ttl"))) == 3
     assert (site / "graph" / "lst.ttl").read_bytes() == ONTOLOGY_PATH.read_bytes()
     assert len(bundle["ontology"]["branches"]) == 3 and bundle["ontology"]["rules"]
+
+
+def test_published_graphs_carry_the_ontology_and_its_inferences(site, bundle):
+    from rdflib import Graph, Namespace
+    lst = Namespace("https://example.org/landslide-triage/def#")
+    sid = bundle["scenarios"][0]["id"]
+    g = Graph().parse(site / "graph" / f"{sid}_shared.ttl", format="turtle")
+    assert (lst.HazardGrade, None, None) in g
+    assert len(set(g.subjects(lst.hazardGrade, None))) == len(set(g.subjects(lst.hazard, None))) > 0
+    assert len(g) == bundle["linked"][sid]["published"]["shared"]
     assert list((site / "data" / "csv").glob("*.csv"))
 
 

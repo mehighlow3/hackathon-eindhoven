@@ -33,6 +33,23 @@ TODAY = date(2026, 12, 9)
 MOVEMENT_FRESH_DAYS = 31
 
 CLASSES = ("RED", "AMBER", "GREEN")
+# Hazard grades of Luo et al. (2024), Table 3: five levels of 0.2 on the 0-1 hazard.
+# A grade holds hazards above the lower bound up to and including its upper bound.
+# Shown next to RED/AMBER/GREEN; they do not change the class.
+HAZARD_GRADES = (
+    (0.2, "extremely_low", "Extremely low"),
+    (0.4, "low", "Low"),
+    (0.6, "moderate", "Moderate"),
+    (0.8, "high", "High"),
+    (1.0, "extremely_high", "Extremely high"),
+)
+
+
+def hazard_grade(hazard: float) -> str:
+    for upper, grade, _ in HAZARD_GRADES:
+        if hazard <= upper:
+            return grade
+    return HAZARD_GRADES[-1][1]
 
 
 @dataclass
@@ -58,6 +75,10 @@ class TriageResult:
     reasons: list[str] = field(default_factory=list)
     evidence: list[Evidence] = field(default_factory=list)
     prediction: dict = field(default_factory=dict)
+
+    @property
+    def hazard_grade(self) -> str:
+        return hazard_grade(self.hazard)
 
 
 def km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:

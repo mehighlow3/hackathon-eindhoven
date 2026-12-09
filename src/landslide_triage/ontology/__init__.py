@@ -1,8 +1,9 @@
 """The lst: vocabulary as an OWL ontology (lst.ttl), aligned with Luo et al. (2024).
 
-The triage pipeline does not read it: scores and SPARQL results are the same with
+The triage does not read it: scores and SPARQL results are the same with
 or without it. Merge it into a scenario graph to query by paper concept, for
 example every ``lst:ElementAtRisk`` through ``rdf:type/rdfs:subClassOf*``.
+``reason`` adds what the rules in rules/ infer (hazard grades, superclasses, factors).
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from pathlib import Path
 from rdflib import OWL, RDF, RDFS, Graph, Namespace, URIRef
 
 ONTOLOGY_PATH = Path(__file__).parent / "lst.ttl"
+RULES_DIR = Path(__file__).parent / "rules"
 ONTOLOGY_IRI = "https://example.org/landslide-triage/def"
 LST = Namespace(ONTOLOGY_IRI + "#")
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
@@ -20,6 +22,9 @@ DCT = Namespace("http://purl.org/dc/terms/")
 BRANCHES = (LST.BasicInformation, LST.Mechanism, LST.DeformationMechanism)
 RULES = ((LST.positivelyPromotes, "promotes"), (LST.negativelyInhibits, "inhibits"), (LST.influences, "influences"))
 ROLES = ((LST.TriggeringFactor, "triggering"), (LST.IntrinsicFactor, "intrinsic"))
+# Display order of ordinal codes (skos:notation): size classes, then deformation stages.
+ORDINAL = ("small", "medium", "large", "extra_large",
+           "initial deformation", "uniform deformation", "accelerated deformation")
 
 
 def load_ontology() -> Graph:
@@ -36,6 +41,24 @@ def with_ontology(data: Graph) -> Graph:
     out += data
     out += load_ontology()
     return out
+
+
+def reason(data: Graph, max_passes: int = 5) -> Graph:
+    """The scenario graph plus the ontology plus everything the rules in rules/ infer.
+
+    Each rule is a SPARQL CONSTRUCT; they run in turn until a pass adds nothing. This is
+    what the published Turtle files hold. ``data`` is left unchanged.
+    """
+    g = with_ontology(data)
+    rules = [p.read_text(encoding="utf-8") for p in sorted(RULES_DIR.glob("*.rq"))]
+    for _ in range(max_passes):
+        before = len(g)
+        for rule in rules:
+            for triple in list(g.query(rule)):
+                g.add(triple)
+        if len(g) == before:
+            return g
+    raise RuntimeError(f"rules did not settle in {max_passes} passes")
 
 
 def _name(term) -> str:
@@ -64,11 +87,18 @@ def summary(g: Graph | None = None) -> dict:
             own = ["lst:" + _name(ind)] if (ind, RDF.type, SOSA.ObservableProperty) in g else []
             return own + sorted(expressed.get(ind, []))
 
-        out = [{"label": _label(g, ind), "codes": codes(ind)}
-               for ind in g.subjects(RDF.type, cls) if (ind, RDF.type, OWL.NamedIndividual) in g]
+        def order(ind) -> tuple:
+            low = g.value(ind, LST.gradeLowerBound)
+            note = str(g.value(ind, SKOS.notation) or "")
+            if low is not None:
+                return (0, float(low), "")
+            return (1, ORDINAL.index(note) if note in ORDINAL else len(ORDINAL), _label(g, ind))
+
+        inds = sorted((i for i in g.subjects(RDF.type, cls) if (i, RDF.type, OWL.NamedIndividual) in g), key=order)
+        out = [{"label": _label(g, i), "codes": codes(i)} for i in inds]
         if cls in expressed:
             out.append({"label": "values of", "codes": sorted(expressed[cls])})
-        return sorted(out, key=lambda t: t["label"])
+        return out
 
     def subs(cls, depth: int) -> list[dict]:
         out = []
@@ -107,4 +137,10 @@ def summary(g: Graph | None = None) -> dict:
         "branches": branches,
         "rules": rules,
         "aligned": aligned,
+        "reasoning": [{"file": p.name, "does": _rule_summary(p)} for p in sorted(RULES_DIR.glob("*.rq"))],
     }
+
+
+def _rule_summary(path: Path) -> str:
+    """The first line of a rule file, its one-line summary."""
+    return path.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()

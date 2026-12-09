@@ -43,13 +43,22 @@ def test_a_constant_speed_is_steady():
     readings = [(date(2026, 1, 1) + timedelta(days=10 * i), 0.01) for i in range(5)]
     x = MV.trend_exponent(readings)
     assert x == 1.0
-    assert MV.stage(x)[0] == "steady or slowing"
+    assert MV.stage(x) == ("uniform deformation", 0.0)
+
+
+def test_a_slowing_slope_is_in_initial_deformation():
+    readings = [(date(2026, 1, 1) + timedelta(days=10 * i), 0.05 / (i + 1)) for i in range(5)]
+    x = MV.trend_exponent(readings)
+    assert x < 0.9
+    assert MV.stage(x) == ("initial deformation", 0.0)
+    assert {MV.paper_stage(name) for _, name, _ in MV.STAGES} == set(MV.PAPER_STAGES)
 
 
 def test_the_insel_trend_read_failure_very_probable_four_days_ahead():
     x = MV.trend_exponent(INSEL)
     assert 2 < x <= 3
-    assert MV.stage(x) == ("failure very probable", 0.80)
+    assert MV.stage(x) == ("accelerated deformation: failure very probable", 0.80)
+    assert MV.paper_stage(MV.stage(x)[0]) == "accelerated deformation"
 
 
 def test_too_few_readings_give_no_trend():
