@@ -1,0 +1,189 @@
+# Case 2 of the pitch: Modigliana (Forlì-Cesena, Italy), "apply where nothing local exists".
+# Level 2 runs on the team's Modigliana data set (zones, rain scenarios, assets), confirmed
+# by the team on 9 Dec 2026. Level 1 is a window of the Europe grid around the case,
+# with ERA5 rain on the same dates. Built to build/site/modigliana/.
+
+[region]
+name = "Northern Apennines (window of the Europe grid)"
+label = "Apennines screening"
+short = "Apennines"
+bbox = [42.5, 9.5, 45.5, 13.5]
+grid_step_deg = 0.5
+pilot_cell = "E011.5N44.0"
+
+[pilot]
+name = "Modigliana, upper Marzeno valley"
+short = "Modigliana"
+bbox = [44.1433, 11.77, 44.1767, 11.82]
+
+[case]
+id = "modigliana"
+name = "Modigliana"
+short = "Modigliana"
+country = "Italy"
+tagline = "Apply where nothing local exists"
+base_scenario = "calm"
+default_scenario = "storm"
+storm = { lat = 44.16, lon = 11.8, peak = 200, radius = 120 }
+budget_steps = [0, 100_000, 250_000, 500_000, 1_000_000, 2_000_000, 3_000_000, 5_000_000, 7_500_000, 10_000_000]
+unit = 20_000
+default_budget = 1_000_000
+budget_note = "Costs from the town's 2023-24 repairs where known; the rest are placeholders (see How it works)."
+
+[case.brief]
+title = "Modigliana: apply where nothing local exists"
+lead = "A hill town of 4,300 people in the Romagna Apennines, cut off for 9 days in May 2023 when hundreds of shallow landslides followed two storms. The regional alert worked at the scale of a 2,000-4,000 km² zone. Nothing ranked which road, bridge or building to check first."
+facts = [
+  "Two storms two weeks apart in May 2023: the first on dry ground, the second, on 16-17 May, on soaked ground.",
+  "Across the region, 80,997 landslides were mapped; about 75 % fell outside the existing hazard plans.",
+  "About 20 roads were cut, including every link to the plain. The town counts 6,973 landslides and over €180 M of damage across 2023-24.",
+  "The regional alert gave zone A2 a red level for 16 May. It names a day and a zone, not a slope, a road or a building.",
+]
+adds = [
+  ["A ranked list, not a zone colour", "each road and bridge gets its own level, its reasons and the next action"],
+  ["Runs on the data the team has", "a susceptibility grid, the storm rain and the assets; no local sensors needed"],
+  ["A budget with local costs", "emergency works, road repairs on piles, large stabilisations"],
+  ["Traceable", "every level links back to the zone and the rain behind it"],
+]
+caution = "The rain is one value for every zone, so the storm map is nearly uniform: the zones' susceptibility (classes 3-5) decides the rest. The drought scenario is illustrative: April 2023 had no 30-day dry spell."
+sources = [
+  ["ARPAE event report, 16-18 May 2023", "https://www.arpae.it/it/temi-ambientali/meteo/report-meteo/rapporti-post-evento/rapporto_idro_meteo_20230516-18.pdf"],
+  ["Alert bulletin 061/2023", "https://allertameteo.regione.emilia-romagna.it/documents/20181/2236021/allerta061_2023.pdf"],
+  ["RER2023 landslide inventory", "https://zenodo.org/records/13742643"],
+  ["Po District Authority plan", "https://www.adbpo.it/download/PSP/PSP_Relazione_v2.pdf"],
+]
+
+[[case.scenario]]
+id = "calm"
+label = "Calm, 6-8 May 2023"
+short = "6-8 May"
+sub = "between the two storms"
+icon = "sun"
+date = "2023-05-06"
+desc = "The dry gap between the two May storms: 0.3 mm in 72 hours."
+declared = "Alert zone A2 was green on 6-7 May. About 50 families had been evacuated on 5 May after the first storm, and road SP21 at Trebbio was closed."
+
+[[case.scenario]]
+id = "storm"
+label = "Storm, 15-17 May 2023"
+short = "15-17 May"
+sub = "143 mm in 72 h"
+icon = "rain"
+date = "2023-05-15"
+desc = "The second May storm, on soaked ground: 143.1 mm in 72 hours in the data set."
+declared = "Bulletin 061/2023 (15 May, 12:52) put zone A2 on red for 16 May. The Trebbio gauge measured 254.8 mm in 48 hours. Modigliana was cut off for 9 days; over 200 landslides were counted by late May."
+
+[[case.scenario]]
+id = "drought_storm"
+label = "Storm after a drought (illustrative)"
+short = "After drought"
+sub = "110 mm after 49 dry days"
+icon = "sunrain"
+desc = "An illustrative storm: less rain, but after 49 dry days, so cracked soil lets it in deeper."
+
+[[case.scenario]]
+id = "live_forecast"
+label = "Live 72 h forecast"
+short = "Live 72 h"
+sub = "Open-Meteo next 3 days"
+icon = "rain"
+desc = "Real Open-Meteo rainfall, snowmelt and freeze-thaw forecast for the next 72 hours combined with observed 14-day wetness."
+
+# ---- Level 1: Northern Apennines grid (real DEM + NASA GLC) ------------------
+
+[europe_cells]
+status = "real"
+path = "data/cases/modigliana/region_cells.csv"
+dataset = "Northern Apennines 0.5° grid: topographic relief from Open-Meteo Copernicus DEM + NASA GLC events (pilot cell takes Modigliana zone mean)"
+publisher = "Open-Meteo DEM & NASA Global Landslide Catalog"
+date = "2026-12-09"
+licence = "CC BY 4.0 / Public domain (NASA)"
+
+[europe_rain]
+status = "real"
+path = "data/cases/modigliana/region_rain.csv"
+dataset = "ERA5 72 h rain and dry days on the May 2023 case dates + live Open-Meteo 72 h forecast"
+publisher = "Copernicus ERA5 & Open-Meteo Forecast API"
+date = "2026-12-09"
+licence = "CC BY 4.0"
+
+[pattern]
+status = "real"
+path = "data/predictive_pattern.json"
+dataset = "Inferred terrain-weather-cause-consequence predictive model (NASA GLC × NASA POWER 2007–2017)"
+publisher = "Team 1 empirical inference pipeline"
+date = "2026-12-09"
+licence = "CC BY 4.0"
+
+[forecast_daily]
+status = "real"
+path = "data/cases/modigliana/forecast_daily.json"
+dataset = "7-day daily Open-Meteo forecast trajectories for Northern Apennines & Modigliana"
+publisher = "Open-Meteo Forecast API"
+date = "2026-12-09"
+licence = "CC BY 4.0"
+
+# ---- Level 2: Modigliana -----------------------------------------------------
+
+[zones]
+status = "real"
+path = "data/cases/modigliana/zones.csv"
+dataset = "Modigliana susceptibility grid, 380 zones, classes 1-5, with slope"
+publisher = "Team 1 Modigliana data set (confirmed 9 Dec 2026)"
+date = "2026-12-09"
+licence = "As provided to the team"
+real_candidate = "Finer zones from a 10 m elevation model and the regional 1:10,000 landslide map"
+
+[scenarios]
+status = "real"
+path = "data/cases/modigliana/scenarios.csv"
+dataset = "Modigliana 72 h rain and dry days: 6-8 May 2023, 15-17 May 2023, and an illustrative post-drought storm"
+publisher = "Team 1 Modigliana data set (confirmed 9 Dec 2026)"
+date = "2026-12-09"
+licence = "As provided to the team"
+real_candidate = "Hourly gauge rain (ARPAE Dext3r, Trebbio) spread over the zones"
+
+[assets]
+status = "real"
+path = "data/cases/modigliana/assets.csv"
+dataset = "Modigliana roads and bridges (OpenStreetMap ids)"
+publisher = "Team 1 Modigliana data set (confirmed 9 Dec 2026), from OpenStreetMap"
+date = "2026-12-09"
+licence = "ODbL (OpenStreetMap)"
+real_candidate = "More assets from OpenStreetMap: provincial roads, the health centre, schools, farmsteads"
+
+[boreholes]
+status = "real"
+path = "data/cases/modigliana/boreholes.csv"
+dataset = "Boreholes (none in the data set)"
+publisher = "Team 1 Modigliana data set"
+date = "2026-12-09"
+licence = "As provided to the team"
+real_candidate = "ISPRA borehole archive (logs as PDF only)"
+
+[landslides]
+status = "real"
+path = "data/cases/modigliana/landslides.csv"
+dataset = "Past landslides (none in the data set)"
+publisher = "Team 1 Modigliana data set"
+date = "2026-12-09"
+licence = "As provided to the team"
+real_candidate = "IFFI or the regional 1:10,000 landslide map (pre-event only: RER2023 is the back-test)"
+
+[inspections]
+status = "real"
+path = "data/cases/modigliana/inspections.csv"
+dataset = "Road inspections (none: there is no local system)"
+publisher = "Team 1 Modigliana data set"
+date = "2026-12-09"
+licence = "Restricted: would be shared under policy policy-inspections-safety"
+real_candidate = "The province's road inspections, through the data space"
+
+[measures]
+status = "real"
+path = "data/cases/modigliana/measures.csv"
+dataset = "Measures with local costs from the 2023-24 repairs (others are placeholders)"
+publisher = "Team 1, from press reports on the repairs"
+date = "2026-12-09"
+licence = "CC BY 4.0"
+real_candidate = "The Po District Authority's parametric cost catalogue"

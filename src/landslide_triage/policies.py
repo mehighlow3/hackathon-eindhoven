@@ -52,10 +52,12 @@ CITIZEN_MESSAGE = {
     ("bridge", "RED"): "Bridge closed. Use the signed diversion.",
     ("settlement", "RED"): "Leave the area now and follow the evacuation route.",
     ("building", "RED"): "Building closed. Follow the instructions of civil protection.",
+    ("railway_segment", "RED"): "Line closed. Use the replacement bus.",
     ("road_segment", "AMBER"): "Open, but expect checks and short closures.",
     ("bridge", "AMBER"): "Open, but expect checks and short closures.",
     ("settlement", "AMBER"): "Prepare: keep a bag ready and watch for alerts.",
     ("building", "AMBER"): "Open. Staff have been told to watch for alerts.",
+    ("railway_segment", "AMBER"): "Trains run, but expect checks and short stops.",
 }
 
 

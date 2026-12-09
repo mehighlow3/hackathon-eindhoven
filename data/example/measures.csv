@@ -1,8 +1,0 @@
-measure_id,name,applies_to,cost_eur,hazard_reduction,category
-M1,Clear and upgrade drainage,road_segment bridge,40000,0.2,drainage
-M2,Anchored rockfall netting,road_segment,220000,0.35,structural
-M3,Retaining wall,road_segment building settlement,450000,0.45,structural
-M4,Slope reforestation and bioengineering,any,90000,0.15,nature_based
-M5,Slope sensors and early-warning link,any,35000,0.08,monitoring
-M6,Debris-flow barrier above the settlement,settlement building,300000,0.4,structural
-M7,Controlled blasting of the unstable slope,any,60000,0.3,excavation

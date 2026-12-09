@@ -16,14 +16,14 @@ ACTIVE_STORM_MM = 80.0
 
 RULES = {
     "G1": "Evacuation advice only for places where people live or gather, and only when the class is RED.",
-    "G2": "Road closure only for road segments and bridges.",
+    "G2": "Closure to traffic only for roads, bridges and railway lines.",
     "G3": "No construction work on a RED asset while the storm is active: secure it first, build afterwards.",
     "G4": "Never blast or excavate an unstable slope: it can trigger the slide it is meant to prevent.",
     "G5": "A measure must fit the asset type it is applied to.",
 }
 
 PEOPLE_TYPES = {"settlement", "building"}
-ROAD_TYPES = {"road_segment", "bridge"}
+ROAD_TYPES = {"road_segment", "bridge", "railway_segment"}   # what can be closed to traffic
 
 
 @dataclass

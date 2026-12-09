@@ -1,0 +1,2161 @@
+scenario_id,label,zone_id,rain_72h_mm,dry_days,antecedent_14d_mm,freeze_thaw_3d,snowmelt
+may2023,9 May 2023: phase orange,Z0000,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0001,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0002,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0003,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0004,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0005,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0006,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0007,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0008,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0009,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0010,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0011,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0012,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0013,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0014,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0015,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0016,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0017,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0018,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0019,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0100,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0101,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0102,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0103,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0104,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0105,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0106,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0107,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0108,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0109,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0110,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0111,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0112,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0113,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0114,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0115,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0116,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0117,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0118,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0119,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0200,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0201,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0202,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0203,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0204,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0205,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0206,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0207,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0208,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0209,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0210,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0211,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0212,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0213,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0214,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0215,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0216,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0217,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0218,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0219,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0300,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0301,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0302,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0303,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0304,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0305,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0306,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0307,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0308,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0309,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0310,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0311,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0312,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0313,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0314,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0315,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0316,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0317,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0318,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0319,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0400,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0401,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0402,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0403,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0404,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0405,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0406,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0407,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0408,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0409,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0410,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0411,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0412,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0413,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0414,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0415,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0416,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0417,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0418,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0419,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0500,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0501,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0502,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0503,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0504,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0505,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0506,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0507,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0508,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0509,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0510,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0511,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0512,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0513,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0514,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0515,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0516,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0517,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0518,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0519,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0600,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0601,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0602,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0603,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0604,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0605,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0606,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0607,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0608,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0609,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0610,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0611,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0612,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0613,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0614,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0615,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0616,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0617,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0618,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0619,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0700,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0701,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0702,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0703,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0704,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0705,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0706,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0707,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0708,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0709,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0710,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0711,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0712,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0713,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0714,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0715,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0716,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0717,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0718,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0719,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0800,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0801,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0802,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0803,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0804,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0805,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0806,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0807,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0808,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0809,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0810,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0811,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0812,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0813,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0814,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0815,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0816,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0817,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0818,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0819,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0900,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0901,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0902,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0903,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0904,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0905,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0906,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0907,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0908,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0909,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0910,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0911,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0912,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0913,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0914,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0915,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0916,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0917,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0918,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z0919,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1000,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1001,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1002,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1003,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1004,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1005,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1006,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1007,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1008,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1009,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1010,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1011,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1012,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1013,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1014,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1015,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1016,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1017,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1018,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1019,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1100,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1101,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1102,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1103,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1104,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1105,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1106,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1107,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1108,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1109,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1110,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1111,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1112,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1113,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1114,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1115,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1116,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1117,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1118,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1119,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1200,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1201,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1202,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1203,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1204,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1205,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1206,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1207,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1208,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1209,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1210,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1211,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1212,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1213,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1214,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1215,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1216,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1217,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1218,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1219,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1300,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1301,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1302,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1303,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1304,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1305,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1306,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1307,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1308,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1309,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1310,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1311,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1312,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1313,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1314,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1315,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1316,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1317,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1318,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1319,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1400,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1401,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1402,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1403,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1404,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1405,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1406,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1407,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1408,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1409,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1410,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1411,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1412,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1413,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1414,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1415,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1416,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1417,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1418,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1419,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1500,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1501,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1502,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1503,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1504,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1505,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1506,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1507,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1508,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1509,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1510,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1511,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1512,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1513,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1514,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1515,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1516,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1517,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1518,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1519,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1600,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1601,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1602,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1603,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1604,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1605,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1606,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1607,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1608,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1609,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1610,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1611,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1612,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1613,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1614,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1615,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1616,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1617,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1618,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1619,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1700,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1701,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1702,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1703,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1704,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1705,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1706,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1707,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1708,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1709,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1710,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1711,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1712,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1713,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1714,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1715,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1716,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1717,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1718,9.8,4,0,0,0
+may2023,9 May 2023: phase orange,Z1719,9.8,4,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0000,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0001,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0002,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0003,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0004,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0005,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0006,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0007,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0008,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0009,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0010,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0011,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0012,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0013,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0014,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0015,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0016,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0017,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0018,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0019,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0100,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0101,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0102,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0103,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0104,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0105,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0106,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0107,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0108,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0109,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0110,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0111,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0112,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0113,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0114,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0115,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0116,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0117,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0118,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0119,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0200,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0201,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0202,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0203,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0204,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0205,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0206,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0207,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0208,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0209,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0210,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0211,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0212,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0213,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0214,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0215,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0216,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0217,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0218,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0219,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0300,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0301,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0302,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0303,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0304,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0305,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0306,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0307,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0308,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0309,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0310,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0311,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0312,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0313,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0314,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0315,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0316,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0317,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0318,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0319,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0400,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0401,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0402,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0403,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0404,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0405,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0406,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0407,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0408,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0409,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0410,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0411,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0412,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0413,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0414,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0415,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0416,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0417,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0418,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0419,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0500,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0501,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0502,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0503,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0504,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0505,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0506,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0507,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0508,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0509,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0510,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0511,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0512,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0513,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0514,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0515,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0516,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0517,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0518,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0519,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0600,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0601,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0602,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0603,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0604,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0605,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0606,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0607,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0608,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0609,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0610,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0611,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0612,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0613,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0614,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0615,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0616,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0617,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0618,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0619,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0700,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0701,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0702,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0703,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0704,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0705,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0706,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0707,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0708,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0709,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0710,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0711,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0712,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0713,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0714,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0715,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0716,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0717,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0718,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0719,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0800,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0801,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0802,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0803,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0804,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0805,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0806,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0807,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0808,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0809,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0810,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0811,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0812,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0813,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0814,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0815,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0816,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0817,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0818,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0819,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0900,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0901,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0902,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0903,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0904,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0905,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0906,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0907,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0908,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0909,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0910,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0911,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0912,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0913,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0914,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0915,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0916,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0917,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0918,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z0919,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1000,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1001,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1002,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1003,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1004,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1005,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1006,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1007,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1008,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1009,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1010,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1011,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1012,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1013,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1014,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1015,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1016,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1017,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1018,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1019,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1100,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1101,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1102,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1103,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1104,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1105,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1106,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1107,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1108,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1109,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1110,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1111,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1112,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1113,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1114,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1115,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1116,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1117,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1118,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1119,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1200,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1201,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1202,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1203,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1204,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1205,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1206,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1207,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1208,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1209,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1210,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1211,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1212,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1213,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1214,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1215,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1216,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1217,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1218,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1219,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1300,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1301,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1302,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1303,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1304,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1305,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1306,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1307,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1308,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1309,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1310,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1311,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1312,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1313,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1314,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1315,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1316,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1317,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1318,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1319,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1400,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1401,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1402,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1403,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1404,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1405,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1406,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1407,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1408,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1409,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1410,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1411,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1412,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1413,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1414,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1415,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1416,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1417,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1418,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1419,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1500,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1501,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1502,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1503,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1504,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1505,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1506,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1507,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1508,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1509,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1510,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1511,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1512,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1513,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1514,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1515,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1516,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1517,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1518,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1519,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1600,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1601,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1602,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1603,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1604,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1605,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1606,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1607,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1608,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1609,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1610,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1611,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1612,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1613,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1614,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1615,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1616,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1617,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1618,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1619,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1700,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1701,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1702,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1703,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1704,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1705,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1706,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1707,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1708,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1709,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1710,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1711,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1712,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1713,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1714,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1715,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1716,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1717,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1718,6.0,0,0,0,0
+jun2023,11 Jun 2023: four days before the collapse,Z1719,6.0,0,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0000,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0001,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0002,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0003,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0004,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0005,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0006,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0007,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0008,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0009,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0010,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0011,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0012,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0013,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0014,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0015,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0016,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0017,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0018,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0019,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0100,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0101,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0102,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0103,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0104,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0105,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0106,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0107,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0108,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0109,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0110,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0111,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0112,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0113,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0114,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0115,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0116,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0117,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0118,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0119,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0200,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0201,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0202,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0203,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0204,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0205,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0206,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0207,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0208,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0209,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0210,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0211,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0212,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0213,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0214,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0215,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0216,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0217,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0218,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0219,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0300,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0301,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0302,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0303,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0304,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0305,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0306,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0307,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0308,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0309,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0310,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0311,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0312,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0313,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0314,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0315,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0316,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0317,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0318,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0319,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0400,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0401,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0402,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0403,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0404,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0405,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0406,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0407,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0408,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0409,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0410,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0411,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0412,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0413,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0414,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0415,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0416,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0417,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0418,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0419,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0500,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0501,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0502,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0503,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0504,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0505,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0506,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0507,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0508,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0509,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0510,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0511,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0512,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0513,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0514,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0515,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0516,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0517,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0518,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0519,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0600,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0601,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0602,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0603,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0604,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0605,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0606,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0607,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0608,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0609,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0610,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0611,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0612,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0613,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0614,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0615,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0616,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0617,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0618,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0619,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0700,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0701,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0702,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0703,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0704,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0705,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0706,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0707,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0708,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0709,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0710,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0711,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0712,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0713,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0714,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0715,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0716,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0717,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0718,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0719,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0800,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0801,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0802,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0803,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0804,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0805,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0806,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0807,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0808,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0809,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0810,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0811,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0812,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0813,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0814,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0815,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0816,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0817,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0818,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0819,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0900,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0901,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0902,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0903,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0904,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0905,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0906,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0907,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0908,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0909,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0910,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0911,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0912,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0913,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0914,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0915,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0916,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0917,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0918,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z0919,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1000,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1001,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1002,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1003,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1004,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1005,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1006,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1007,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1008,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1009,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1010,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1011,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1012,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1013,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1014,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1015,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1016,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1017,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1018,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1019,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1100,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1101,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1102,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1103,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1104,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1105,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1106,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1107,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1108,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1109,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1110,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1111,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1112,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1113,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1114,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1115,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1116,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1117,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1118,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1119,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1200,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1201,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1202,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1203,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1204,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1205,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1206,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1207,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1208,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1209,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1210,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1211,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1212,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1213,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1214,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1215,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1216,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1217,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1218,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1219,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1300,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1301,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1302,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1303,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1304,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1305,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1306,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1307,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1308,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1309,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1310,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1311,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1312,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1313,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1314,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1315,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1316,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1317,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1318,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1319,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1400,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1401,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1402,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1403,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1404,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1405,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1406,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1407,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1408,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1409,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1410,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1411,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1412,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1413,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1414,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1415,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1416,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1417,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1418,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1419,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1500,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1501,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1502,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1503,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1504,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1505,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1506,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1507,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1508,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1509,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1510,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1511,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1512,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1513,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1514,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1515,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1516,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1517,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1518,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1519,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1600,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1601,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1602,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1603,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1604,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1605,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1606,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1607,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1608,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1609,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1610,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1611,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1612,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1613,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1614,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1615,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1616,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1617,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1618,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1619,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1700,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1701,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1702,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1703,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1704,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1705,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1706,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1707,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1708,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1709,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1710,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1711,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1712,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1713,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1714,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1715,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1716,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1717,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1718,3.2,17,0,0,0
+nov2024,12 Nov 2024: second evacuation,Z1719,3.2,17,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0000,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0001,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0002,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0003,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0004,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0005,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0006,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0007,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0008,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0009,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0010,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0011,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0012,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0013,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0014,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0015,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0016,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0017,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0018,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0019,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0100,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0101,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0102,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0103,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0104,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0105,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0106,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0107,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0108,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0109,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0110,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0111,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0112,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0113,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0114,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0115,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0116,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0117,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0118,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0119,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0200,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0201,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0202,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0203,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0204,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0205,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0206,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0207,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0208,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0209,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0210,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0211,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0212,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0213,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0214,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0215,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0216,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0217,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0218,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0219,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0300,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0301,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0302,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0303,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0304,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0305,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0306,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0307,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0308,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0309,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0310,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0311,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0312,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0313,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0314,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0315,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0316,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0317,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0318,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0319,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0400,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0401,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0402,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0403,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0404,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0405,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0406,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0407,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0408,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0409,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0410,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0411,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0412,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0413,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0414,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0415,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0416,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0417,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0418,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0419,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0500,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0501,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0502,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0503,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0504,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0505,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0506,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0507,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0508,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0509,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0510,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0511,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0512,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0513,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0514,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0515,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0516,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0517,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0518,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0519,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0600,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0601,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0602,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0603,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0604,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0605,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0606,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0607,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0608,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0609,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0610,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0611,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0612,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0613,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0614,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0615,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0616,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0617,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0618,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0619,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0700,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0701,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0702,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0703,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0704,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0705,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0706,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0707,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0708,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0709,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0710,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0711,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0712,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0713,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0714,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0715,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0716,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0717,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0718,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0719,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0800,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0801,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0802,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0803,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0804,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0805,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0806,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0807,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0808,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0809,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0810,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0811,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0812,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0813,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0814,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0815,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0816,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0817,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0818,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0819,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0900,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0901,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0902,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0903,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0904,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0905,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0906,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0907,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0908,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0909,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0910,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0911,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0912,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0913,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0914,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0915,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0916,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0917,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0918,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z0919,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1000,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1001,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1002,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1003,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1004,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1005,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1006,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1007,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1008,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1009,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1010,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1011,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1012,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1013,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1014,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1015,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1016,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1017,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1018,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1019,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1100,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1101,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1102,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1103,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1104,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1105,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1106,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1107,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1108,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1109,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1110,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1111,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1112,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1113,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1114,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1115,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1116,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1117,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1118,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1119,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1200,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1201,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1202,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1203,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1204,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1205,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1206,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1207,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1208,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1209,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1210,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1211,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1212,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1213,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1214,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1215,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1216,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1217,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1218,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1219,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1300,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1301,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1302,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1303,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1304,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1305,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1306,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1307,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1308,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1309,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1310,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1311,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1312,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1313,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1314,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1315,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1316,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1317,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1318,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1319,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1400,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1401,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1402,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1403,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1404,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1405,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1406,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1407,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1408,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1409,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1410,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1411,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1412,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1413,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1414,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1415,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1416,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1417,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1418,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1419,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1500,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1501,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1502,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1503,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1504,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1505,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1506,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1507,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1508,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1509,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1510,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1511,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1512,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1513,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1514,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1515,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1516,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1517,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1518,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1519,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1600,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1601,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1602,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1603,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1604,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1605,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1606,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1607,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1608,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1609,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1610,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1611,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1612,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1613,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1614,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1615,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1616,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1617,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1618,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1619,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1700,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1701,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1702,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1703,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1704,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1705,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1706,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1707,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1708,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1709,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1710,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1711,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1712,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1713,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1714,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1715,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1716,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1717,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1718,10.3,1,0,0,0
+nov2025,26 Nov 2025: Plateau Ost breaks up,Z1719,10.3,1,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0000,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0001,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0002,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0003,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0004,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0005,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0006,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0007,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0008,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0009,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0010,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0011,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0012,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0013,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0014,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0015,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0016,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0017,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0018,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0019,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0100,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0101,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0102,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0103,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0104,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0105,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0106,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0107,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0108,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0109,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0110,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0111,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0112,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0113,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0114,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0115,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0116,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0117,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0118,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0119,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0200,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0201,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0202,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0203,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0204,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0205,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0206,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0207,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0208,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0209,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0210,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0211,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0212,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0213,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0214,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0215,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0216,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0217,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0218,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0219,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0300,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0301,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0302,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0303,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0304,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0305,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0306,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0307,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0308,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0309,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0310,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0311,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0312,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0313,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0314,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0315,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0316,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0317,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0318,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0319,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0400,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0401,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0402,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0403,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0404,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0405,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0406,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0407,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0408,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0409,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0410,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0411,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0412,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0413,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0414,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0415,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0416,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0417,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0418,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0419,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0500,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0501,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0502,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0503,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0504,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0505,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0506,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0507,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0508,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0509,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0510,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0511,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0512,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0513,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0514,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0515,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0516,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0517,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0518,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0519,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0600,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0601,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0602,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0603,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0604,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0605,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0606,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0607,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0608,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0609,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0610,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0611,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0612,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0613,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0614,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0615,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0616,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0617,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0618,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0619,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0700,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0701,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0702,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0703,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0704,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0705,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0706,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0707,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0708,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0709,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0710,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0711,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0712,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0713,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0714,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0715,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0716,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0717,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0718,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0719,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0800,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0801,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0802,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0803,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0804,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0805,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0806,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0807,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0808,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0809,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0810,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0811,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0812,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0813,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0814,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0815,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0816,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0817,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0818,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0819,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0900,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0901,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0902,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0903,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0904,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0905,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0906,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0907,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0908,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0909,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0910,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0911,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0912,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0913,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0914,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0915,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0916,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0917,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0918,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z0919,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1000,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1001,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1002,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1003,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1004,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1005,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1006,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1007,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1008,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1009,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1010,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1011,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1012,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1013,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1014,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1015,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1016,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1017,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1018,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1019,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1100,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1101,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1102,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1103,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1104,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1105,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1106,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1107,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1108,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1109,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1110,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1111,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1112,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1113,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1114,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1115,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1116,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1117,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1118,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1119,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1200,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1201,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1202,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1203,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1204,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1205,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1206,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1207,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1208,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1209,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1210,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1211,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1212,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1213,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1214,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1215,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1216,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1217,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1218,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1219,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1300,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1301,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1302,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1303,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1304,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1305,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1306,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1307,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1308,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1309,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1310,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1311,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1312,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1313,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1314,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1315,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1316,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1317,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1318,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1319,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1400,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1401,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1402,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1403,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1404,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1405,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1406,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1407,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1408,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1409,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1410,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1411,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1412,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1413,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1414,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1415,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1416,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1417,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1418,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1419,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1500,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1501,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1502,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1503,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1504,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1505,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1506,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1507,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1508,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1509,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1510,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1511,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1512,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1513,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1514,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1515,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1516,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1517,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1518,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1519,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1600,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1601,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1602,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1603,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1604,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1605,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1606,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1607,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1608,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1609,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1610,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1611,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1612,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1613,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1614,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1615,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1616,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1617,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1618,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1619,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1700,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1701,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1702,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1703,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1704,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1705,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1706,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1707,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1708,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1709,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1710,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1711,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1712,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1713,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1714,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1715,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1716,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1717,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1718,20.0,0,0,0,0
+nov2026,13 Nov 2026: after the drainage,Z1719,20.0,0,0,0,0
+live_forecast,Live forecast (2026-12-09),Z0000,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0001,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0002,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0003,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0004,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0005,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0006,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0007,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0008,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0009,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0010,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0011,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0012,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0013,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0014,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0015,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0016,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0017,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0018,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0019,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0100,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0101,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0102,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0103,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0104,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0105,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0106,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0107,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0108,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0109,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0110,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0111,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0112,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0113,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0114,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0115,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0116,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0117,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0118,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0119,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0200,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0201,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0202,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0203,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0204,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0205,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0206,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0207,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0208,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0209,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0210,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0211,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0212,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0213,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0214,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0215,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0216,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0217,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0218,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0219,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0300,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0301,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0302,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0303,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0304,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0305,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0306,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0307,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0308,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0309,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0310,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0311,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0312,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0313,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0314,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0315,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0316,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0317,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0318,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0319,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0400,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0401,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0402,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0403,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0404,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0405,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0406,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0407,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0408,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0409,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0410,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0411,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0412,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0413,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0414,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0415,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0416,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0417,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0418,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0419,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0500,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0501,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0502,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0503,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0504,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0505,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0506,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0507,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0508,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0509,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0510,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0511,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0512,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0513,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0514,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0515,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0516,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0517,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0518,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0519,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0600,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0601,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0602,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0603,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0604,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0605,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0606,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0607,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0608,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0609,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0610,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0611,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0612,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0613,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0614,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0615,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0616,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0617,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0618,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0619,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0700,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0701,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0702,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0703,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0704,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0705,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0706,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0707,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0708,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0709,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0710,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0711,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0712,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0713,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0714,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0715,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0716,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0717,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0718,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0719,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0800,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0801,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0802,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0803,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0804,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0805,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0806,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0807,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0808,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0809,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0810,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0811,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0812,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0813,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0814,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0815,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0816,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0817,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0818,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0819,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0900,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0901,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0902,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0903,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0904,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0905,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0906,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0907,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0908,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0909,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0910,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0911,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0912,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0913,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0914,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0915,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0916,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0917,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0918,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z0919,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1000,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1001,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1002,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1003,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1004,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1005,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1006,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1007,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1008,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1009,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1010,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1011,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1012,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1013,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1014,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1015,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1016,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1017,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1018,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1019,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1100,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1101,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1102,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1103,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1104,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1105,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1106,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1107,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1108,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1109,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1110,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1111,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1112,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1113,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1114,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1115,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1116,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1117,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1118,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1119,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1200,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1201,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1202,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1203,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1204,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1205,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1206,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1207,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1208,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1209,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1210,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1211,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1212,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1213,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1214,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1215,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1216,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1217,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1218,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1219,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1300,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1301,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1302,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1303,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1304,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1305,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1306,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1307,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1308,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1309,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1310,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1311,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1312,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1313,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1314,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1315,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1316,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1317,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1318,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1319,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1400,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1401,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1402,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1403,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1404,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1405,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1406,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1407,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1408,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1409,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1410,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1411,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1412,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1413,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1414,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1415,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1416,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1417,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1418,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1419,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1500,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1501,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1502,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1503,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1504,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1505,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1506,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1507,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1508,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1509,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1510,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1511,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1512,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1513,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1514,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1515,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1516,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1517,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1518,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1519,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1600,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1601,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1602,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1603,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1604,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1605,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1606,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1607,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1608,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1609,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1610,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1611,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1612,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1613,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1614,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1615,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1616,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1617,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1618,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1619,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1700,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1701,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1702,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1703,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1704,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1705,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1706,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1707,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1708,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1709,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1710,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1711,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1712,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1713,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1714,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1715,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1716,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1717,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1718,16.8,12,8.5,1,0
+live_forecast,Live forecast (2026-12-09),Z1719,16.8,12,8.5,1,0

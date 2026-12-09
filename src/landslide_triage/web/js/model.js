@@ -1,26 +1,26 @@
-/* The triage model, in the browser.
+/* The triage & predictive-pattern model, in the browser.
  *
- * A line-by-line port of src/landslide_triage/triage.py, screening.py,
- * guardrails.py and whatif.py. The constants come from the data bundle, which
- * the Python build writes from those modules. Keep the arithmetic in the same
- * order as the Python code: selfCheck() below re-computes the pipeline's own
- * results for the preset scenarios and reports any difference (Method page,
- * and tests/test_website.py in Node.js).
+ * Line-by-line port of pattern.py, triage.py, screening.py, guardrails.py and
+ * whatif.py. Also provides live Open-Meteo Forecast API point queries so users
+ * can inspect any coordinate on Earth in real time.
  *
- * No DOM here, so the same file runs in Node for the test.
+ * No DOM here, so the same file runs in Node for tests/test_website.py.
  */
 (function () {
   'use strict';
   const D = window.LST_DATA;
   const K = D.constants;
+  const PAT = D.pattern || null;
   const CLASSES = ['RED', 'AMBER', 'GREEN'];
-  const CODE = { GREEN: 0, AMBER: 1, RED: 2 };      // compact class codes for the Europe grid
+  const CODE = { GREEN: 0, AMBER: 1, RED: 2 };
   const STEP = D.region.grid_step_deg;
+  const CASE = D.case || {};
+  const BASE = CASE.base_scenario || D.scenarios[0].id;
+  const TRACKED_CATEGORIES = ['landslide', 'mudslide', 'rock_fall', 'debris_flow', 'complex', 'riverbank_collapse'];
+  const TRACKED_SIZES = ['small', 'medium', 'large_plus'];
 
   // ---- Python-compatible arithmetic ---------------------------------------
 
-  // round(x, n) as Python does it: the exact decimal value of the double,
-  // ties to even. Fast path when x is clearly not at a tie.
   function pyRound(x, n) {
     const m = n === 3 ? 1000 : n === 2 ? 100 : Math.pow(10, n);
     const y = x * m, fl = Math.floor(y), fr = y - fl;
@@ -46,7 +46,6 @@
   }
   const pyRoundInt = x => exactRound(x, 0);
 
-  // sum() of floats as Python 3.12+ does it (Neumaier compensated summation).
   function pySum(xs) {
     let s = 0, c = 0;
     for (const x of xs) {
@@ -70,31 +69,202 @@
 
   function defaults() {
     return {
-      scenario: 'storm',        // calm | storm | drought_storm | custom
-      rainScale: 1,             // forecast uncertainty: x0.5 .. x2
-      climate: 0,               // degrees C of warming; extreme rain +7 % per degree (Clausius-Clapeyron)
-      dryDays: null,            // null: as the scenario says
-      storm: { lat: 46.3, lon: 13.6, peak: 170, radius: 260 },   // "your own storm": centre, mm in 72 h, km
+      scenario: CASE.default_scenario || D.scenarios[0].id,
+      rainScale: 1,
+      climate: 0,
+      dryDays: null,
+      ant14: null,
+      gaugeRain: null,
+      gaugeSource: '',
+      extraCauses: [],
+      terrainOverride: '',
+      storm: Object.assign({ lat: 45.5, lon: -123.0, peak: 160, radius: 260 }, CASE.storm || {}),
       rainThreshold: K.RAIN_THRESHOLD_MM,
       droughtDays: K.DROUGHT_DAYS,
       droughtAmp: K.DROUGHT_AMPLIFIER,
       redHazard: K.RED_HAZARD, redRisk: K.RED_RISK,
       amberHazard: K.AMBER_HAZARD, amberRisk: K.AMBER_RISK,
-      shared: true,             // the road operator's inspections reach the triage (data space)
+      shared: true,
     };
   }
   const CLIMATE_PER_DEGREE = 0.07;
   function rainFactor(P) { return P.rainScale * (1 + CLIMATE_PER_DEGREE * P.climate); }
   function isDefault(P) {
     const d = defaults();
-    return ['rainScale', 'climate', 'dryDays', 'rainThreshold', 'droughtDays', 'droughtAmp',
-      'redHazard', 'redRisk', 'amberHazard', 'amberRisk'].every(k => P[k] === d[k]) && P.scenario !== 'custom';
+    return ['rainScale', 'climate', 'dryDays', 'ant14', 'gaugeRain', 'terrainOverride', 'rainThreshold', 'droughtDays', 'droughtAmp',
+      'redHazard', 'redRisk', 'amberHazard', 'amberRisk'].every(k => P[k] === d[k])
+      && !(P.extraCauses && P.extraCauses.length) && P.scenario !== 'custom';
   }
 
-  // ---- hazard, exposure, classes (triage.py, screening.py) ------------------
+  // ---- inferred predictive pattern (pattern.py) ---------------------------
 
-  function zoneHazard(susc, rain, dry, P) {
-    const s = 0.1 + 0.225 * (susc - 1);                 // class 1 -> 0.1, class 5 -> 1.0
+  function combineProbs(pT, pC, prior, keys) {
+    const raw = {};
+    let s = 0;
+    for (const k of keys) {
+      const pt = Math.max(1e-4, Number(pT[k] || 1e-4));
+      const pc = Math.max(1e-4, Number(pC[k] || 1e-4));
+      const pr = Math.max(1e-4, Number(prior[k] || 1e-4));
+      raw[k] = (pt * pc) / Math.pow(pr, 0.7);
+      s += raw[k];
+    }
+    if (!s) s = 1.0;
+    const out = {};
+    for (const k of keys) out[k] = pyRound(raw[k] / s, 3);
+    return out;
+  }
+
+  function lookupRainRR(rain72) {
+    if (!PAT) return 1.0;
+    for (const row of PAT.weather_response.rain72_curve) {
+      if ((row.lo <= rain72 && rain72 < row.hi) || row.bin.endsWith('+')) {
+        return Number(row.relative_risk || 1.0);
+      }
+    }
+    return 1.0;
+  }
+
+  function lookupAnt14RR(ant14) {
+    if (!PAT) return 1.0;
+    for (const row of PAT.weather_response.ant14_curve) {
+      if ((row.lo <= ant14 && ant14 < row.hi) || row.bin.endsWith('+')) {
+        return Number(row.relative_risk || 1.0);
+      }
+    }
+    return 1.0;
+  }
+
+  function detectActiveCause(rain72, ant14, ft, melt, extraCauses, lat) {
+    const extras = new Set(extraCauses || []);
+    const absLat = Math.abs(lat === undefined || lat === null ? 45.0 : lat);
+    if (extras.has('earthquake') && rain72 < 120.0) return 'earthquake';
+    if (extras.has('mining') && rain72 < 70.0) return 'mining';
+    if (extras.has('construction') && rain72 < 60.0) return 'construction';
+    if (extras.has('leaking_pipe') && rain72 < 40.0) return 'leaking_pipe';
+    if (rain72 >= 180.0 && absLat <= 32.0) return 'tropical_cyclone';
+    if (rain72 >= 55.0) return 'downpour';
+    if (ant14 >= 110.0 && rain72 >= 20.0) return 'continuous_rain';
+    if (melt >= 1 && rain72 >= 8.0) return 'snowfall_snowmelt';
+    if (rain72 >= 15.0) return 'rain';
+    if (ft >= 1) return 'freeze_thaw';
+    if (melt >= 1) return 'snowfall_snowmelt';
+    return 'no_apparent_trigger';
+  }
+
+  function predictOutcome(terrain, rain72, ant14, dry, ft, melt, extraCauses, P, lat) {
+    if (!PAT || !PAT.calibration) return null;
+    const cal = PAT.calibration;
+    const extras = extraCauses || [];
+    const baseTerrain = (P && P.terrainOverride) ? P.terrainOverride : terrain;
+    const effTerrain = extras.indexOf('wildfire_burn') >= 0
+      ? 'burned_area'
+      : (baseTerrain && PAT.terrains[baseTerrain] ? baseTerrain : 'default');
+    const tp = PAT.terrains[effTerrain] || PAT.terrains.default;
+    const activeCause = detectActiveCause(rain72, ant14, ft, melt, extras, lat);
+    const cp = PAT.causes[activeCause] || PAT.causes.rain;
+
+    const thr = P ? Number(P.rainThreshold) : Number(cal.rain_full_mm);
+    const ddThr = P ? Number(P.droughtDays) : Number(cal.drought_days);
+    const dAmp = P ? Number(P.droughtAmp) : Number(cal.drought_amp);
+
+    const wetThr = Number(cal.ant14_wet_mm);
+    const wetFrac = Math.max(0.0, Math.min(1.0, (ant14 - wetThr * 0.4) / Math.max(1.0, wetThr * 0.9)));
+    const satAmp = 1.0 + (Number(cal.ant14_max_amp) - 1.0) * wetFrac;
+
+    const droughtActive = dry >= ddThr && rain72 >= Number(cal.drought_min_rain_mm);
+    const effRain = rain72 * tp.sensitivity * satAmp * (droughtActive ? dAmp : 1.0);
+    const rainRatio = effRain / Math.max(1.0, thr);
+    const trigger = 0.1 + 0.9 * Math.min(1.0, rainRatio);
+
+    let extraBoost = 0.0;
+    if (ft >= 1) {
+      const ftScale = (effTerrain === 'bluff' || effTerrain === 'above_coast' || effTerrain === 'above_road') ? 1.35 : 1.0;
+      extraBoost += Number(cal.freeze_thaw_bonus) * ftScale;
+    }
+    if (melt >= 1) extraBoost += Number(cal.snowmelt_bonus);
+    for (const key of extras) {
+      const spec = PAT.extra_causes[key];
+      if (spec) {
+        const aff = Number((spec.affinities && spec.affinities[effTerrain]) || 1.0);
+        extraBoost += Number(spec.hazard_boost) * aff;
+      }
+    }
+
+    const rrRain = lookupRainRR(rain72);
+    const rrAnt = lookupAnt14RR(ant14);
+    const rrTotal = pyRound(Math.max(0.2, rrRain * Math.pow(rrAnt, 0.4) * (1.0 + extraBoost * 4.0)), 1);
+
+    const catProbs = combineProbs(tp.category_probs, cp.category_probs, PAT.priors.category, TRACKED_CATEGORIES);
+    let sizeProbs = combineProbs(tp.size_probs, cp.size_probs, PAT.priors.size, TRACKED_SIZES);
+
+    if (rain72 >= tp.rain72_p75 * 1.4 || extras.indexOf('earthquake') >= 0) {
+      const bump = Math.min(0.18, 0.08 + 0.08 * Math.min(1.0, rain72 / Math.max(1.0, thr)));
+      const lp = Math.min(0.65, sizeProbs.large_plus + bump);
+      const rem = Math.max(1e-4, 1.0 - lp);
+      const smTot = Math.max(1e-4, sizeProbs.small + sizeProbs.medium);
+      sizeProbs = {
+        small: pyRound(sizeProbs.small / smTot * rem, 3),
+        medium: pyRound(sizeProbs.medium / smTot * rem, 3),
+        large_plus: pyRound(lp, 3),
+      };
+    }
+
+    const sortedCats = TRACKED_CATEGORIES.slice().sort((a, b) => catProbs[b] - catProbs[a]);
+    const topCat = sortedCats[0], secCat = sortedCats[1];
+    const topCatP = catProbs[topCat], secCatP = catProbs[secCat];
+    const topSize = TRACKED_SIZES.slice().sort((a, b) => sizeProbs[b] - sizeProbs[a])[0];
+    const fatalP = pyRound(Math.min(0.85, 0.55 * tp.fatal_rate + 0.45 * cp.fatal_rate + 0.15 * sizeProbs.large_plus), 3);
+
+    const tLbl = tp.label, cLbl = cp.label;
+    const catLbl = PAT.labels.categories[topCat] || topCat;
+    const secLbl = PAT.labels.categories[secCat] || secCat;
+    const sizeLbl = PAT.labels.sizes[topSize] || topSize;
+
+    let narrative;
+    if (rain72 >= tp.rain72_median || extraBoost >= 0.14) {
+      const vsMed = rain72 >= tp.rain72_median
+        ? ('exceeds the ' + f0(tp.rain72_median) + ' mm median trigger')
+        : 'combines with active non-weather stressors';
+      const satTxt = ant14 >= wetThr * 0.6 ? (' on wet ground (' + f0(ant14) + ' mm in prior 14 d)') : '';
+      narrative = 'Under ' + cLbl.toLowerCase() + ' (' + f0(rain72) + ' mm/72 h' + satTxt + '), ' +
+        tLbl.toLowerCase() + ' ' + vsMed + ' (' + rrTotal.toFixed(1) + '× baseline rate). Most likely outcome: ' +
+        catLbl.toLowerCase() + ' (' + Math.round(topCatP * 100) + '%) or ' + secLbl.toLowerCase() + ' (' +
+        Math.round(secCatP * 100) + '%), ' + sizeLbl.toLowerCase() + ' scale; historical fatality risk ' +
+        Math.round(fatalP * 100) + '%.';
+    } else {
+      narrative = 'Forecast ' + f0(rain72) + ' mm/72 h stays below the ' + f0(tp.rain72_median) +
+        ' mm median trigger for ' + tLbl.toLowerCase() + ' (' + rrTotal.toFixed(1) + '× baseline). ' +
+        'Residual risk is mainly ' + catLbl.toLowerCase() + ' (' + Math.round(topCatP * 100) + '%) from ' +
+        cLbl.toLowerCase() + '.';
+    }
+
+    return {
+      terrain: effTerrain, terrain_label: tLbl,
+      active_cause: activeCause, active_cause_label: cLbl,
+      trigger: pyRound(trigger, 4), extra_boost: pyRound(extraBoost, 3),
+      sat_amp: pyRound(satAmp, 3), drought_active: droughtActive,
+      relative_risk: rrTotal,
+      top_category: topCat, top_category_label: catLbl, category_probs: catProbs,
+      top_size: topSize, top_size_label: sizeLbl, size_probs: sizeProbs,
+      fatal_risk: fatalP, narrative,
+    };
+  }
+
+  // ---- hazard, exposure, classes (triage.py, screening.py) ----------------
+
+  function zoneHazard(susc, rain, dry, P, extra) {
+    const s = 0.1 + 0.225 * (susc - 1);
+    const e = extra || {};
+    const ant14 = e.ant14 || 0;
+    const ft = e.ft || 0;
+    const melt = e.melt || 0;
+    const terrain = e.terrain || 'natural_slope';
+    const lat = e.lat === undefined ? 45.0 : e.lat;
+    if (PAT && PAT.calibration) {
+      const pred = predictOutcome(terrain, rain, ant14, dry, ft, melt, P.extraCauses || [], P, lat);
+      const h = s * pred.trigger + pred.extra_boost * (0.45 + 0.55 * s);
+      return pyRound(Math.min(1.0, h), 3);
+    }
     let ratio = rain / P.rainThreshold;
     if (dry >= P.droughtDays && rain >= K.DROUGHT_MIN_RAIN_MM) ratio *= P.droughtAmp;
     const trigger = 0.1 + 0.9 * Math.min(1.0, ratio);
@@ -118,12 +288,12 @@
     return pyRound(Math.max(a.criticality, Math.min(1.0, a.population / 500.0)), 3);
   }
 
-  // ---- level 1: Europe screening ------------------------------------------
+  // ---- level 1: global/regional screening ---------------------------------
 
   const C = D.cells, NC = C.id.length;
   const EXPO = Float64Array.from(C.pop, cellExposure);
   const CELL_INDEX = new Map(C.id.map((id, i) => [id, i]));
-  const PILOT_INDEX = CELL_INDEX.get(D.region.pilot_cell);
+  const PILOT_INDEX = CELL_INDEX.has(D.region.pilot_cell) ? CELL_INDEX.get(D.region.pilot_cell) : 0;
 
   function stormBump(lat, lon, P) {
     const s = P.storm, sig = s.radius / 2, d = km(lat, lon, s.lat, s.lon);
@@ -131,35 +301,46 @@
   }
 
   function cellWeather(P) {
-    const rain = new Float64Array(NC), dry = new Float64Array(NC), f = rainFactor(P);
+    const rain = new Float64Array(NC), dry = new Float64Array(NC), ant14 = new Float64Array(NC);
+    const ft = new Uint8Array(NC), melt = new Uint8Array(NC);
+    const f = rainFactor(P);
+    const hasGauge = P.gaugeRain !== null && P.gaugeRain !== undefined;
     if (P.scenario === 'custom') {
-      const base = D.cellRain.calm;
+      const base = D.cellRain[BASE];
       for (let i = 0; i < NC; i++) {
-        rain[i] = (base.rain[i] + stormBump(C.lat[i] + STEP / 2, C.lon[i] + STEP / 2, P)) * f;
+        rain[i] = hasGauge ? P.gaugeRain * f : (base.rain[i] + stormBump(C.lat[i] + STEP / 2, C.lon[i] + STEP / 2, P)) * f;
         dry[i] = P.dryDays === null ? 4 : P.dryDays;
+        ant14[i] = P.ant14 === null ? (base.ant14 ? base.ant14[i] : 0) : P.ant14;
+        ft[i] = base.ft ? base.ft[i] : 0;
+        melt[i] = base.melt ? base.melt[i] : 0;
       }
     } else {
       const w = D.cellRain[P.scenario];
       for (let i = 0; i < NC; i++) {
-        rain[i] = f === 1 ? w.rain[i] : w.rain[i] * f;
+        rain[i] = hasGauge ? P.gaugeRain * f : (f === 1 ? w.rain[i] : w.rain[i] * f);
         dry[i] = P.dryDays === null ? w.dry[i] : P.dryDays;
+        ant14[i] = P.ant14 === null ? (w.ant14 ? w.ant14[i] : 0) : P.ant14;
+        ft[i] = w.ft ? w.ft[i] : 0;
+        melt[i] = w.melt ? w.melt[i] : 0;
       }
     }
-    return { rain, dry };
+    return { rain, dry, ant14, ft, melt };
   }
 
   function screen(P) {
-    const { rain, dry } = cellWeather(P);
+    const { rain, dry, ant14, ft, melt } = cellWeather(P);
     const hazard = new Float64Array(NC), risk = new Float64Array(NC), cls = new Uint8Array(NC);
+    const terrains = C.terrain || [];
     for (let i = 0; i < NC; i++) {
-      const h = zoneHazard(C.susc[i], rain[i], dry[i], P);
+      const h = zoneHazard(C.susc[i], rain[i], dry[i], P, {
+        ant14: ant14[i], ft: ft[i], melt: melt[i], terrain: terrains[i] || 'natural_slope', lat: C.lat[i],
+      });
       const r = pyRound(h * EXPO[i], 3);
       hazard[i] = h; risk[i] = r; cls[i] = CODE[classify(h, r, P)];
     }
-    return { hazard, risk, cls, rain, dry, exposure: EXPO };
+    return { hazard, risk, cls, rain, dry, ant14, ft, melt, exposure: EXPO };
   }
 
-  // Cells to look at first: RED before AMBER, then by risk (screening.hotspots).
   function hotspots(sc, n) {
     const idx = [];
     for (let i = 0; i < NC; i++) if (sc.cls[i]) idx.push(i);
@@ -167,39 +348,69 @@
     return n ? idx.slice(0, n) : idx;
   }
 
-  // ---- level 2: asset triage in the pilot valley (triage.py) ------------------
+  // ---- level 2: asset triage (triage.py) ----------------------------------
 
   const Z = D.zones, NZ = Z.length;
   const ZONE_AT_CELL = new Map(Z.map(z => [z.col + ',' + z.row, z]));
   const ASSETS = D.assets;
   const ASSET = Object.fromEntries(ASSETS.map(a => [a.asset_id, a]));
   const INSPECTION = Object.fromEntries(D.inspections.map(i => [i.asset_id, i]));
-  const LATEST_INVENTORY = D.landslides.reduce((m, e) => (e.date > m ? e.date : m), '');
+  const LATEST_INVENTORY = D.landslides.reduce((m, e) => (e.date && e.date > m ? e.date : m), '');
 
   function zoneWeather(P) {
-    const rain = new Float64Array(NZ), dry = new Float64Array(NZ), f = rainFactor(P);
+    const rain = new Float64Array(NZ), dry = new Float64Array(NZ), ant14 = new Float64Array(NZ);
+    const ft = new Uint8Array(NZ), melt = new Uint8Array(NZ);
+    const f = rainFactor(P);
+    const hasGauge = P.gaugeRain !== null && P.gaugeRain !== undefined;
     if (P.scenario === 'custom') {
-      const base = D.zoneRain.calm;
+      const base = D.zoneRain[BASE];
       for (let i = 0; i < NZ; i++) {
         const z = Z[i];
-        rain[i] = (base.rain[i] + stormBump((z.lat_min + z.lat_max) / 2, (z.lon_min + z.lon_max) / 2, P)) * f;
+        rain[i] = hasGauge ? P.gaugeRain * f : (base.rain[i] + stormBump((z.lat_min + z.lat_max) / 2, (z.lon_min + z.lon_max) / 2, P)) * f;
         dry[i] = P.dryDays === null ? 4 : P.dryDays;
+        ant14[i] = P.ant14 === null ? (base.ant14 ? base.ant14[i] : 0) : P.ant14;
+        ft[i] = base.ft ? base.ft[i] : 0;
+        melt[i] = base.melt ? base.melt[i] : 0;
       }
     } else {
       const w = D.zoneRain[P.scenario];
       for (let i = 0; i < NZ; i++) {
-        rain[i] = f === 1 ? w.rain[i] : w.rain[i] * f;
+        rain[i] = hasGauge ? P.gaugeRain * f : (f === 1 ? w.rain[i] : w.rain[i] * f);
         dry[i] = P.dryDays === null ? w.dry[i] : P.dryDays;
+        ant14[i] = P.ant14 === null ? (w.ant14 ? w.ant14[i] : 0) : P.ant14;
+        ft[i] = w.ft ? w.ft[i] : 0;
+        melt[i] = w.melt ? w.melt[i] : 0;
       }
     }
-    return { rain, dry };
+    return { rain, dry, ant14, ft, melt };
+  }
+
+  function zoneMovement(P) {
+    return (D.zoneMove || {})[P.scenario === 'custom' ? BASE : P.scenario] || [];
   }
 
   function zoneHazards(P) {
-    const { rain, dry } = zoneWeather(P);
+    const { rain, dry, ant14, ft, melt } = zoneWeather(P);
+    const move = zoneMovement(P);
     const out = {};
-    Z.forEach((z, i) => { out[z.zone_id] = { hazard: zoneHazard(z.susceptibility, rain[i], dry[i], P), rain: rain[i], dry: dry[i] }; });
+    Z.forEach((z, i) => {
+      const h = zoneHazard(z.susceptibility, rain[i], dry[i], P, {
+        ant14: ant14[i], ft: ft[i], melt: melt[i], terrain: z.terrain || 'natural_slope', lat: z.lat_min,
+      });
+      const mv = move[i] || null;
+      out[z.zone_id] = {
+        hazard: mv ? Math.max(h, mv.hazard) : h, rainHazard: h, movement: mv,
+        rain: rain[i], dry: dry[i], ant14: ant14[i], ft: ft[i], melt: melt[i],
+      };
+    });
     return out;
+  }
+
+  function movementReason(mv, rainHazard) {
+    const speed = mv.reported || (mv.velocity_m_per_day + ' m/day');
+    const trend = mv.stage ? ', ' + mv.stage + ' (power-law x = ' + mv.x.toFixed(2) + ')' : '';
+    const lead = mv.hazard > rainHazard ? 'sets the hazard' : 'below the rain hazard';
+    return 'Measured movement, ' + mv.name + ': ' + speed + ' on ' + mv.date + ', ' + mv.class_name + trend + '; ' + lead;
   }
 
   function midpoint(a) {
@@ -217,7 +428,6 @@
     return best;
   }
 
-  // Python's f"{x:.0f}" and f"{x:.1f}" (ties to even), so the reasons read the same as the pipeline's.
   const f0 = x => exactRound(x, 0).toFixed(0);
   const f1 = x => exactRound(x, 1).toFixed(1);
 
@@ -242,16 +452,45 @@
       }
       let hazard = best;
       const zi = zh[bz.zone_id];
+      const terrain = a.terrain || bz.terrain || 'natural_slope';
+      const pred = predictOutcome(terrain, zi.rain, zi.ant14, zi.dry, zi.ft, zi.melt, P.extraCauses || [], P, lat);
+
       const reasons = ['Susceptibility class ' + bz.susceptibility + ' at zone ' + bz.zone_id + (bz === home ? '' : ' (upslope neighbour)')];
       const ev = [
-        { kind: 'zone', label: 'Susceptibility zone ' + bz.zone_id, value: 'class ' + bz.susceptibility, layer: 'zones', record_id: bz.zone_id, url: '', shared_under: '' },
-        { kind: 'rainfall', label: '72 h rain at ' + bz.zone_id, value: f0(zi.rain) + ' mm, ' + f0(zi.dry) + ' dry days before', layer: 'scenarios', record_id: (P.scenario) + '/' + bz.zone_id, url: '', shared_under: '' },
+        { kind: 'zone', label: 'Susceptibility zone ' + bz.zone_id, value: 'class ' + bz.susceptibility + ', ' + terrain.replace(/_/g, ' '), layer: 'zones', record_id: bz.zone_id, url: '', shared_under: '' },
+        { kind: 'rainfall', label: 'Weather at ' + bz.zone_id, value: f0(zi.rain) + ' mm/72 h, ' + f0(zi.ant14) + ' mm prior 14 d, ' + f0(zi.dry) + ' dry d', layer: 'scenarios', record_id: P.scenario + '/' + bz.zone_id, url: '', shared_under: '' },
       ];
-      reasons.push(f0(zi.rain) + ' mm rain in 72 h (threshold ' + f0(P.rainThreshold) + ' mm)');
+      reasons.push(f0(zi.rain) + ' mm rain in 72 h (calibrated full trigger ' + f0(P.rainThreshold) + ' mm)');
+      if (zi.ant14 >= 60) reasons.push('Wet ground: ' + f0(zi.ant14) + ' mm rainfall over prior 14 days amplifies slope instability');
       const drought = zi.dry >= P.droughtDays && zi.rain >= K.DROUGHT_MIN_RAIN_MM;
       if (drought) reasons.push('Storm after ' + f0(zi.dry) + ' dry days: cracked soil lets water in deeper');
+      if (zi.ft >= 1) reasons.push('Freeze-thaw cycling (' + zi.ft + ' day(s) crossing 0 °C) weakens fractured rock');
+      if (zi.melt >= 1) reasons.push('Active snowmelt adds meltwater infiltration on top of rainfall');
+      if (pred) {
+        reasons.push('Inferred pattern (' + pred.terrain_label + '): ' + pred.active_cause_label + ' -> likely ' +
+          pred.top_category_label.toLowerCase() + ' (' + Math.round(pred.category_probs[pred.top_category] * 100) + '%), ' +
+          pred.top_size_label.toLowerCase() + ' scale (' + pred.relative_risk.toFixed(1) + '× baseline rate)');
+        ev.push({
+          kind: 'pattern', label: 'Predictive pattern: ' + pred.terrain_label,
+          value: pred.top_category_label + ' (' + Math.round(pred.category_probs[pred.top_category] * 100) + '%), ' + pred.top_size_label + ', ' + pred.relative_risk.toFixed(1) + '× baseline',
+          layer: D.sources.pattern ? 'pattern' : 'landslides',
+          record_id: pred.terrain + '/' + pred.active_cause, url: '', shared_under: '',
+        });
+      }
 
-      let confidence = 0.6;
+      let confidence = pred ? 0.65 : 0.60;
+      if (P.gaugeRain !== null && P.gaugeRain !== undefined) {
+        confidence -= 0.10;
+        const gsrc = P.gaugeSource || 'manual gauge / VHF radio';
+        reasons.push('Offline local input (' + gsrc + '): ' + f0(P.gaugeRain) + ' mm/72 h; confidence lowered without live cloud forecast');
+        ev.push({ kind: 'rainfall', label: 'Offline local input', value: f0(P.gaugeRain) + ' mm/72 h (' + gsrc + ')', layer: 'scenarios', record_id: 'offline-local-input', url: '', shared_under: '' });
+      }
+      const mv = zi.movement;
+      if (mv) {
+        reasons.push(movementReason(mv, zi.rainHazard));
+        ev.push({ kind: 'movement', label: 'Movement of ' + mv.name, value: (mv.reported || mv.velocity_m_per_day) + ' on ' + mv.date + ' (' + mv.class_name + ')', layer: 'movement', record_id: mv.compartment_id + '/' + mv.date, url: mv.url, shared_under: '' });
+        if (mv.age_days <= K.MOVEMENT_FRESH_DAYS) confidence += 0.15;
+      }
       const nearBh = D.boreholes.map(b => [km(lat, lon, b.lat, b.lon), b])
         .filter(x => x[0] <= K.BOREHOLE_RADIUS_KM).sort((x, y) => x[0] - y[0]);
       if (nearBh.length) {
@@ -261,23 +500,22 @@
         confidence += 0.15;
         reasons.push('Borehole ' + b.borehole_id + ' (' + f1(d) + ' km): ' + b.soil.replace(/_/g, ' ') + ', bedrock at ' + f1(b.depth_to_bedrock_m) + ' m');
         ev.push({ kind: 'borehole', label: 'Borehole ' + b.borehole_id, value: b.soil + ', bedrock ' + f1(b.depth_to_bedrock_m) + ' m', layer: 'boreholes', record_id: b.borehole_id, url: b.record_url, shared_under: '' });
-      } else {
-        reasons.push('No borehole within 2 km: soil assumed average');
       }
 
       const past = D.landslides.map(e => [km(lat, lon, e.lat, e.lon), e])
         .sort((x, y) => x[0] - y[0]).filter(x => x[0] <= K.HISTORY_RADIUS_KM);
       if (past.length) {
         hazard += K.HISTORY_BONUS;
+        confidence += 0.10;
         const latest = past.reduce((m, x) => (x[1].date > m ? x[1].date : m), '');
         reasons.push(past.length + ' past landslide(s) within ' + f0(K.HISTORY_RADIUS_KM) + ' km, latest ' + latest);
-        for (const [d, e] of past) {
+        for (const [d, e] of past.slice(0, 5)) {
           ev.push({ kind: 'landslide', label: 'Past landslide ' + e.event_id, value: e.kind + ', ' + e.date + ', ' + f1(d) + ' km away', layer: 'landslides', record_id: e.event_id, url: e.record_url, shared_under: '' });
         }
       }
       if (LATEST_INVENTORY && daysBetween(K.TODAY, LATEST_INVENTORY) > 3 * 365) {
         confidence -= 0.05;
-        reasons.push('Landslide inventory last updated ' + LATEST_INVENTORY.slice(0, 4) + ': history may be incomplete');
+        reasons.push('Historical inventory runs to ' + LATEST_INVENTORY.slice(0, 4) + ': newer unrecorded slides may exist');
       }
 
       const insp = shared ? INSPECTION[a.asset_id] : undefined;
@@ -301,24 +539,162 @@
       results.push({
         id: a.asset_id, asset: a, cls: classify(hazard, risk, P), hazard, risk, exposure: exp,
         confidence: pyRound(Math.max(0.1, Math.min(0.95, confidence)), 2),
-        reasons, evidence: ev, zone: bz.zone_id, home: home.zone_id, rain: zi.rain, dry: zi.dry, drought,
+        reasons, evidence: ev, zone: bz.zone_id, home: home.zone_id,
+        rain: zi.rain, dry: zi.dry, ant14: zi.ant14, ft: zi.ft, melt: zi.melt,
+        drought, movement: mv, prediction: pred,
       });
     }
     results.sort((x, y) => (CLASSES.indexOf(x.cls) - CLASSES.indexOf(y.cls)) || (y.risk - x.risk));
     return results;
   }
 
-  // Is a storm active anywhere in the valley? (the input to rule G3)
   function stormRain(zh) {
     let m = 0;
     for (const k in zh) m = Math.max(m, zh[k].rain);
     return m;
   }
 
-  // ---- guardrails (guardrails.py) ---------------------------------------------
+  // ---- 7-day forecast trajectory & live browser Open-Meteo query ----------
+
+  function predictDailyForecast(terrain, dailyRows, susc, expo, P, lat) {
+    if (!dailyRows || !dailyRows.length) return [];
+    const f = rainFactor(P);
+    return dailyRows.map(d => {
+      const r72 = d.rain_72h_mm * f;
+      const ant = P.ant14 === null ? (d.ant_14d_mm || 0) : P.ant14;
+      const dry = P.dryDays === null ? (d.dry_days || 0) : P.dryDays;
+      const h = zoneHazard(susc, r72, dry, P, { ant14: ant, ft: d.ft || 0, melt: d.snowmelt || 0, terrain, lat });
+      const risk = pyRound(h * expo, 3);
+      const cls = classify(h, risk, P);
+      const pred = predictOutcome(terrain, r72, ant, dry, d.ft || 0, d.snowmelt || 0, P.extraCauses || [], P, lat);
+      return {
+        date: d.date, rain_mm: pyRound(d.rain_mm * f, 1), rain_72h_mm: pyRound(r72, 1),
+        ant_14d_mm: pyRound(ant, 1), dry_days: dry, ft: d.ft || 0, snowmelt: d.snowmelt || 0,
+        tmin: d.tmin, tmax: d.tmax, hazard: h, risk, cls, pred,
+      };
+    });
+  }
+
+  function fetchLivePointForecast(lat, lon) {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(4) +
+      '&longitude=' + lon.toFixed(4) +
+      '&daily=precipitation_sum,rain_sum,snowfall_sum,temperature_2m_max,temperature_2m_min' +
+      '&past_days=14&forecast_days=7&timezone=UTC';
+    return fetch(url).then(res => {
+      if (!res.ok) throw new Error('Open-Meteo HTTP ' + res.status);
+      return res.json();
+    }).then(data => {
+      const dl = data.daily || {};
+      const dates = dl.time || [];
+      const precip = (dl.precipitation_sum || []).map(v => Number(v || 0));
+      const snow = (dl.snowfall_sum || []).map(v => Number(v || 0));
+      const tmax = (dl.temperature_2m_max || []).map(v => Number(v || 0));
+      const tmin = (dl.temperature_2m_min || []).map(v => Number(v || 0));
+      const n = dates.length;
+      const feats = [];
+      for (let t = 0; t < n; t++) {
+        let r72 = 0, ant14 = 0, snow7 = 0, ft = 0;
+        for (let k = Math.max(0, t - 2); k <= t; k++) {
+          r72 += precip[k];
+          if (tmin[k] < 0 && tmax[k] > 1) ft++;
+        }
+        for (let k = Math.max(0, t - 16); k < Math.max(0, t - 2); k++) ant14 += precip[k];
+        for (let k = Math.max(0, t - 6); k <= t; k++) snow7 += snow[k];
+        let dry = 0, idx = t - 3;
+        while (idx >= 0 && dry < 90 && precip[idx] < 1.0) { dry++; idx--; }
+        feats.push({
+          date: dates[t], rain_mm: pyRound(precip[t], 1), rain_72h_mm: pyRound(r72, 1),
+          ant_14d_mm: pyRound(ant14, 1), dry_days: dry, snow_cm: pyRound(snow7, 1),
+          snowmelt: (snow7 >= 2.0 && tmax[t] >= 2.0) ? 1 : 0, ft,
+          tmin: pyRound(tmin[t], 1), tmax: pyRound(tmax[t], 1),
+        });
+      }
+      const split = Math.min(14, Math.max(0, n - 7));
+      const daily = feats.slice(split);
+      return { lat, lon, elevation_m: Math.round(Number(data.elevation || 0)), daily, fetched_at: new Date().toISOString() };
+    });
+  }
+
+  function offlinePointFallback(lat, lon) {
+    const fc = D.forecastDaily || {};
+    const cells = fc.cells || {};
+    let bestId = null, bestI = -1, bestD = Infinity;
+    for (let i = 0; i < NC; i++) {
+      const id = C.id[i];
+      if (!cells[id] || !cells[id].length) continue;
+      const d = km(lat, lon, C.lat[i] + STEP / 2, C.lon[i] + STEP / 2);
+      if (d < bestD) { bestD = d; bestI = i; bestId = id; }
+    }
+    const daily = bestId ? cells[bestId] : (fc.pilot || []);
+    const fm = (D.meta && D.meta.forecastMeta) || {};
+    return {
+      lat, lon,
+      elevation_m: (bestI >= 0 && C.elev && C.elev[bestI]) ? Math.round(C.elev[bestI]) : 0,
+      daily,
+      fetched_at: fm.fetched_at || (fm.forecast_start ? fm.forecast_start + 'T00:00:00Z' : 'cached'),
+      offline: true,
+      cachedCell: bestId || D.region.pilot_cell,
+      cachedPlace: bestI >= 0 ? C.near[bestI] : D.pilot.name,
+      cachedDistKm: isFinite(bestD) ? Math.round(bestD) : 0,
+    };
+  }
+
+  function buildOfflineBulletin(results, P, pilotName, blackout) {
+    const fm = (D.meta && D.meta.forecastMeta) || {};
+    const rainMax = results.reduce((m, r) => Math.max(m, r.rain || 0), 0);
+    const red = results.filter(r => r.cls === 'RED');
+    const amber = results.filter(r => r.cls === 'AMBER');
+    const green = results.filter(r => r.cls === 'GREEN');
+    const hasGauge = P.gaugeRain !== null && P.gaugeRain !== undefined;
+    const weatherSrc = hasGauge
+      ? ('LOCAL OFFLINE INPUT (' + (P.gaugeSource || 'rain gauge / VHF radio') + '): ' + f0(P.gaugeRain) + ' mm / 72 h')
+      : ('Cached local forecast (' + P.scenario + (fm.forecast_start ? ', window ' + fm.forecast_start + ' to ' + (fm.forecast_end || '') : '') + ')');
+    const lines = [
+      '================================================================',
+      'CIVIL PROTECTION LANDSLIDE TRIAGE BULLETIN — ' + (blackout ? 'OFFLINE BLACKOUT MODE' : 'LOCAL STANDALONE'),
+      'Corridor: ' + (pilotName || D.pilot.name) + ' | Cell: ' + D.region.pilot_cell,
+      'Generated locally: ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC (0 cloud calls)',
+      'Weather input: ' + weatherSrc,
+      (P.extraCauses && P.extraCauses.length ? 'Active non-weather causes: ' + P.extraCauses.join(', ') : 'Active non-weather causes: none'),
+      'Summary: ' + red.length + ' ACT NOW (RED) | ' + amber.length + ' INSPECT (AMBER) | ' + green.length + ' MONITOR (GREEN)',
+      '================================================================',
+      '',
+    ];
+    if (red.length) {
+      lines.push('*** LEVEL 3 — ACT NOW (IMMEDIATE PROTECTIVE ACTION) ***');
+      for (const r of red) {
+        const a = r.asset;
+        const acts = immediateActions(a, r, rainMax).filter(x => x.allowed).map(x => x.name).join('; ');
+        const pred = r.prediction ? (r.prediction.top_category_label + ', ' + r.prediction.top_size_label + ', ' + r.prediction.relative_risk.toFixed(1) + 'x baseline') : '';
+        lines.push('- ' + a.name + ' [' + a.type.replace(/_/g, ' ') + (a.population ? ', pop ' + a.population : '') + ']');
+        lines.push('  Hazard ' + r.hazard.toFixed(2) + ' | Risk ' + r.risk.toFixed(2) + ' | Conf ' + Math.round(r.confidence * 100) + '%' + (pred ? ' | Likely: ' + pred : ''));
+        lines.push('  DO NOW: ' + acts);
+        lines.push('  PUBLIC: ' + citizenMessage(a.type, 'RED'));
+      }
+      lines.push('');
+    }
+    if (amber.length) {
+      lines.push('--- LEVEL 2 — INSPECT WITHIN 48 HOURS ---');
+      for (const r of amber) {
+        const a = r.asset;
+        const acts = immediateActions(a, r, rainMax).filter(x => x.allowed).map(x => x.name).join('; ');
+        lines.push('- ' + a.name + ' (Hazard ' + r.hazard.toFixed(2) + ', Risk ' + r.risk.toFixed(2) + ', Conf ' + Math.round(r.confidence * 100) + '%): ' + acts);
+      }
+      lines.push('');
+    }
+    if (!red.length && !amber.length) {
+      lines.push('ALL MONITORED ASSETS AT LEVEL 1 (GREEN) — routine monitoring.');
+      lines.push('');
+    }
+    lines.push('GUARDRAILS ENFORCED LOCALLY: G1 no evacuation for unpopulated/AMBER | G2 road closures for roads/rail only | G3 no construction during >=120 mm storm | G4 no toe excavation.');
+    lines.push('DISTRIBUTION: Ready for VHF/FM voice read-out, SMS gateway, printed noticeboard, or USB/LAN copy of graph/*.ttl (RDF + ODRL policy).');
+    return lines.join('\n');
+  }
+
+  // ---- guardrails (guardrails.py) -----------------------------------------
 
   const PEOPLE_TYPES = new Set(['settlement', 'building']);
-  const ROAD_TYPES = new Set(['road_segment', 'bridge']);
+  const ROAD_TYPES = new Set(['road_segment', 'bridge', 'railway_segment']);
 
   function immediateActions(asset, result, rain72h) {
     const t = asset.type, cls = result.cls, out = [];
@@ -352,7 +728,7 @@
   const CITIZEN = new Map(D.citizen.map(([t, c, msg]) => [t + '|' + c, msg]));
   const citizenMessage = (type, cls) => CITIZEN.get(type + '|' + cls) || 'No action needed.';
 
-  // ---- what-if budget planner (whatif.py) ---------------------------------------
+  // ---- what-if budget planner (whatif.py) ---------------------------------
 
   function choices(risk, allowed) {
     const mains = allowed.filter(m => m.category !== 'monitoring');
@@ -420,7 +796,7 @@
     };
   }
 
-  // ---- model check: does the browser reproduce the Python pipeline? -----------
+  // ---- model check: Python <-> JS exact parity ----------------------------
 
   function selfCheck() {
     const fails = [];
@@ -435,14 +811,17 @@
       total++;
       if (cs !== ref.cell_classes) {
         const i = [...cs].findIndex((ch, k) => ch !== ref.cell_classes[k]);
-        fails.push(s.id + ': Europe cell ' + C.id[i] + ' is ' + cs[i] + ' here, ' + ref.cell_classes[i] + ' in Python');
+        fails.push(s.id + ': cell ' + C.id[i] + ' is ' + cs[i] + ' here, ' + ref.cell_classes[i] + ' in Python');
       }
       total++;
       const bad = ref.cell_hazard.findIndex((h, i) => h !== sc.hazard[i]);
       if (bad >= 0) fails.push(s.id + ': hazard of cell ' + C.id[bad] + ' is ' + sc.hazard[bad] + ' here, ' + ref.cell_hazard[bad] + ' in Python');
       for (const mode of ['shared', 'open']) {
         total++;
-        const mine = triage(P, { shared: mode === 'shared' }).map(r => [r.id, r.cls, r.hazard, r.risk, r.confidence]);
+        const mine = triage(P, { shared: mode === 'shared' }).map(r => [
+          r.id, r.cls, r.hazard, r.risk, r.confidence,
+          r.prediction ? r.prediction.top_category : '', r.prediction ? r.prediction.active_cause : '',
+        ]);
         if (!same(mine, ref.assets[mode])) {
           const k = mine.findIndex((row, j) => !same(row, ref.assets[mode][j]));
           fails.push(s.id + '/' + mode + ': asset row ' + JSON.stringify(mine[k]) + ' vs Python ' + JSON.stringify(ref.assets[mode][k]));
@@ -452,8 +831,11 @@
         total++;
         const [b, g] = key.split('/');
         const p = plan(P, +b, { shared: true, guardrails: g === 'guarded' });
-        const mine = { spent: p.spent, risk_before: p.risk_before, risk_after: p.risk_after, red_after: p.red_after, amber_after: p.amber_after,
-          picks: p.picks.map(x => x.asset_id + ':' + x.measure_id).sort() };
+        const mine = {
+          spent: p.spent, risk_before: p.risk_before, risk_after: p.risk_after,
+          red_after: p.red_after, amber_after: p.amber_after,
+          picks: p.picks.map(x => x.asset_id + ':' + x.measure_id).sort(),
+        };
         if (!same(mine, ref.plans[key])) fails.push(s.id + ' plan ' + key + ': ' + JSON.stringify(mine) + ' vs Python ' + JSON.stringify(ref.plans[key]));
       }
     }
@@ -462,8 +844,11 @@
 
   window.LST = window.LST || {};
   window.LST.model = {
-    K, CLASSES, CODE, STEP, NC, PILOT_INDEX, CELL_INDEX, ASSET, INSPECTION, CLIMATE_PER_DEGREE,
-    defaults, isDefault, rainFactor, pyRound, pySum, km, zoneHazard, triggerOf, classify, cellExposure, assetExposure,
+    K, PAT, CLASSES, CODE, STEP, NC, PILOT_INDEX, CELL_INDEX, ASSET, INSPECTION, CLIMATE_PER_DEGREE, BASE,
+    TRACKED_CATEGORIES, TRACKED_SIZES,
+    defaults, isDefault, rainFactor, pyRound, pySum, km,
+    predictOutcome, detectActiveCause, predictDailyForecast, fetchLivePointForecast, offlinePointFallback, buildOfflineBulletin,
+    zoneHazard, triggerOf, classify, cellExposure, assetExposure,
     cellWeather, screen, hotspots, zoneWeather, zoneHazards, triage, stormRain, midpoint,
     immediateActions, measureAllowed, citizenMessage, plan, selfCheck,
   };

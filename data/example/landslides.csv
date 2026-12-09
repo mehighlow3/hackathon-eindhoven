@@ -1,9 +1,0 @@
-event_id,lat,lon,date,kind,record_url
-LS-2009-01,46.30333,11.8625,2009-11-02,debris flow,https://example.org/landslide-inventory/LS-2009-01
-LS-2011-02,46.32583,11.9,2011-05-18,shallow slide,https://example.org/landslide-inventory/LS-2011-02
-LS-2014-03,46.28792,11.83125,2014-11-12,shallow slide,https://example.org/landslide-inventory/LS-2014-03
-LS-2014-04,46.32083,11.91875,2014-11-13,debris flow,https://example.org/landslide-inventory/LS-2014-04
-LS-2016-05,46.28958,11.95625,2016-10-25,rotational slide,https://example.org/landslide-inventory/LS-2016-05
-LS-2017-06,46.31833,11.885,2017-08-05,rockfall,https://example.org/landslide-inventory/LS-2017-06
-LS-2018-07,46.31875,11.93125,2018-10-29,debris flow,https://example.org/landslide-inventory/LS-2018-07
-LS-2018-08,46.29083,11.84375,2018-10-30,shallow slide,https://example.org/landslide-inventory/LS-2018-08
