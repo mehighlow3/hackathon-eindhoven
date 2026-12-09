@@ -1,0 +1,671 @@
+# The lst: vocabulary as an OWL 2 ontology, first pass.
+#
+# It declares every term graph.py writes, under the IRIs the graphs and the
+# SPARQL queries already use, and aligns them with the landslide domain ontology
+# of Luo, Huang, Zhou & Zhou (2024). Nothing in the pipeline reads this file:
+# triage scores and query results do not depend on it (tests/test_ontology.py).
+#
+# How the paper's four knowledge types land here:
+#   conceptual knowledge  -> the class tree under lst:LandslideConcept
+#   relational knowledge  -> object properties (lst:forAsset, lst:reaches, ...)
+#   rule knowledge        -> lst:positivelyPromotes / lst:negativelyInhibits /
+#                            lst:influences between factor individuals, plus
+#                            data-inferred lst:PredictivePattern records
+#   instance knowledge    -> the scenario graphs built by graph.py
+
+@prefix lst:  <https://example.org/landslide-triage/def#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+
+<https://example.org/landslide-triage/def>
+    a owl:Ontology ;
+    owl:versionInfo "0.1.0" ;
+    dct:title "Landslide triage ontology (lst:)" ;
+    rdfs:comment "Terms of the landslide early-warning triage graphs, aligned with the tripartite landslide knowledge framework of Luo et al. (2024). External vocabularies (GeoSPARQL, SOSA, PROV-O, ODRL) are referenced, not imported, so the file loads offline." ;
+    dct:source lst:Luo2024 ;
+    rdfs:seeAlso <http://www.opengis.net/ont/geosparql>, <http://www.w3.org/ns/sosa/>,
+        <http://www.w3.org/ns/prov#>, <http://www.w3.org/ns/odrl/2/> .
+
+lst:Luo2024
+    a dct:BibliographicResource ;
+    dct:title "Ontology-Based Landslide Knowledge Representation and Hazard Assessment Research" ;
+    dct:creator "Chenchen Luo", "Shixiu Huang", "Han Zhou", "Kang Zhou" ;
+    dct:bibliographicCitation "Luo C., Huang S., Zhou H., Zhou K. (2024). Ontology-Based Landslide Knowledge Representation and Hazard Assessment Research. Highlights in Science, Engineering and Technology 113 (AGECT 2024), 29-38." ;
+    rdfs:seeAlso <https://pdfs.semanticscholar.org/bd70/53bb8ee0e669d412cb7f2146ec954eb4cd1e.pdf> .
+
+# ---------------------------------------------------------------------------
+# Annotation properties
+# ---------------------------------------------------------------------------
+
+lst:expressesFactor
+    a owl:AnnotationProperty ;
+    rdfs:label "expresses factor" ;
+    rdfs:comment "Links a data property or observable property of the triage graphs to the paper concept or factor its values describe." .
+
+# ---------------------------------------------------------------------------
+# Conceptual knowledge (paper section 3.2, Fig. 3): classes of landslide factors
+# ---------------------------------------------------------------------------
+
+lst:LandslideConcept
+    a owl:Class ;
+    rdfs:label "Landslide concept" ;
+    skos:altLabel "landslide" ;
+    rdfs:comment "Top concept of the paper's landslide knowledge framework. Its members are factor kinds (individuals below), not landslide events: events are lst:Landslide." ;
+    dct:source lst:Luo2024 .
+
+# --- the three secondary concepts ---------------------------------------------
+
+lst:BasicInformation
+    a owl:Class ; rdfs:subClassOf lst:LandslideConcept ;
+    rdfs:label "Basic landslide information" ;
+    skos:altLabel "basic landslide information" ;
+    rdfs:comment "Type, velocity, volume and damage losses of a landslide (paper 2.1)." ;
+    dct:source lst:Luo2024 .
+
+lst:Mechanism
+    a owl:Class ; rdfs:subClassOf lst:LandslideConcept ;
+    rdfs:label "Landslide mechanism" ;
+    skos:altLabel "landslide mechanisms", "mechanisms of action" ;
+    rdfs:comment "The predisposing (breeding) environment: physical parameters, surrounding anthropogenic factors and conditions for sliding (paper 2.1)." ;
+    dct:source lst:Luo2024 .
+
+lst:DeformationMechanism
+    a owl:Class ; rdfs:subClassOf lst:LandslideConcept ;
+    rdfs:label "Landslide deformation mechanism" ;
+    skos:altLabel "landslide deformation mechanisms" ;
+    rdfs:comment "The destructive stage a landslide body is in and its possible or ongoing movement state (paper 2.1)." ;
+    dct:source lst:Luo2024 .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( lst:BasicInformation lst:Mechanism lst:DeformationMechanism ) .
+
+# --- under basic information ---------------------------------------------------
+
+lst:MovementType
+    a owl:Class ; rdfs:subClassOf lst:BasicInformation ;
+    rdfs:label "Movement type" ; skos:altLabel "landslide type" ;
+    dct:source lst:Luo2024 .
+
+lst:LandslideScale
+    a owl:Class ; rdfs:subClassOf lst:BasicInformation ;
+    rdfs:label "Landslide scale" ;
+    rdfs:comment "Size classes. The paper uses extra-large, large, medium and small; the triage uses small, medium and large_plus (see lst:SizeCode)." ;
+    dct:source lst:Luo2024 .
+
+lst:VelocityClass
+    a owl:Class ; rdfs:subClassOf lst:BasicInformation ;
+    rdfs:label "Velocity class" ;
+    rdfs:comment "Cruden & Varnes velocity classes, as used in movement.py." ;
+    dct:source lst:Luo2024 .
+
+lst:DamageLoss
+    a owl:Class ; rdfs:subClassOf lst:BasicInformation ;
+    rdfs:label "Damage loss" ; skos:altLabel "damage losses" ;
+    dct:source lst:Luo2024 .
+
+# --- under mechanism: the tertiary concepts the paper names --------------------
+
+lst:LithoGeomorphology
+    a owl:Class ; rdfs:subClassOf lst:Mechanism ;
+    rdfs:label "Litho-geomorphology" ; skos:altLabel "litho-geomorphology" ;
+    dct:source lst:Luo2024 .
+
+lst:Stratigraphy
+    a owl:Class ; rdfs:subClassOf lst:LithoGeomorphology ;
+    rdfs:label "Stratigraphy" ; skos:altLabel "stratigraphy" ;
+    dct:source lst:Luo2024 .
+
+lst:GeomorphologicalFeature
+    a owl:Class ; rdfs:subClassOf lst:LithoGeomorphology ;
+    rdfs:label "Geomorphological feature" ; skos:altLabel "geomorphological features" ;
+    dct:source lst:Luo2024 .
+
+lst:GeologicalStructure
+    a owl:Class ; rdfs:subClassOf lst:Mechanism ;
+    rdfs:label "Geological structure" ; skos:altLabel "geological structure" ;
+    dct:source lst:Luo2024 .
+
+lst:RoleOfWater
+    a owl:Class ; rdfs:subClassOf lst:Mechanism ;
+    rdfs:label "Role of water" ; skos:altLabel "the role of water" ;
+    dct:source lst:Luo2024 .
+
+lst:SurroundingEnvironment
+    a owl:Class ; rdfs:subClassOf lst:Mechanism ;
+    rdfs:label "Surrounding environment" ; skos:altLabel "surrounding environment" ;
+    rdfs:comment "Includes surrounding anthropogenic factors (human activities)." ;
+    dct:source lst:Luo2024 .
+
+lst:PhysicalParameter
+    a owl:Class ; rdfs:subClassOf lst:Mechanism ;
+    rdfs:label "Physical parameter" ; skos:altLabel "physical parameters" ;
+    dct:source lst:Luo2024 .
+
+# --- under deformation mechanism ----------------------------------------------
+
+lst:DeformationStage
+    a owl:Class ; rdfs:subClassOf lst:DeformationMechanism ;
+    rdfs:label "Deformation stage" ;
+    rdfs:comment "The paper names three stages: initial, uniform and accelerated deformation (paper 4.1). movement.py uses the Cascini et al. (2022) stages instead; they are not mapped one to one yet." ;
+    dct:source lst:Luo2024 .
+
+lst:DeformationSign
+    a owl:Class ; rdfs:subClassOf lst:DeformationMechanism ;
+    rdfs:label "Sign of deformation" ; skos:altLabel "signs of deformation" ;
+    rdfs:comment "Field evidence of movement, an evaluation indicator in the paper's Table 2." ;
+    dct:source lst:Luo2024 .
+
+# --- factor roles (paper Table 1) ---------------------------------------------
+
+lst:Factor
+    a owl:Class ;
+    rdfs:label "Factor" ;
+    rdfs:comment "A factor that a rule (lst:influences and its sub-properties) can connect." .
+
+lst:IntrinsicFactor
+    a owl:Class ; rdfs:subClassOf lst:Factor ;
+    rdfs:label "Intrinsic factor" ; skos:altLabel "intrinsic factors" ;
+    rdfs:comment "Fundamental conditions for the formation and development of landslides: properties of the landslide body, slope angle, weathering (paper Table 1)." ;
+    dct:source lst:Luo2024 .
+
+lst:TriggeringFactor
+    a owl:Class ; rdfs:subClassOf lst:Factor ;
+    rdfs:label "Triggering factor" ; skos:altLabel "triggering factors" ;
+    rdfs:comment "External factors that directly affect stability: rainfall, earthquakes, human activities (paper Table 1)." ;
+    dct:source lst:Luo2024 .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( lst:IntrinsicFactor lst:TriggeringFactor ) .
+
+# ---------------------------------------------------------------------------
+# Rule knowledge (paper Table 1): relations between factors
+# ---------------------------------------------------------------------------
+
+lst:influences
+    a owl:ObjectProperty ;
+    rdfs:label "influences" ;
+    rdfs:comment "A change in the subject changes the object; the direction depends on circumstances (paper Table 1, Influence)." ;
+    dct:source lst:Luo2024 .
+
+lst:positivelyPromotes
+    a owl:ObjectProperty ; rdfs:subPropertyOf lst:influences ;
+    rdfs:label "positively promotes" ;
+    rdfs:comment "An increase in the subject raises the object: enhancement, promotion, elevation (paper Table 1, Positive Promotion)." ;
+    owl:propertyDisjointWith lst:negativelyInhibits ;
+    dct:source lst:Luo2024 .
+
+lst:negativelyInhibits
+    a owl:ObjectProperty ; rdfs:subPropertyOf lst:influences ;
+    rdfs:label "negatively inhibits" ;
+    rdfs:comment "An increase in the subject lowers the object: weakening, inhibition, reduction (paper Table 1, Negative Inhibition)." ;
+    dct:source lst:Luo2024 .
+
+# --- factor individuals and the rules the triage code implements today --------
+# Each rule below is a rule triage.py, movement.py or pattern.py already
+# applies; tests/test_ontology.py checks its direction against that code.
+
+lst:LandslideHazard
+    a owl:NamedIndividual, lst:LandslideConcept ;
+    rdfs:label "Landslide hazard degree" ;
+    rdfs:comment "The paper's hazard degree H (0-1) of a single slope. The triage value lst:hazard is on the same 0-1 scale but is computed differently (see lst:hazard)." ;
+    dct:source lst:Luo2024 .
+
+lst:Rain72h
+    a owl:NamedIndividual, sosa:ObservableProperty, lst:RoleOfWater, lst:TriggeringFactor ;
+    rdfs:label "Rainfall in 72 h" ;
+    rdfs:comment "triage.zone_hazard: the trigger term rises with rain up to RAIN_THRESHOLD_MM." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:AntecedentRain14d
+    a owl:NamedIndividual, lst:RoleOfWater, lst:TriggeringFactor ;
+    rdfs:label "Antecedent rainfall over 14 days" ;
+    rdfs:comment "pattern.py: the ant14 relative-risk curve rises with prior rain." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:DroughtBeforeStorm
+    a owl:NamedIndividual, lst:RoleOfWater, lst:TriggeringFactor ;
+    rdfs:label "Dry spell before a storm" ;
+    rdfs:comment "triage.DROUGHT_AMPLIFIER: a storm after DROUGHT_DAYS dry days lifts the trigger." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:Snowmelt
+    a owl:NamedIndividual, lst:RoleOfWater, lst:TriggeringFactor ;
+    rdfs:label "Snowmelt" ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:FreezeThaw
+    a owl:NamedIndividual, lst:SurroundingEnvironment, lst:TriggeringFactor ;
+    rdfs:label "Freeze-thaw cycling" ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:Earthquake
+    a owl:NamedIndividual, lst:SurroundingEnvironment, lst:TriggeringFactor ;
+    rdfs:label "Earthquake shaking" ;
+    rdfs:comment "pattern.EXTRA_CAUSES['earthquake'].hazard_boost." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:Construction
+    a owl:NamedIndividual, lst:SurroundingEnvironment, lst:TriggeringFactor ;
+    rdfs:label "Construction or slope cut" ;
+    skos:altLabel "human activities" ;
+    rdfs:comment "pattern.EXTRA_CAUSES['construction'].hazard_boost." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:BlockedDrainage
+    a owl:NamedIndividual, lst:RoleOfWater, lst:IntrinsicFactor ;
+    rdfs:label "Blocked drainage" ;
+    rdfs:comment "triage.DRAINAGE_BONUS, from operator inspections." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:Susceptibility
+    a owl:NamedIndividual, lst:IntrinsicFactor ;
+    rdfs:label "Susceptibility class" ;
+    rdfs:comment "Composite intrinsic factor from the susceptibility map (ELSUS-style class 1-5); triage.zone_hazard maps class 1 to 0.1 and class 5 to 1.0." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:SlopeGradient
+    a owl:NamedIndividual, lst:GeomorphologicalFeature, lst:IntrinsicFactor ;
+    rdfs:label "Slope gradient" ;
+    rdfs:comment "Carried in the graph (lst:slopeDeg) but not used in the hazard formula, so no rule is asserted." .
+
+lst:TerrainSetting
+    a owl:NamedIndividual, lst:GeomorphologicalFeature, lst:IntrinsicFactor ;
+    rdfs:label "Terrain setting" ;
+    rdfs:comment "pattern.py: the setting changes the predicted outcome and relative risk, up or down by setting, so the rule is Influence." ;
+    lst:influences lst:LandslideHazard .
+
+lst:Colluvium
+    a owl:NamedIndividual, lst:Stratigraphy, lst:IntrinsicFactor ;
+    rdfs:label "Colluvium" ;
+    rdfs:comment "triage.SOIL_FACTOR['colluvium'] > 1." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:Clay
+    a owl:NamedIndividual, lst:Stratigraphy, lst:IntrinsicFactor ;
+    rdfs:label "Clay" ;
+    rdfs:comment "triage.SOIL_FACTOR['clay'] > 1." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:WeatheredRock
+    a owl:NamedIndividual, lst:Stratigraphy, lst:IntrinsicFactor ;
+    rdfs:label "Weathered rock" ;
+    rdfs:comment "triage.SOIL_FACTOR['weathered_rock'] = 1: neutral, so no rule is asserted." .
+
+lst:Bedrock
+    a owl:NamedIndividual, lst:Stratigraphy, lst:IntrinsicFactor ;
+    rdfs:label "Bedrock" ;
+    rdfs:comment "triage.SOIL_FACTOR['bedrock'] < 1." ;
+    lst:negativelyInhibits lst:LandslideHazard .
+
+lst:DepthToBedrock
+    a owl:NamedIndividual, lst:Stratigraphy, lst:IntrinsicFactor ;
+    rdfs:label "Depth to bedrock" ;
+    rdfs:comment "Reported as evidence, not used in the hazard formula, so no rule is asserted." .
+
+lst:TensionCracks
+    a owl:NamedIndividual, lst:DeformationSign, lst:IntrinsicFactor ;
+    rdfs:label "Tension cracks" ;
+    rdfs:comment "triage.CRACKS_BONUS, from operator inspections." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:VelocityMPerDay
+    a owl:NamedIndividual, sosa:ObservableProperty, lst:VelocityClass, lst:Factor ;
+    rdfs:label "Slope velocity (m/day)" ;
+    rdfs:comment "movement.VELOCITY_CLASSES: hazard rises with the Cruden & Varnes class." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:MovementAcceleration
+    a owl:NamedIndividual, lst:DeformationStage, lst:Factor ;
+    rdfs:label "Acceleration of movement" ;
+    rdfs:comment "movement.STAGES: hazard rises with the power-law exponent x (Cascini et al. 2022)." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:PastLandslideNearby
+    a owl:NamedIndividual, lst:IntrinsicFactor ;
+    rdfs:label "Past landslide nearby" ;
+    rdfs:comment "triage.HISTORY_BONUS for catalogued events within HISTORY_RADIUS_KM." ;
+    lst:positivelyPromotes lst:LandslideHazard .
+
+lst:PlannedMeasure
+    a owl:NamedIndividual, lst:Factor ;
+    rdfs:label "Planned mitigation measure" ;
+    rdfs:comment "triage(hazard_reduction=...): a measure scales the hazard by (1 - reduction)." ;
+    lst:negativelyInhibits lst:LandslideHazard .
+
+# ---------------------------------------------------------------------------
+# Instance-side classes: the things the triage graphs describe
+# ---------------------------------------------------------------------------
+
+lst:Landslide
+    a owl:Class ; rdfs:subClassOf geo:Feature ;
+    rdfs:label "Landslide" ; skos:altLabel "landslide event" ;
+    rdfs:comment "A landslide event (paper: instance knowledge)." ;
+    dct:source lst:Luo2024 .
+
+lst:PastLandslide
+    a owl:Class ; rdfs:subClassOf lst:Landslide ;
+    rdfs:label "Past landslide" ;
+    rdfs:comment "A catalogued landslide event (NASA GLC or case inventory)." .
+
+lst:LandslideBody
+    a owl:Class ; rdfs:subClassOf geo:Feature ;
+    rdfs:label "Landslide body" ; skos:altLabel "landslide body" ;
+    dct:source lst:Luo2024 .
+
+lst:SlopeCompartment
+    a owl:Class ; rdfs:subClassOf lst:LandslideBody ;
+    rdfs:label "Slope compartment" ;
+    rdfs:comment "A part of a monitored landslide body that moves as a unit (for example the Brienz Insel)." .
+
+lst:ElementAtRisk
+    a owl:Class ; rdfs:subClassOf geo:Feature ;
+    rdfs:label "Element at risk" ; skos:altLabel "susceptible body" ;
+    rdfs:comment "What a landslide can damage: the paper's 'susceptible bodies', one of the three elements of a landslide disaster system (paper 2.1)." ;
+    dct:source lst:Luo2024 .
+
+lst:RoadSegment     a owl:Class ; rdfs:subClassOf lst:ElementAtRisk ; rdfs:label "Road segment" .
+lst:RailwaySegment  a owl:Class ; rdfs:subClassOf lst:ElementAtRisk ; rdfs:label "Railway segment" .
+lst:Bridge          a owl:Class ; rdfs:subClassOf lst:ElementAtRisk ; rdfs:label "Bridge" .
+lst:Settlement      a owl:Class ; rdfs:subClassOf lst:ElementAtRisk ; rdfs:label "Settlement" .
+lst:Building        a owl:Class ; rdfs:subClassOf lst:ElementAtRisk ; rdfs:label "Building" .
+
+lst:AssessmentUnit
+    a owl:Class ; rdfs:subClassOf geo:Feature ;
+    rdfs:label "Assessment unit" ;
+    rdfs:comment "An area whose predisposing environment is assessed: a susceptibility zone in the pilot, or a Europe screening cell." .
+
+lst:HazardZone
+    a owl:Class ; rdfs:subClassOf lst:AssessmentUnit ;
+    rdfs:label "Hazard zone" ;
+    rdfs:comment "A susceptibility zone of the pilot valley." .
+
+lst:ScreeningCell
+    a owl:Class ; rdfs:subClassOf lst:AssessmentUnit ;
+    rdfs:label "Screening cell" ;
+    rdfs:comment "A 0.5 degree cell of the Europe-wide Level 1 screening." .
+
+lst:Borehole
+    a owl:Class ; rdfs:subClassOf geo:Feature ;
+    rdfs:label "Borehole" ;
+    rdfs:comment "A borehole record, linked by URL to its source; it informs stratigraphy." .
+
+lst:Inspection
+    a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Inspection" ;
+    rdfs:comment "An operator's inspection of an asset, shared under an ODRL policy; it reports signs of deformation." .
+
+lst:HazardAssessment
+    a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Hazard assessment" ; skos:altLabel "landslide hazard assessment" ;
+    rdfs:comment "A computed hazard and risk for one unit (paper section 4)." ;
+    dct:source lst:Luo2024 .
+
+lst:TriageResult
+    a owl:Class ; rdfs:subClassOf lst:HazardAssessment ;
+    rdfs:label "Triage result" ;
+    rdfs:comment "Level 2: hazard, risk and triage class of one asset in one scenario." .
+
+lst:ScreeningResult
+    a owl:Class ; rdfs:subClassOf lst:HazardAssessment ;
+    rdfs:label "Screening result" ;
+    rdfs:comment "Level 1: hazard, risk and triage class of one screening cell in one scenario." .
+
+lst:PredictivePattern
+    a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Predictive pattern" ;
+    rdfs:comment "A terrain-weather-cause pattern inferred from the NASA catalog: rule knowledge learned from data rather than stated by experts." .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( lst:Landslide lst:LandslideBody lst:ElementAtRisk lst:AssessmentUnit lst:Borehole ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( lst:Inspection lst:HazardAssessment lst:PredictivePattern ) .
+
+# ---------------------------------------------------------------------------
+# Controlled values, kept as the literals the graphs and queries already use
+# ---------------------------------------------------------------------------
+
+lst:TriageClassCode
+    a rdfs:Datatype ;
+    rdfs:label "Triage class code" ;
+    rdfs:comment "RED = act now, AMBER = inspect, GREEN = monitor. europe_hotspots.rq and red_assets.rq filter on these strings." ;
+    owl:equivalentClass [ a rdfs:Datatype ; owl:oneOf ( "RED" "AMBER" "GREEN" ) ] .
+
+lst:SizeCode
+    a rdfs:Datatype ;
+    rdfs:label "Predicted size code" ;
+    owl:equivalentClass [ a rdfs:Datatype ; owl:oneOf ( "small" "medium" "large_plus" ) ] .
+
+lst:CategoryCode
+    a rdfs:Datatype ;
+    rdfs:label "Predicted movement category code" ;
+    owl:equivalentClass [ a rdfs:Datatype ;
+        owl:oneOf ( "landslide" "mudslide" "rock_fall" "debris_flow" "complex" "riverbank_collapse" ) ] .
+
+# ---------------------------------------------------------------------------
+# Object properties (relational knowledge)
+# ---------------------------------------------------------------------------
+
+lst:forAsset
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "for asset" ;
+    rdfs:domain lst:TriageResult ; rdfs:range lst:ElementAtRisk .
+
+lst:forCell
+    a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "for cell" ;
+    rdfs:domain lst:ScreeningResult ; rdfs:range lst:ScreeningCell .
+
+lst:reaches
+    a owl:ObjectProperty ;
+    rdfs:label "reaches" ;
+    rdfs:comment "A moving compartment can reach this zone." ;
+    rdfs:domain lst:SlopeCompartment ; rdfs:range lst:HazardZone .
+
+lst:ofAsset
+    a owl:ObjectProperty ;
+    rdfs:label "of asset" ;
+    rdfs:domain lst:Inspection ; rdfs:range lst:ElementAtRisk .
+
+lst:sharedUnder
+    a owl:ObjectProperty ;
+    rdfs:label "shared under" ;
+    rdfs:domain lst:Inspection ; rdfs:range odrl:Policy .
+
+# ---------------------------------------------------------------------------
+# Datatype properties
+# ---------------------------------------------------------------------------
+
+# --- hazard assessment ----------------------------------------------------------
+
+lst:hazard
+    a owl:DatatypeProperty ;
+    rdfs:label "hazard" ;
+    rdfs:comment "Hazard on a 0-1 scale. Comparable in range to the paper's hazard degree H, but computed by triage.py (susceptibility x trigger, plus bonuses), not by the paper's contribution-weighted sum." ;
+    rdfs:domain lst:HazardAssessment ; rdfs:range xsd:decimal ;
+    lst:expressesFactor lst:LandslideHazard .
+
+lst:risk
+    a owl:DatatypeProperty ;
+    rdfs:label "risk" ; rdfs:comment "hazard x exposure, 0-1." ;
+    rdfs:domain lst:HazardAssessment ; rdfs:range xsd:decimal .
+
+lst:triageClass
+    a owl:DatatypeProperty ;
+    rdfs:label "triage class" ;
+    rdfs:domain lst:HazardAssessment ; rdfs:range lst:TriageClassCode .
+
+lst:confidence
+    a owl:DatatypeProperty ;
+    rdfs:label "confidence" ;
+    rdfs:domain lst:HazardAssessment ; rdfs:range xsd:decimal .
+
+lst:predictedCategory
+    a owl:DatatypeProperty ;
+    rdfs:label "predicted category" ;
+    rdfs:domain lst:HazardAssessment ; rdfs:range lst:CategoryCode ;
+    lst:expressesFactor lst:MovementType .
+
+lst:predictedSize
+    a owl:DatatypeProperty ;
+    rdfs:label "predicted size" ;
+    rdfs:domain lst:TriageResult ; rdfs:range lst:SizeCode ;
+    lst:expressesFactor lst:LandslideScale .
+
+lst:activeCause
+    a owl:DatatypeProperty ;
+    rdfs:label "active cause" ;
+    rdfs:domain lst:HazardAssessment ; rdfs:range xsd:string ;
+    lst:expressesFactor lst:TriggeringFactor .
+
+lst:relativeRisk
+    a owl:DatatypeProperty ;
+    rdfs:label "relative risk" ;
+    rdfs:comment "Rate relative to the catalog baseline." ;
+    rdfs:domain lst:TriageResult ; rdfs:range xsd:decimal .
+
+lst:fatalRisk
+    a owl:DatatypeProperty ;
+    rdfs:label "fatal risk" ;
+    rdfs:domain lst:TriageResult ; rdfs:range xsd:decimal ;
+    lst:expressesFactor lst:DamageLoss .
+
+lst:rain72hMm
+    a owl:DatatypeProperty ;
+    rdfs:label "rain in 72 h (mm)" ;
+    rdfs:domain lst:ScreeningResult ; rdfs:range xsd:decimal ;
+    lst:expressesFactor lst:Rain72h .
+
+# --- assessment units and elements at risk -------------------------------------
+
+lst:susceptibilityClass
+    a owl:DatatypeProperty ;
+    rdfs:label "susceptibility class" ;
+    rdfs:domain lst:HazardZone ; rdfs:range xsd:integer ;
+    lst:expressesFactor lst:Susceptibility .
+
+lst:meanSusceptibility
+    a owl:DatatypeProperty ;
+    rdfs:label "mean susceptibility" ;
+    rdfs:domain lst:ScreeningCell ; rdfs:range xsd:decimal ;
+    lst:expressesFactor lst:Susceptibility .
+
+lst:slopeDeg
+    a owl:DatatypeProperty ;
+    rdfs:label "slope (degrees)" ;
+    rdfs:domain lst:HazardZone ; rdfs:range xsd:integer ;
+    lst:expressesFactor lst:SlopeGradient .
+
+lst:terrainSetting
+    a owl:DatatypeProperty ;
+    rdfs:label "terrain setting" ;
+    rdfs:comment "Used on zones, cells, assets and past landslides, so it has no rdfs:domain." ;
+    rdfs:range xsd:string ;
+    lst:expressesFactor lst:TerrainSetting .
+
+lst:population
+    a owl:DatatypeProperty ;
+    rdfs:label "population" ;
+    rdfs:comment "Used on assets and screening cells, so it has no rdfs:domain." ;
+    rdfs:range xsd:integer ;
+    lst:expressesFactor lst:DamageLoss .
+
+lst:criticality
+    a owl:DatatypeProperty ;
+    rdfs:label "criticality" ;
+    rdfs:domain lst:ElementAtRisk ; rdfs:range xsd:decimal ;
+    lst:expressesFactor lst:DamageLoss .
+
+lst:owner
+    a owl:DatatypeProperty ;
+    rdfs:label "owner" ;
+    rdfs:domain lst:ElementAtRisk ; rdfs:range xsd:string .
+
+lst:hasPilot
+    a owl:DatatypeProperty ;
+    rdfs:label "has pilot" ;
+    rdfs:comment "Name of the Level 2 pilot valley inside this cell." ;
+    rdfs:domain lst:ScreeningCell ; rdfs:range xsd:string .
+
+# --- landslides, boreholes, inspections ----------------------------------------
+
+lst:kind
+    a owl:DatatypeProperty ;
+    rdfs:label "kind" ;
+    rdfs:comment "Overloaded: the movement category of a past landslide, and the evidence kind of a prov:Derivation (zone, rainfall, pattern, ...). It therefore has no rdfs:domain." ;
+    rdfs:range xsd:string .
+
+lst:cause
+    a owl:DatatypeProperty ;
+    rdfs:label "cause" ;
+    rdfs:domain lst:PastLandslide ; rdfs:range xsd:string ;
+    lst:expressesFactor lst:TriggeringFactor .
+
+lst:soilClass
+    a owl:DatatypeProperty ;
+    rdfs:label "soil class" ;
+    rdfs:domain lst:Borehole ; rdfs:range xsd:string ;
+    lst:expressesFactor lst:Stratigraphy .
+
+lst:depthToBedrockM
+    a owl:DatatypeProperty ;
+    rdfs:label "depth to bedrock (m)" ;
+    rdfs:domain lst:Borehole ; rdfs:range xsd:decimal ;
+    lst:expressesFactor lst:DepthToBedrock .
+
+lst:cracksObserved
+    a owl:DatatypeProperty ;
+    rdfs:label "cracks observed" ;
+    rdfs:domain lst:Inspection ;
+    lst:expressesFactor lst:TensionCracks .
+
+lst:drainageBlocked
+    a owl:DatatypeProperty ;
+    rdfs:label "drainage blocked" ;
+    rdfs:domain lst:Inspection ;
+    lst:expressesFactor lst:BlockedDrainage .
+
+# --- weather observations -----------------------------------------------------
+
+lst:dryDaysBefore
+    a owl:DatatypeProperty ;
+    rdfs:label "dry days before" ;
+    rdfs:domain sosa:Observation ; rdfs:range xsd:decimal ;
+    lst:expressesFactor lst:DroughtBeforeStorm .
+
+lst:antecedentRain14dMm
+    a owl:DatatypeProperty ;
+    rdfs:label "antecedent rain over 14 days (mm)" ;
+    rdfs:domain sosa:Observation ; rdfs:range xsd:decimal ;
+    lst:expressesFactor lst:AntecedentRain14d .
+
+lst:scenario
+    a owl:DatatypeProperty ;
+    rdfs:label "scenario" ;
+    rdfs:domain sosa:Observation ; rdfs:range xsd:string .
+
+# --- provenance and datasets ----------------------------------------------------
+
+lst:method
+    a owl:DatatypeProperty ;
+    rdfs:label "method" ;
+    rdfs:domain prov:Activity ; rdfs:range xsd:string .
+
+lst:status
+    a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:comment "Whether a dataset layer is real or example data." ;
+    rdfs:domain prov:Entity ; rdfs:range xsd:string .
+
+lst:realCandidate
+    a owl:DatatypeProperty ;
+    rdfs:label "real candidate" ;
+    rdfs:domain prov:Entity ; rdfs:range xsd:string .
