@@ -623,8 +623,8 @@
       const cls = classify(h, risk, P);
       const pred = predictOutcome(terrain, r72, ant, dry, d.ft || 0, d.snowmelt || 0, ex, P, lat);
       return {
-        date: d.date, rain_mm: pyRound(d.rain_mm * f, 1), rain_72h_mm: pyRound(r72, 1),
-        ant_14d_mm: pyRound(ant, 1), dry_days: dry, ft: d.ft || 0, snowmelt: d.snowmelt || 0,
+        date: d.date, rain_mm: pyRound(d.rain_mm * f, 1), peak_mm_h: pyRound((d.peak_mm_h || 0) * f, 1),
+        rain_72h_mm: pyRound(r72, 1), ant_14d_mm: pyRound(ant, 1), dry_days: dry, ft: d.ft || 0, snowmelt: d.snowmelt || 0,
         tmin: d.tmin, tmax: d.tmax, hazard: h, risk, cls, pred,
       };
     });
@@ -634,6 +634,7 @@
     const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(4) +
       '&longitude=' + lon.toFixed(4) +
       '&daily=precipitation_sum,rain_sum,snowfall_sum,temperature_2m_max,temperature_2m_min' +
+      '&hourly=precipitation' +
       '&past_days=14&forecast_days=7&timezone=UTC';
     return fetch(url).then(res => {
       if (!res.ok) throw new Error('Open-Meteo HTTP ' + res.status);
@@ -645,6 +646,15 @@
       const snow = (dl.snowfall_sum || []).map(v => Number(v || 0));
       const tmax = (dl.temperature_2m_max || []).map(v => Number(v || 0));
       const tmin = (dl.temperature_2m_min || []).map(v => Number(v || 0));
+      // Peak hourly intensity (mm/h) per calendar date from hourly=precipitation
+      const hr = data.hourly || {};
+      const hTimes = hr.time || [], hPrecip = hr.precipitation || [];
+      const maxHByDate = {};
+      for (let i = 0; i < hTimes.length; i++) {
+        const dt = String(hTimes[i]).slice(0, 10);
+        const val = Number(hPrecip[i] || 0);
+        if (val > (maxHByDate[dt] || 0)) maxHByDate[dt] = val;
+      }
       const n = dates.length;
       const feats = [];
       for (let t = 0; t < n; t++) {
@@ -658,8 +668,8 @@
         let dry = 0, idx = t - 3;
         while (idx >= 0 && dry < 90 && precip[idx] < 1.0) { dry++; idx--; }
         feats.push({
-          date: dates[t], rain_mm: pyRound(precip[t], 1), rain_72h_mm: pyRound(r72, 1),
-          ant_14d_mm: pyRound(ant14, 1), dry_days: dry, snow_cm: pyRound(snow7, 1),
+          date: dates[t], rain_mm: pyRound(precip[t], 1), peak_mm_h: pyRound(maxHByDate[dates[t]] || 0, 1),
+          rain_72h_mm: pyRound(r72, 1), ant_14d_mm: pyRound(ant14, 1), dry_days: dry, snow_cm: pyRound(snow7, 1),
           snowmelt: (snow7 >= 2.0 && tmax[t] >= 2.0) ? 1 : 0, ft,
           tmin: pyRound(tmin[t], 1), tmax: pyRound(tmax[t], 1),
         });

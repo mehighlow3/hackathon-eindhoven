@@ -136,6 +136,13 @@ def scenario_meta(data: DataBundle) -> list[dict]:
             "desc": m.get("desc", ""),
             "date": str(m.get("date", "")),
             "declared": m.get("declared", ""),
+            "eval": {
+                "observed": m.get("eval_observed", ""),
+                "predicted": m.get("eval_predicted", ""),
+                "score": m.get("eval_score", None),
+                "label": m.get("eval_label", ""),
+                "bars": m.get("eval_bars", []),
+            } if m.get("eval_observed") else None,
         })
     return out
 

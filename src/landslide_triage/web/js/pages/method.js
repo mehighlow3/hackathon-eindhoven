@@ -113,7 +113,7 @@
       $('#sb-out').innerHTML =
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">' + U.badge(cls) +
         '<span class="muted">Susceptibility 4/5 slope · Hazard <b>' + hz.toFixed(2) + '</b> · Risk <b>' + rk.toFixed(2) + '</b></span></div>' +
-        LST.pages.map.predictionBlock(pred, null);
+        LST.pages.map.predictionBlock(pred, null, { rain, ant14: ant, hazard: hz });
     };
     box.addEventListener('input', update);
     box.addEventListener('change', update);

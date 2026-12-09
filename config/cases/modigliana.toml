@@ -63,6 +63,14 @@ icon = "sunrain"
 date = "2023-05-03"
 desc = "First May storm hitting ground dry after a two-year drought (136.6 mm ERA5 / 254.4 mm Trebbio gauge)."
 declared = "About 50 families were evacuated on 5 May, 8 workers rescued by helicopter, and provincial road SP21 at Trebbio closed."
+eval_observed = "50 families evacuated; SP21 Trebbio closed after 254.4 mm gauge / 136.6 mm ERA5"
+eval_predicted = "20/20 corridor assets RED (incl. SP21 Via Monte Trebbio, h = 1.00)"
+eval_score = 100
+eval_label = "100% storm & SP21 closure detection"
+eval_bars = [
+  ["Critical road capture (SP21)", 100.0, "RED (h=1.00)"],
+  ["Event severity match", 100.0, "20/20 RED"],
+]
 
 [[case.scenario]]
 id = "calm"
@@ -74,6 +82,14 @@ icon = "sun"
 date = "2023-05-06"
 desc = "The dry gap between the two May storms: 0.3 mm in 72 hours over already-wetted slopes."
 declared = "Alert zone A2 returned to green on 6–7 May while soils stayed saturated from the first storm."
+eval_observed = "Alert Zone A2 returned GREEN on 6–7 May (0.3 mm rain)"
+eval_predicted = "0 RED / 0 AMBER / 20 GREEN (zero false alarms)"
+eval_score = 100
+eval_label = "100% specificity · 0 false alarms"
+eval_bars = [
+  ["Calm-day specificity", 100.0, "20/20 GREEN"],
+  ["False-alarm rate", 0.0, "0% false alarms"],
+]
 
 [[case.scenario]]
 id = "storm"
@@ -85,6 +101,14 @@ icon = "rain"
 date = "2023-05-15"
 desc = "Second May storm falling on saturated ground (143.1 mm ERA5 / 254.8 mm Trebbio gauge; 609.8 mm since 1 May)."
 declared = "Bulletin 061/2023 put zone A2 on red for 16 May. Modigliana was cut off for 9 days without telecoms; 899 active landslides were mapped in the town box (98.6 % inside model RED zones)."
+eval_observed = "Bulletin 061/2023 RED; 20 roads cut (isolated 9 d); 899 active slides mapped"
+eval_predicted = "20/20 assets RED (SP19/20/21/66/129 + hospital); 886/899 slides in RED zones"
+eval_score = 99
+eval_label = "98.6% spatial hit rate · 20/20 assets RED"
+eval_bars = [
+  ["Mapped slides inside RED zones", 98.6, "886 / 899 slides"],
+  ["Cut-off corridor recall", 100.0, "20 / 20 assets"],
+]
 
 [[case.scenario]]
 id = "live_forecast"

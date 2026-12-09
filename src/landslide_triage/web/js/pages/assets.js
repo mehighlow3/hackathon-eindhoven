@@ -74,7 +74,7 @@
     if (!full(a)) return '<tr class="drawer"><td colspan="8"><div class="citizen-msg c-' + U.shownClass(r.id).toLowerCase() + '" style="margin-top:12px">' + esc(M.citizenMessage(a.type, U.shownClass(r.id))) + '</div><p class="p-note">The transport operator sees settlements and buildings by level only.</p></td></tr>';
     const mp = LST.pages.map;
     return '<tr class="drawer"><td colspan="8">' +
-      (r.prediction ? mp.predictionBlock(r.prediction, null) : '') +
+      (r.prediction ? mp.predictionBlock(r.prediction, null, { rain: r.rain, ant14: r.ant14, hazard: r.hazard }) : '') +
       '<div class="drawer-grid">' +
       '<div><h4>Why</h4><ul class="reasons">' + r.reasons.filter(x => U.canSeeInspections() || !/^Operator inspection/.test(x)).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
       '<p class="p-note" style="margin-top:10px">Exposure ' + r.exposure.toFixed(2) + ' · confidence ' + fmt.pct(r.confidence) + ' · zone ' + r.zone + '</p></div>' +

@@ -208,7 +208,7 @@
   const SCEN = {};
   D.scenarios.forEach(s => {
     const kind = s.kind || (s.id === 'live_forecast' || s.id === 'peak_7d' ? 'forecast' : 'history');
-    SCEN[s.id] = { kind, label: s.label, short: s.short || s.label, sub: s.sub || '', icon: s.icon || 'rain', desc: s.desc || '', date: s.date || '', declared: s.declared || '' };
+    SCEN[s.id] = { kind, label: s.label, short: s.short || s.label, sub: s.sub || '', icon: s.icon || 'rain', desc: s.desc || '', date: s.date || '', declared: s.declared || '', eval: s.eval || null };
   });
   SCEN.custom = { kind: 'whatif', label: 'Custom storm', short: 'Custom storm', sub: 'drag on the map', icon: 'target', desc: 'Drag a hypothetical storm anywhere on the map and combine climate, soil wetness, terrain and non-weather stressors.' };
 

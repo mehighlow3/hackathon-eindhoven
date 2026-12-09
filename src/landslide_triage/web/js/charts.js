@@ -67,49 +67,114 @@
     });
   }
 
-  // ---- 2. Compact inline 7-day forecast trajectory SVG --------------------
-  function forecastSparkline(dailyPreds) {
+  // ---- 2. Large, high-clarity dual-axis 7-day forecast trajectory SVG -----
+  function rainBarColor(mmDay, peakH) {
+    const v = peakH > 0 ? Math.max(mmDay, peakH * 4.5) : mmDay;
+    if (v >= 55) return '#dc3c3d';
+    if (v >= 28) return '#f59e0b';
+    if (v >= 10) return '#2563eb';
+    return '#60a5fa';
+  }
+
+  function forecastSparkline(dailyPreds, opts) {
     if (!dailyPreds || !dailyPreds.length) return '';
-    const W = 310, H = 96, ml = 28, mr = 10, mt = 14, mb = 22;
+    const P = (opts && opts.P) || U.state.P;
+    const redH = P.redHazard || 0.65, ambH = P.amberHazard || 0.45;
+    const W = 368, H = 192, ml = 34, mr = 34, mt = 20, mb = 28;
     const iw = W - ml - mr, ih = H - mt - mb;
     const n = dailyPreds.length;
-    const maxRain = Math.max(40, ...dailyPreds.map(d => d.rain_mm));
+    const rawMax = Math.max(0, ...dailyPreds.map(d => d.rain_mm));
+    const maxRain = Math.max(20, Math.ceil(rawMax * 1.32 / 10) * 10);
     const bw = iw / n;
-    const yH = h => mt + (1 - Math.min(1, h)) * ih;
-    const yR = r => mt + (1 - Math.min(1, r / maxRain)) * ih;
+    const yH = h => mt + (1 - Math.min(1, Math.max(0, h))) * ih;
+    const yR = r => mt + (1 - Math.min(1, Math.max(0, r / maxRain))) * ih;
+    const peakIdx = dailyPreds.reduce((bi, d, i, a) => (d.hazard > a[bi].hazard || (d.hazard === a[bi].hazard && d.rain_72h_mm > a[bi].rain_72h_mm) ? i : bi), 0);
 
-    let s = '<svg class="fc-spark" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="7-day forecast rainfall and predicted landslide hazard">';
-    // Level guide lines
-    s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yH(0.65) + '" y2="' + yH(0.65) + '" stroke="#dc3c3d" stroke-opacity=".35" stroke-dasharray="3 2"/>';
-    s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yH(0.45) + '" y2="' + yH(0.45) + '" stroke="#fbb315" stroke-opacity=".45" stroke-dasharray="3 2"/>';
-    // Daily rainfall bars
-    dailyPreds.forEach((d, i) => {
-      const x = ml + i * bw + bw * 0.2;
-      const w = bw * 0.6;
-      const y = yR(d.rain_mm);
-      const h = Math.max(1, mt + ih - y);
-      s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2.5" fill="#9dc8f7" opacity=".75"><title>' +
-        U.esc(d.date + ': ' + d.rain_mm + ' mm/24h (' + d.rain_72h_mm + ' mm/72h), hazard ' + d.hazard.toFixed(2)) + '</title></rect>';
-      const dayLbl = d.date.slice(5);
-      s += '<text x="' + (ml + (i + 0.5) * bw).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="9.5" fill="#6f7b8c">' + dayLbl + '</text>';
+    let s = '<div class="fc-chart-box"><svg class="fc-spark" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="7-day forecast rainfall and predicted landslide hazard">';
+    // Soft alert threshold bands
+    s += '<rect x="' + ml + '" y="' + mt + '" width="' + iw + '" height="' + (yH(redH) - mt).toFixed(1) + '" fill="#dc3c3d" fill-opacity=".06"/>';
+    s += '<rect x="' + ml + '" y="' + yH(redH).toFixed(1) + '" width="' + iw + '" height="' + (yH(ambH) - yH(redH)).toFixed(1) + '" fill="#fbb315" fill-opacity=".07"/>';
+    // Horizontal grid & left/right axis ticks
+    [0, 0.5, 1].forEach(v => {
+      const y = yH(v);
+      s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#e2e7ee" stroke-width="1"/>';
+      s += '<text x="' + (ml - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="600" fill="#6f7b8c">' + v.toFixed(v === 0.5 ? 1 : 0) + '</text>';
+      const rm = Math.round(v * maxRain);
+      s += '<text x="' + (W - mr + 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="start" font-size="10" font-weight="600" fill="#3b82f6">' + rm + '</text>';
     });
-    // Predicted hazard polyline
-    let path = '';
+    // Threshold dashed guide lines + inline labels
+    s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yH(redH).toFixed(1) + '" y2="' + yH(redH).toFixed(1) + '" stroke="#dc3c3d" stroke-opacity=".5" stroke-dasharray="4 3" stroke-width="1.2"/>';
+    s += '<text x="' + (ml + 4) + '" y="' + (yH(redH) - 4).toFixed(1) + '" font-size="9.5" font-weight="700" fill="#a3191b">Act now</text>';
+    s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yH(ambH).toFixed(1) + '" y2="' + yH(ambH).toFixed(1) + '" stroke="#d97706" stroke-opacity=".55" stroke-dasharray="4 3" stroke-width="1.2"/>';
+    s += '<text x="' + (ml + 4) + '" y="' + (yH(ambH) - 4).toFixed(1) + '" font-size="9.5" font-weight="700" fill="#7a4d00">Inspect</text>';
+
+    // Intensity-coloured daily rainfall bars + value labels
+    dailyPreds.forEach((d, i) => {
+      const x = ml + i * bw + bw * 0.18;
+      const w = bw * 0.64;
+      const y = yR(d.rain_mm);
+      const h = Math.max(2, mt + ih - y);
+      const col = rainBarColor(d.rain_mm, d.peak_mm_h || 0);
+      const cx = ml + (i + 0.5) * bw;
+      const dLbl = U.fmt.shortDate(d.date).replace(/\s+/, ' ');
+      s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="' + col + '" fill-opacity=".28" stroke="' + col + '" stroke-opacity=".65" stroke-width="1"/>';
+      if (d.rain_mm >= 0.5) {
+        s += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(mt + 10, y - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + col + '">' + Math.round(d.rain_mm) + '</text>';
+      }
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" font-weight="' + (i === peakIdx ? '750' : '550') + '" fill="' + (i === peakIdx ? '#142033' : '#6f7b8c') + '">' + U.esc(dLbl) + '</text>';
+    });
+
+    // Smooth hazard area + bold trajectory polyline
+    let path = '', area = '';
     dailyPreds.forEach((d, i) => {
       const cx = ml + (i + 0.5) * bw, cy = yH(d.hazard);
       path += (i ? 'L' : 'M') + cx.toFixed(1) + ' ' + cy.toFixed(1);
+      if (i === 0) area = 'M' + cx.toFixed(1) + ' ' + (mt + ih).toFixed(1) + 'L' + cx.toFixed(1) + ' ' + cy.toFixed(1);
+      else area += 'L' + cx.toFixed(1) + ' ' + cy.toFixed(1);
+      if (i === n - 1) area += 'L' + cx.toFixed(1) + ' ' + (mt + ih).toFixed(1) + 'Z';
     });
-    s += '<path d="' + path + '" fill="none" stroke="#12355b" stroke-width="2" stroke-linejoin="round"/>';
+    s += '<path d="' + area + '" fill="#12355b" fill-opacity=".06"/>';
+    s += '<path d="' + path + '" fill="none" stroke="#12355b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+
+    // Data points + interactive hover hit columns
     dailyPreds.forEach((d, i) => {
       const cx = ml + (i + 0.5) * bw, cy = yH(d.hazard);
       const col = U.CLS[d.cls] ? U.CLS[d.cls].color : '#0aac23';
-      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="3.6" fill="' + col + '" stroke="#fff" stroke-width="1.3"><title>' +
-        U.esc(d.date + ': hazard ' + d.hazard.toFixed(2) + ' (' + d.cls + '), rain ' + d.rain_mm + ' mm/d, 72h ' + d.rain_72h_mm + ' mm') + '</title></circle>';
+      if (i === peakIdx) {
+        s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="8.5" fill="' + col + '" fill-opacity=".20"/>';
+      }
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (i === peakIdx ? '5.2' : '4.4') + '" fill="' + col + '" stroke="#ffffff" stroke-width="1.8"/>';
+      const payload = U.esc(JSON.stringify({
+        date: d.date, r24: d.rain_mm, rh: d.peak_mm_h || 0, r72: d.rain_72h_mm,
+        ant: d.ant_14d_mm, h: d.hazard, cls: d.cls, cat: d.pred ? d.pred.top_category_label : '',
+      }));
+      s += '<rect class="fc-hit" x="' + (ml + i * bw).toFixed(1) + '" y="' + mt + '" width="' + bw.toFixed(1) + '" height="' + ih + '" fill="transparent" data-fc="' + payload + '" style="cursor:pointer"/>';
     });
-    s += '<text x="2" y="' + (mt + 5) + '" font-size="9" fill="#6f7b8c">1.0</text>';
-    s += '<text x="2" y="' + (mt + ih) + '" font-size="9" fill="#6f7b8c">0</text>';
-    s += '</svg>';
+    // Axis legends
+    s += '<text x="' + ml + '" y="11" font-size="9.5" font-weight="700" fill="#12355b">Hazard (0–1)</text>';
+    s += '<text x="' + (W - mr) + '" y="11" text-anchor="end" font-size="9.5" font-weight="700" fill="#2563eb">Daily rain (mm)</text>';
+    s += '</svg><div class="fc-readout" aria-live="polite">Hover any day to inspect rain, intensity &amp; hazard</div></div>';
     return s;
+  }
+
+  function bindForecastCharts(root) {
+    if (!root) return;
+    root.querySelectorAll('.fc-chart-box').forEach(box => {
+      const out = box.querySelector('.fc-readout');
+      if (!out) return;
+      const defTxt = out.textContent;
+      box.querySelectorAll('.fc-hit').forEach(hit => {
+        hit.addEventListener('mouseenter', () => {
+          try {
+            const d = JSON.parse(hit.dataset.fc);
+            const hStr = d.rh > 0 ? (' · peak <b>' + d.rh.toFixed(1) + ' mm/h</b>') : '';
+            out.innerHTML = '<b>' + U.fmt.shortDate(d.date) + '</b> · ' + d.r24.toFixed(1) + ' mm/d' + hStr +
+              ' · 72 h: <b>' + Math.round(d.r72) + ' mm</b> · 14 d: ' + Math.round(d.ant) + ' mm · Hazard <b>' + d.h.toFixed(2) + '</b>';
+          } catch (e) { /* ignore */ }
+        });
+        hit.addEventListener('mouseleave', () => { out.textContent = defTxt; });
+      });
+    });
   }
 
   // ---- 3. Hazard by rain, one line per ground class -----------------------
@@ -215,5 +280,5 @@
     });
   }
 
-  LST.charts = { empiricalResponseChart, forecastSparkline, hazardCurves, riskMatrix, GROUND };
+  LST.charts = { empiricalResponseChart, forecastSparkline, bindForecastCharts, hazardCurves, riskMatrix, GROUND };
 })();
