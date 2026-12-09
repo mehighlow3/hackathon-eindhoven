@@ -10,6 +10,7 @@ import subprocess
 import pytest
 
 from landslide_triage import triage as T
+from landslide_triage.ontology import ONTOLOGY_PATH
 from landslide_triage.website import build
 
 NODE = shutil.which("node")
@@ -52,7 +53,9 @@ def test_build_writes_every_page_real_data_and_graphs(site, bundle):
     assert not bundle["meta"]["example"]
     assert bundle["meta"]["exampleLayers"] == []
     assert bundle["pattern"]["meta"]["catalog_events"] >= 11_000
-    assert len(list((site / "graph").glob("*.ttl"))) == 6
+    assert len(list((site / "graph").glob("*_shared.ttl"))) == 3
+    assert len(list((site / "graph").glob("*_open-only.ttl"))) == 3
+    assert (site / "graph" / "lst.ttl").read_bytes() == ONTOLOGY_PATH.read_bytes()
     assert list((site / "data" / "csv").glob("*.csv"))
 
 

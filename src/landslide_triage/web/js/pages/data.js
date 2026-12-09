@@ -170,14 +170,14 @@
   }
 
   function downloads() {
-    const files = [];
+    const files = [['graph/lst.ttl', 'Ontology of the lst: terms, aligned with Luo et al. (2024)', 'Turtle (OWL)', 'graph']];
     D.scenarios.forEach(s => ['shared', 'open-only'].forEach(m => files.push(['graph/' + s.id + '_' + m + '.ttl', U.SCEN[s.id].label + ' · ' + (m === 'shared' ? 'full graph' : 'open data only'), 'Turtle (RDF)', 'graph'])));
     Object.entries(D.sources).forEach(([k, s]) => {
       const name = s.path.split('/').pop();
       const kind = name.endsWith('.json') ? 'JSON · real' : 'CSV · real';
       files.push(['data/csv/' + name, s.dataset, kind, 'download']);
     });
-    $('#ds-downloads-body').innerHTML = '<p>Every scenario knowledge graph (Turtle RDF), the inferred predictive pattern JSON, and every real input CSV.</p><div class="dl-list">' +
+    $('#ds-downloads-body').innerHTML = '<p>The ontology that defines the terms in the graphs (OWL), every scenario knowledge graph (Turtle RDF), the inferred predictive pattern JSON, and every real input CSV.</p><div class="dl-list">' +
       files.map(f => '<a class="card dl" href="' + f[0] + '" download>' + icon(f[3]) + '<span><b>' + esc(f[0].split('/').pop()) + '</b><small>' + esc(f[1]) + ' · ' + f[2] + '</small></span></a>').join('') + '</div>';
   }
 

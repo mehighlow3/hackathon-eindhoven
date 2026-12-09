@@ -24,6 +24,7 @@ from . import triage as T
 from .graph import QUERIES, build_graph, run_query
 from .guardrails import ACTIVE_STORM_MM, RULES
 from .movement import compartment_state, scenario_date
+from .ontology import ONTOLOGY_PATH
 from .policies import CITIZEN_MESSAGE, POLICIES, ROLES
 from .screening import FULL_EXPOSURE_PEOPLE, screen
 from .sources import ROOT, DataBundle, case_configs, load_all, read_case
@@ -276,6 +277,7 @@ def build(
     shutil.copytree(WEB, out, dirs_exist_ok=True)
     graph_dir = out / "graph"
     graph_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ONTOLOGY_PATH, graph_dir / ONTOLOGY_PATH.name)
     csv_dir = out / "data" / "csv"
     csv_dir.mkdir(parents=True, exist_ok=True)
     for info in data.sources.values():
