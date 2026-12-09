@@ -124,9 +124,38 @@
     return s + '</svg>';
   }
 
+  // The lst: ontology (graph/lst.ttl): built from the file at build time, see ontology.summary().
+  function ontologyCard() {
+    const O = D.ontology;
+    if (!O) return '';
+    const code = c => '<code>' + esc(c) + '</code>';
+    const term = t => '<span class="onto-term">' + (t.label === 'values of' ? 'Values in' : esc(t.label)) + (t.codes.length ? ' ' + t.codes.map(code).join(' ') : '') + '</span>';
+    const cols = O.branches.map(b => '<div class="onto-col"><h4>' + esc(b.name) + '</h4><div class="onto-paper">Paper: “' + esc(b.paper) + '”</div>' +
+      b.subs.map((s, i) => '<div class="onto-sub" style="margin-left:' + (s.depth * 14) + 'px"><b>' + esc(s.name) + '</b>' +
+        (s.terms.length ? s.terms.map(term).join('') : (b.subs[i + 1] && b.subs[i + 1].depth > s.depth) ? '<span class="onto-none">see below</span>' : '<span class="onto-none">no data mapped yet</span>') + '</div>').join('') + '</div>').join('');
+    const groups = [['promotes', 'Raise hazard', 'positive promotion', 'onto-up'], ['inhibits', 'Lower hazard', 'negative inhibition', 'onto-down'], ['influences', 'Either way', 'influence', 'onto-either']];
+    const rules = groups.map(g => {
+      const rs = O.rules.filter(r => r.rule === g[0]);
+      return rs.length ? '<div class="onto-rule"><span class="onto-rule-name">' + g[1] + ' <small>(' + g[2] + ')</small></span><span class="onto-tags">' +
+        rs.map(r => '<span class="tag ' + g[3] + '"' + (r.role ? ' title="' + r.role + ' factor"' : '') + '>' + esc(r.factor) + (r.role ? ' <small>' + r.role[0].toUpperCase() + '</small>' : '') + '</span>').join('') + '</span></div>' : '';
+    }).join('');
+    const byPaper = {};
+    O.aligned.forEach(a => { (byPaper[a.paper] = byPaper[a.paper] || []).push(a.ours); });
+    const aligned = Object.entries(byPaper).map(([p, ours]) => '<li><b>' + esc(p) + '</b> ← ' + ours.map(code).join(' ') + '</li>').join('');
+    return '<div class="card onto"><div class="chart-head"><h3>Ontology: lst: terms aligned with the landslide ontology of Luo et al. (2024)</h3>' +
+      '<a class="btn btn-sm" href="' + O.file + '" download>' + icon('download') + 'lst.ttl</a></div>' +
+      '<p class="chart-note">OWL ontology v' + esc(O.version) + ': ' + O.classes + ' classes, ' + O.properties + ' properties, ' + fmt.int(O.triples) +
+      ' triples. It defines every lst: term in these graphs under the same IRIs. The triage does not read it, so scores and query results are unchanged.</p>' +
+      '<div class="onto-cols">' + cols + '</div>' +
+      '<h4 class="onto-h">Rules the triage applies (paper Table 1)</h4>' + rules +
+      '<p class="chart-note">T = triggering factor, I = intrinsic factor (paper Table 1). Each rule is checked against the code by tests/test_ontology.py.</p>' +
+      '<h4 class="onto-h">Our classes as paper concepts</h4><ul class="onto-aligned">' + aligned + '</ul>' +
+      '<p class="chart-note">Source: ' + esc(O.source) + '</p></div>';
+  }
+
   function graph() {
     const L = D.linked;
-    const vocab = [['GeoSPARQL', 'zones, cells, assets'], ['SOSA', 'weather & velocity observations'], ['PROV-O', 'derivation & pattern lineage'], ['ODRL', 'data-space usage policy'], ['DCTERMS', 'dataset metadata'], ['lst:', 'predicted type, size & cause']];
+    const vocab = [['GeoSPARQL', 'zones, cells, assets'], ['SOSA', 'weather & velocity observations'], ['PROV-O', 'derivation & pattern lineage'], ['ODRL', 'data-space usage policy'], ['DCTERMS', 'dataset metadata'], ['lst:', 'predicted type, size & cause'], ['OWL', 'lst: ontology, after Luo et al. 2024']];
     // Fixed: fall back cleanly to the first triaged asset instead of hardcoded 'H2'
     const fallbackId = R.triage.length ? R.triage[0].id : '';
     const id = state.selAsset && R.byId[state.selAsset] ? state.selAsset : fallbackId;
@@ -135,6 +164,7 @@
     h += '<div class="kpis kpis-3" style="margin-bottom:14px">' + D.scenarios.map(s =>
       '<div class="kpi"><div class="kpi-label">' + icon(U.SCEN[s.id].icon) + esc(U.SCEN[s.id].label) + '</div><div class="kpi-value">' + fmt.int(L[s.id].triples.shared) + '</div><div class="kpi-sub">RDF triples (' + fmt.int(L[s.id].triples.open) + ' open-only)</div></div>'
     ).join('') + '</div>';
+    h += ontologyCard();
     if (r) {
       h += '<div class="card prov"><div class="chart-head"><h3>Provenance of one result: ' + esc(r.asset.name) + '</h3><select id="ds-prov-asset" aria-label="Asset">' +
         R.triage.slice().sort((a, b) => a.asset.name.localeCompare(b.asset.name)).map(x => '<option value="' + x.id + '"' + (x.id === id ? ' selected' : '') + '>' + esc(x.asset.name) + '</option>').join('') + '</select></div>' +

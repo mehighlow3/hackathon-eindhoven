@@ -25,6 +25,7 @@ from .graph import QUERIES, build_graph, run_query
 from .guardrails import ACTIVE_STORM_MM, RULES
 from .movement import compartment_state, scenario_date
 from .ontology import ONTOLOGY_PATH
+from .ontology import summary as ontology_summary
 from .policies import CITIZEN_MESSAGE, POLICIES, ROLES
 from .screening import FULL_EXPOSURE_PEOPLE, screen
 from .sources import ROOT, DataBundle, case_configs, load_all, read_case
@@ -237,6 +238,7 @@ def payload(data: DataBundle, graph_dir: Path, cases: list[dict] | None = None) 
         "sources": {k: asdict(v) for k, v in data.sources.items()},
         "queries": {q: (QUERIES / f"{q}.rq").read_text(encoding="utf-8") for q in QUERY_NAMES},
         "linked": {sid: linked_data(data, sid, graph_dir) for sid in sids},
+        "ontology": ontology_summary(),
         "reference": {sid: reference(data, sid) for sid in sids},
     }
 

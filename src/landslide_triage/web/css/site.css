@@ -575,6 +575,26 @@ details.more > .p-sec { border-top: 0; padding-top: 0; }
 .vocab span { display: inline-flex; flex-direction: column; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--line); background: #fff; font-size: 12px; color: var(--ink-3); box-shadow: var(--shadow-1); }
 .vocab b { font-size: 13.5px; color: var(--ink); }
 .prov { padding: 16px; overflow-x: auto; }
+.onto { padding: 16px; margin-bottom: 14px; }
+.onto-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 10px 0 6px; }
+.onto-col { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); padding: 12px; }
+.onto-col h4 { font-size: 14px; margin: 0; }
+.onto-paper { font-size: 12px; color: var(--ink-3); margin-bottom: 8px; }
+.onto-sub { padding: 6px 0; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
+.onto-sub b { display: block; color: var(--ink); font-size: 13px; margin-bottom: 2px; }
+.onto-term { display: block; line-height: 1.6; }
+.onto-none { color: var(--ink-3); font-style: italic; }
+.onto-h { font-size: 13.5px; margin: 14px 0 6px; }
+.onto-rule { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; flex-wrap: wrap; }
+.onto-rule-name { flex: 0 0 210px; font-size: 13px; font-weight: 600; }
+.onto-rule-name small { font-weight: 400; color: var(--ink-3); }
+.onto-tags { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.onto-up { background: var(--red-wash); color: var(--red-ink); }
+.onto-down { background: var(--green-wash); color: var(--green-ink); }
+.onto-either { background: var(--amber-wash); color: var(--amber-ink); }
+.onto .tag small { opacity: .7; font-size: 10.5px; }
+.onto-aligned { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.8; }
+@media (max-width: 860px) { .onto-cols { grid-template-columns: 1fr; } .onto-rule-name { flex-basis: 100%; } }
 .prov svg { display: block; min-width: 720px; width: 100%; height: auto; }
 .qtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 0; flex-wrap: wrap; }
 .qtabs button { border: 0; background: none; padding: 10px 14px; font: 600 13.5px var(--font); color: var(--ink-2); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }

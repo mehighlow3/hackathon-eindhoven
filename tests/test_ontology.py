@@ -28,7 +28,7 @@ from landslide_triage import graph as G
 from landslide_triage import movement as MV
 from landslide_triage import triage as T
 from landslide_triage.graph import LST, QUERIES, build_graph, run_query
-from landslide_triage.ontology import ONTOLOGY_IRI, load_ontology, with_ontology
+from landslide_triage.ontology import ONTOLOGY_IRI, load_ontology, summary, with_ontology
 from landslide_triage.pattern import EXTRA_CAUSES, TRACKED_SETTINGS, load_pattern
 from landslide_triage.screening import screen
 from landslide_triage.sources import ROOT, load_all
@@ -345,6 +345,22 @@ def test_rule_subjects_are_typed_factors(onto):
     for name in ontology_rules(onto):
         types = set(onto.objects(LST[name], RDF.type))
         assert types & factor_types, name
+
+
+# --- what the website shows -------------------------------------------------------
+
+def test_website_summary_lists_every_paper_concept_and_rule(onto):
+    s = summary(onto)
+    assert [b["name"] for b in s["branches"]] == [
+        "Basic landslide information", "Landslide mechanism", "Landslide deformation mechanism"]
+    shown = {sub["name"] for b in s["branches"] for sub in b["subs"]}
+    for name in ("Role of water", "Stratigraphy", "Geological structure", "Sign of deformation"):
+        assert name in shown
+    assert {(r["factor"], r["rule"]) for r in s["rules"]} == {
+        (str(onto.value(LST[n], RDFS.label)), {1: "promotes", -1: "inhibits", 0: "influences"}[v])
+        for n, v in ontology_rules(onto).items()}
+    assert {"ours": "lst:RoadSegment", "paper": "susceptible body"} in s["aligned"]
+    assert s["file"] == "graph/lst.ttl"
 
 
 if __name__ == "__main__" and "--update-golden" in sys.argv:

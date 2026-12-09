@@ -56,6 +56,7 @@ def test_build_writes_every_page_real_data_and_graphs(site, bundle):
     assert len(list((site / "graph").glob("*_shared.ttl"))) == 3
     assert len(list((site / "graph").glob("*_open-only.ttl"))) == 3
     assert (site / "graph" / "lst.ttl").read_bytes() == ONTOLOGY_PATH.read_bytes()
+    assert len(bundle["ontology"]["branches"]) == 3 and bundle["ontology"]["rules"]
     assert list((site / "data" / "csv").glob("*.csv"))
 
 
