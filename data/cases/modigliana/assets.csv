@@ -1,0 +1,4 @@
+asset_id,name,type,lat,lon,lat2,lon2,criticality,population,owner,osm_id
+OSM-310768062,Via Dante Alighieri,bridge,44.1596289,11.7934833,44.1592108,11.7914544,0.95,0,,310768062
+OSM-515316854,Via A. Spazzoli,bridge,44.1580596,11.7849868,44.1581026,11.7844294,0.7,0,,515316854
+OSM-703036791,Via Monte Trebbio,road_segment,44.1595668,11.7980721,44.1598719,11.7987035,0.5,0,,703036791

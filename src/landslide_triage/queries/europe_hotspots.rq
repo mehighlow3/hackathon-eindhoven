@@ -1,16 +1,17 @@
-# Level 1: Europe cells to look at first, and how many triaged assets each one holds.
+# Level 1: Hotspot cells to look at first, predicted failure type, and linked Level 2 assets.
 PREFIX lst:  <https://example.org/landslide-triage/def#>
 PREFIX geo:  <http://www.opengis.net/ont/geosparql#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?cell ?label ?class ?risk ?rain ?population (COUNT(?asset) AS ?triagedAssets)
+SELECT ?cell ?label ?class ?risk ?rain ?predictedType ?population (COUNT(?asset) AS ?triagedAssets)
 WHERE {
   ?result a lst:ScreeningResult ; lst:forCell ?cell ; lst:triageClass ?class ;
           lst:risk ?risk ; lst:rain72hMm ?rain .
+  OPTIONAL { ?result lst:predictedCategory ?predictedType }
   ?cell rdfs:label ?label ; lst:population ?population .
   OPTIONAL { ?cell geo:sfContains ?asset }
   FILTER (?class != "GREEN")
 }
-GROUP BY ?cell ?label ?class ?risk ?rain ?population
+GROUP BY ?cell ?label ?class ?risk ?rain ?predictedType ?population
 ORDER BY (IF(?class = "RED", 0, 1)) DESC(?risk)
 LIMIT 20

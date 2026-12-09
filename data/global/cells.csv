@@ -1,0 +1,933 @@
+cell_id,lat_min,lat_max,lon_min,lon_max,susceptibility,population,near,country,terrain,event_count,fatalities,top_cause,top_category,elevation_m
+E170S46,-46.0,-45.0,170.0,171.0,3.67,117556,"Otago, New Zealand",New Zealand,below_road,8,0,downpour,landslide,438.0
+E167S45,-45.0,-44.0,167.0,168.0,3.15,10442,"Otago, New Zealand",New Zealand,above_road,3,0,rain,landslide,0.0
+E168S45,-45.0,-44.0,168.0,169.0,3.82,10442,"Otago, New Zealand",New Zealand,natural_slope,3,0,downpour,landslide,1191.0
+E169S45,-45.0,-44.0,169.0,170.0,3.88,4428,"Otago, New Zealand",New Zealand,above_road,3,2,downpour,landslide,936.0
+E170S44,-44.0,-43.0,170.0,171.0,4.13,1187,"Pleasant Point, New Zealand",New Zealand,natural_slope,7,0,earthquake,rock_fall,1032.0
+E172S44,-44.0,-43.0,172.0,173.0,3.39,366161,"Canterbury, New Zealand",New Zealand,above_road,5,0,downpour,landslide,44.0
+E173S43,-43.0,-42.0,173.0,174.0,3.8,2172,"Canterbury, New Zealand",New Zealand,natural_slope,4,0,rain,landslide,423.0
+E145S42,-42.0,-41.0,145.0,146.0,3.58,21007,"Tasmania, Australia",Australia,above_road,6,0,downpour,landslide,622.0
+E173S42,-42.0,-41.0,173.0,174.0,3.8,107235,"Nelson, New Zealand",New Zealand,above_road,6,1,downpour,landslide,527.0
+E174S42,-42.0,-41.0,174.0,175.0,4.0,418947,"Wellington, New Zealand",New Zealand,above_road,21,0,rain,landslide,0.0
+E175S42,-42.0,-41.0,175.0,176.0,3.31,40299,"Wellington, New Zealand",New Zealand,above_road,3,0,rain,landslide,138.0
+E175S41,-41.0,-40.0,175.0,176.0,3.43,75996,"Manawatu-Wanganui, New Zealand",New Zealand,above_road,4,0,downpour,landslide,27.0
+E176S41,-41.0,-40.0,176.0,177.0,3.43,137692,"Hawke's Bay, New Zealand",New Zealand,natural_slope,5,0,downpour,landslide,127.0
+E176S40,-40.0,-39.0,176.0,177.0,3.54,119830,"Hawke's Bay, New Zealand",New Zealand,natural_slope,5,0,downpour,landslide,337.0
+E177S40,-40.0,-39.0,177.0,178.0,3.11,65956,"Hawke's Bay, New Zealand",New Zealand,natural_slope,3,0,downpour,landslide,0.0
+E143S39,-39.0,-38.0,143.0,144.0,3.59,14569,"Victoria, Australia",Australia,below_road,9,0,downpour,landslide,230.0
+E145S39,-39.0,-38.0,145.0,146.0,3.05,63893,"Victoria, Australia",Australia,above_road,3,0,downpour,landslide,16.0
+E178S39,-39.0,-38.0,178.0,179.0,2.98,34274,"Gisborne, New Zealand",New Zealand,urban,3,0,downpour,landslide,0.0
+E145S38,-38.0,-37.0,145.0,146.0,3.61,61397,"Victoria, Australia",Australia,mine,5,0,downpour,landslide,682.0
+E175S38,-38.0,-37.0,175.0,176.0,3.71,12242,"Waikato, New Zealand",New Zealand,above_road,6,0,downpour,landslide,12.0
+E176S38,-38.0,-37.0,176.0,177.0,3.39,111421,"Bay of Plenty, New Zealand",New Zealand,natural_slope,5,0,tropical_cyclone,landslide,0.0
+E177S38,-38.0,-37.0,177.0,178.0,3.04,18602,"Bay of Plenty, New Zealand",New Zealand,above_road,3,1,downpour,landslide,0.0
+E146S37,-37.0,-36.0,146.0,147.0,3.12,1100,"Victoria, Australia",Australia,above_road,3,0,downpour,complex,179.0
+E147S37,-37.0,-36.0,147.0,148.0,3.38,1100,"Victoria, Australia",Australia,above_road,4,0,rain,landslide,629.0
+E174S37,-37.0,-36.0,174.0,175.0,3.99,786681,"Auckland, New Zealand",New Zealand,above_road,14,0,downpour,landslide,31.0
+E175S37,-37.0,-36.0,175.0,176.0,3.56,10409,"Auckland, New Zealand",New Zealand,above_road,6,0,downpour,landslide,0.0
+E173S36,-36.0,-35.0,173.0,174.0,3.38,6192,"Northland, New Zealand",New Zealand,above_road,4,0,tropical_cyclone,landslide,271.0
+E174S36,-36.0,-35.0,174.0,175.0,3.2,52844,"Northland, New Zealand",New Zealand,above_road,3,0,downpour,landslide,0.0
+E018S35,-35.0,-34.0,18.0,19.0,3.38,69096,"Western Cape, South Africa",South Africa,above_road,7,0,rain,mudslide,0.0
+E150S35,-35.0,-34.0,150.0,151.0,3.4,5728,"New South Wales, Australia",Australia,above_road,3,0,downpour,landslide,778.0
+W071S34,-34.0,-33.0,-71.0,-70.0,3.89,15000,"Santiago Metropolitan, Chile",Chile,natural_slope,5,6,downpour,landslide,1092.0
+E018S34,-34.0,-33.0,18.0,19.0,3.3,3438784,"Western Cape, South Africa",South Africa,natural_slope,4,0,rain,mudslide,371.0
+E150S34,-34.0,-33.0,150.0,151.0,3.34,22977,"New South Wales, Australia",Australia,natural_slope,3,0,downpour,landslide,641.0
+E151S34,-34.0,-33.0,151.0,152.0,3.4,4674574,"New South Wales, Australia",Australia,bluff,7,0,downpour,landslide,0.0
+E030S31,-31.0,-30.0,30.0,31.0,3.06,44359,"KwaZulu-Natal, South Africa",South Africa,natural_slope,3,3,rain,landslide,219.0
+W052S30,-30.0,-29.0,-52.0,-51.0,2.96,272853,"Rio Grande do Sul, Brazil",Brazil,natural_slope,3,5,downpour,landslide,413.0
+E030S30,-30.0,-29.0,30.0,31.0,3.63,15000,"KwaZulu-Natal, South Africa",South Africa,above_road,7,5,downpour,mudslide,624.0
+E152S30,-30.0,-29.0,152.0,153.0,3.31,5993,"New South Wales, Australia",Australia,above_road,3,0,downpour,landslide,546.0
+E153S29,-29.0,-28.0,153.0,154.0,3.46,36980,"Queensland, Australia",Australia,above_river,7,1,downpour,landslide,10.0
+E151S28,-28.0,-27.0,151.0,152.0,3.16,131258,"Queensland, Australia",Australia,natural_slope,3,0,downpour,landslide,383.0
+E152S28,-28.0,-27.0,152.0,153.0,3.3,142429,"Queensland, Australia",Australia,natural_slope,4,0,downpour,landslide,74.0
+E153S27,-27.0,-26.0,153.0,154.0,3.13,21769,"Queensland, Australia",Australia,urban,4,0,downpour,landslide,0.0
+W047S24,-24.0,-23.0,-47.0,-46.0,4.16,11253223,"São Paulo, Brazil",Brazil,urban,13,56,downpour,mudslide,767.0
+W045S24,-24.0,-23.0,-45.0,-44.0,4.4,153635,"Rio de Janeiro, Brazil",Brazil,natural_slope,3,69,downpour,landslide,0.0
+W044S24,-24.0,-23.0,-44.0,-43.0,4.0,6170980,"Rio de Janeiro, Brazil",Brazil,natural_slope,8,0,downpour,landslide,0.0
+W044S23,-23.0,-22.0,-44.0,-43.0,4.2,9550649,"Rio de Janeiro, Brazil",Brazil,urban,126,496,downpour,landslide,328.0
+W043S23,-23.0,-22.0,-43.0,-42.0,4.32,412729,"Rio de Janeiro, Brazil",Brazil,natural_slope,22,846,downpour,landslide,63.0
+E148S22,-22.0,-21.0,148.0,149.0,2.97,2564,"Queensland, Australia",Australia,below_road,3,0,downpour,landslide,261.0
+W044S21,-21.0,-20.0,-44.0,-43.0,3.85,63678,"Minas Gerais, Brazil",Brazil,retaining_wall,3,31,downpour,mudslide,935.0
+E148S21,-21.0,-20.0,148.0,149.0,2.87,13547,"Queensland, Australia",Australia,natural_slope,3,0,downpour,landslide,36.0
+W041S20,-20.0,-19.0,-41.0,-40.0,3.19,27493,"Espírito Santo, Brazil",Brazil,natural_slope,3,1,rain,landslide,153.0
+E047S19,-19.0,-18.0,47.0,48.0,3.31,1407155,"Analamanga, Madagascar",Madagascar,urban,3,16,downpour,landslide,1076.0
+E177S19,-19.0,-18.0,177.0,178.0,3.27,42284,"Western, Fiji",Fiji,natural_slope,3,0,downpour,landslide,0.0
+E178S19,-19.0,-18.0,178.0,179.0,3.93,77366,"Central, Fiji",Fiji,below_road,12,0,rain,landslide,0.0
+E177S18,-18.0,-17.0,177.0,178.0,3.71,56880,"Western, Fiji",Fiji,natural_slope,6,4,downpour,landslide,0.0
+E178S18,-18.0,-17.0,178.0,179.0,4.11,91962,"Central, Fiji",Fiji,above_road,14,0,downpour,landslide,0.0
+W180S17,-17.0,-16.0,-180.0,-179.0,2.98,15000,"-16.5°, -179.5°",,natural_slope,3,0,tropical_cyclone,landslide,0.0
+W069S17,-17.0,-16.0,-69.0,-68.0,4.39,812799,"La Paz, Bolivia",Bolivia,urban,4,9,downpour,landslide,3939.0
+E145S17,-17.0,-16.0,145.0,146.0,3.29,11997,"Queensland, Australia",Australia,natural_slope,7,0,downpour,landslide,0.0
+E179S17,-17.0,-16.0,179.0,180.0,3.56,27949,"Northern, Fiji",Fiji,above_road,6,0,rain,landslide,173.0
+W171S15,-15.0,-14.0,-171.0,-170.0,3.16,8042,"Eastern District, American Samoa",American Samoa,above_road,6,0,downpour,landslide,0.0
+W073S14,-14.0,-13.0,-73.0,-72.0,4.48,64651,"Cusco, Peru",Peru,above_road,11,6,downpour,mudslide,2441.0
+W072S14,-14.0,-13.0,-72.0,-71.0,3.9,312140,"Cusco, Peru",Peru,mine,3,13,downpour,rock_fall,4028.0
+W071S14,-14.0,-13.0,-71.0,-70.0,3.96,6044,"Puno, Peru",Peru,natural_slope,3,17,downpour,landslide,2025.0
+W078S13,-13.0,-12.0,-78.0,-77.0,3.11,319957,"Lima, Peru",Peru,bluff,3,0,earthquake,rock_fall,0.0
+W077S13,-13.0,-12.0,-77.0,-76.0,4.17,15000,"Lima, Peru",Peru,above_road,5,3,downpour,mudslide,1064.0
+W039S13,-13.0,-12.0,-39.0,-38.0,2.91,2711840,"Bahia, Brazil",Brazil,urban,4,22,downpour,landslide,53.0
+W077S12,-12.0,-11.0,-77.0,-76.0,4.72,105654,"Lima, Peru",Peru,natural_slope,10,8,downpour,landslide,4695.0
+W078S10,-10.0,-9.0,-78.0,-77.0,3.74,5044,"Ancash, Peru",Peru,above_road,3,0,downpour,landslide,3380.0
+W077S10,-10.0,-9.0,-77.0,-76.0,4.01,201136,"Huanuco, Peru",Peru,natural_slope,3,21,downpour,landslide,4574.0
+W035S09,-9.0,-8.0,-35.0,-34.0,2.71,1933268,"Pernambuco, Brazil",Brazil,natural_slope,3,10,downpour,mudslide,0.0
+E013S09,-9.0,-8.0,13.0,14.0,2.73,2776168,"Luanda, Angola",Angola,urban,3,0,downpour,landslide,44.0
+E111S09,-9.0,-8.0,111.0,112.0,3.72,15000,"East Java, Indonesia",Indonesia,natural_slope,7,1,downpour,landslide,0.0
+E114S09,-9.0,-8.0,114.0,115.0,3.44,15000,"Bali, Indonesia",Indonesia,natural_slope,3,2,downpour,landslide,0.0
+E115S09,-9.0,-8.0,115.0,116.0,4.15,7985,"Bali, Indonesia",Indonesia,natural_slope,22,30,downpour,landslide,83.0
+E107S08,-8.0,-7.0,107.0,108.0,4.27,399003,"West Java, Indonesia",Indonesia,natural_slope,18,93,downpour,landslide,293.0
+E108S08,-8.0,-7.0,108.0,109.0,4.11,27814,"West Java, Indonesia",Indonesia,above_road,15,9,downpour,landslide,232.0
+E109S08,-8.0,-7.0,109.0,110.0,4.24,331796,"Central Java, Indonesia",Indonesia,deforested_slope,28,189,downpour,landslide,152.0
+E110S08,-8.0,-7.0,110.0,111.0,4.74,1607322,"Central Java, Indonesia",Indonesia,above_road,18,97,downpour,landslide,1118.0
+E111S08,-8.0,-7.0,111.0,112.0,4.21,409069,"Central Java, Indonesia",Indonesia,natural_slope,13,102,rain,landslide,50.0
+E112S08,-8.0,-7.0,112.0,113.0,4.11,1050913,"East Java, Indonesia",Indonesia,natural_slope,9,18,downpour,landslide,28.0
+E106S07,-7.0,-6.0,106.0,107.0,4.16,13035068,"West Java, Indonesia",Indonesia,urban,60,77,downpour,landslide,135.0
+E107S07,-7.0,-6.0,107.0,108.0,4.12,3623741,"West Java, Indonesia",Indonesia,natural_slope,28,139,downpour,landslide,68.0
+E109S07,-7.0,-6.0,109.0,110.0,3.44,173813,"Central Java, Indonesia",Indonesia,natural_slope,3,9,downpour,landslide,0.0
+E110S07,-7.0,-6.0,110.0,111.0,3.81,1482444,"Central Java, Indonesia",Indonesia,natural_slope,7,262,downpour,landslide,0.0
+E143S07,-7.0,-6.0,143.0,144.0,3.36,26252,"Southern Highlands, Papua New Guinea",Papua New Guinea,below_road,3,3,downpour,landslide,867.0
+E144S07,-7.0,-6.0,144.0,145.0,3.85,9383,"Chimbu, Papua New Guinea",Papua New Guinea,below_road,3,0,rain,landslide,1113.0
+E145S07,-7.0,-6.0,145.0,146.0,4.46,36395,"Chimbu, Papua New Guinea",Papua New Guinea,above_road,7,26,downpour,landslide,1910.0
+E147S07,-7.0,-6.0,147.0,148.0,3.8,77309,"Morobe, Papua New Guinea",Papua New Guinea,natural_slope,3,5,downpour,landslide,837.0
+W036S06,-6.0,-5.0,-36.0,-35.0,2.73,763043,"Rio Grande do Norte, Brazil",Brazil,urban,3,0,continuous_rain,landslide,40.0
+E104S06,-6.0,-5.0,104.0,105.0,3.35,15000,"Lampung, Indonesia",Indonesia,natural_slope,6,4,downpour,landslide,6.0
+W080S05,-5.0,-4.0,-80.0,-79.0,3.38,149396,"Loja, Ecuador",Ecuador,above_road,3,0,continuous_rain,landslide,1148.0
+E103S05,-5.0,-4.0,103.0,104.0,3.44,70386,"South Sumatra, Indonesia",Indonesia,natural_slope,4,0,downpour,complex,601.0
+E102S04,-4.0,-3.0,102.0,103.0,3.42,15000,"Bengkulu, Indonesia",Indonesia,mine,4,7,continuous_rain,landslide,588.0
+E119S04,-4.0,-3.0,119.0,120.0,3.22,15000,"South Sulawesi, Indonesia",Indonesia,natural_slope,3,18,downpour,landslide,87.0
+E128S04,-4.0,-3.0,128.0,129.0,3.19,355596,"Maluku, Indonesia",Indonesia,natural_slope,5,40,downpour,landslide,0.0
+E139S04,-4.0,-3.0,139.0,140.0,3.06,15000,"Papua, Indonesia",Indonesia,mine,3,16,downpour,landslide,74.0
+W080S03,-3.0,-2.0,-80.0,-79.0,3.27,303463,"Azuay, Ecuador",Ecuador,above_road,4,10,rain,landslide,29.0
+E140S03,-3.0,-2.0,140.0,141.0,4.32,134895,"Papua, Indonesia",Indonesia,natural_slope,9,30,rain,landslide,1377.0
+E029S02,-2.0,-1.0,29.0,30.0,4.7,528538,"Western Region, Rwanda",Rwanda,natural_slope,11,142,downpour,landslide,3164.0
+E036S02,-2.0,-1.0,36.0,37.0,4.19,57167,"Kiambu, Kenya",Kenya,natural_slope,3,12,downpour,landslide,1118.0
+E116S02,-2.0,-1.0,116.0,117.0,3.16,1133866,"East Kalimantan, Indonesia",Indonesia,natural_slope,6,7,downpour,landslide,2.0
+W079S01,-1.0,0.0,-79.0,-78.0,4.47,1634869,"Pichincha, Ecuador",Ecuador,above_road,10,13,downpour,mudslide,3443.0
+W078S01,-1.0,0.0,-78.0,-77.0,3.81,33891,"Napo, Ecuador",Ecuador,mine,3,20,rain,landslide,1535.0
+E034S01,-1.0,0.0,34.0,35.0,4.26,40505,"Kisii, Kenya",Kenya,natural_slope,3,0,rain,landslide,1177.0
+E036S01,-1.0,0.0,36.0,37.0,4.52,115726,"Kiambu, Kenya",Kenya,natural_slope,7,3,rain,landslide,2397.0
+E037S01,-1.0,0.0,37.0,38.0,4.53,40722,"Murang'A, Kenya",Kenya,above_river,9,4,downpour,landslide,1511.0
+E100S01,-1.0,0.0,100.0,101.0,4.44,48372,"West Sumatra, Indonesia",Indonesia,urban,18,47,rain,landslide,669.0
+E029N00,0.0,1.0,29.0,30.0,3.48,7914,"Western Region, Uganda",Uganda,natural_slope,3,7,downpour,landslide,1159.0
+E030N00,0.0,1.0,30.0,31.0,3.83,84188,"Western Region, Uganda",Uganda,natural_slope,3,19,downpour,landslide,1342.0
+E034N00,0.0,1.0,34.0,35.0,4.67,347897,"Kakamega, Kenya",Kenya,natural_slope,11,31,downpour,landslide,1313.0
+E035N00,0.0,1.0,35.0,36.0,5.0,37185,"Baringo, Kenya",Kenya,natural_slope,9,19,rain,landslide,2496.0
+E123N00,0.0,1.0,123.0,124.0,3.79,15000,"North Sulawesi, Indonesia",Indonesia,natural_slope,7,0,downpour,landslide,351.0
+W078N01,1.0,2.0,-78.0,-77.0,4.06,10764,"Nariño, Colombia",Colombia,natural_slope,4,19,downpour,landslide,984.0
+W077N01,1.0,2.0,-77.0,-76.0,4.77,32224,"Cauca, Colombia",Colombia,natural_slope,6,359,downpour,landslide,1784.0
+E034N01,1.0,2.0,34.0,35.0,4.67,103666,"Eastern Region, Uganda",Uganda,deforested_slope,26,477,downpour,landslide,1114.0
+E035N01,1.0,2.0,35.0,36.0,4.49,10225,"West Pokot, Kenya",Kenya,natural_slope,9,41,downpour,landslide,930.0
+E110N01,1.0,2.0,110.0,111.0,3.34,570407,"Sarawak, Malaysia",Malaysia,above_river,7,0,downpour,landslide,1.0
+E124N01,1.0,2.0,124.0,125.0,3.91,479517,"North Sulawesi, Indonesia",Indonesia,above_road,10,27,rain,landslide,0.0
+W077N02,2.0,3.0,-77.0,-76.0,4.51,11957,"Cauca, Colombia",Colombia,above_road,3,33,continuous_rain,landslide,2061.0
+W076N02,2.0,3.0,-76.0,-75.0,3.88,36155,"Huila, Colombia",Colombia,above_road,5,16,rain,landslide,728.0
+E098N02,2.0,3.0,98.0,99.0,4.04,15000,"North Sumatra, Indonesia",Indonesia,above_road,5,9,downpour,landslide,1582.0
+E101N02,2.0,3.0,101.0,102.0,3.55,503491,"Putrajaya, Malaysia",Malaysia,urban,4,0,downpour,landslide,0.0
+E102N02,2.0,3.0,102.0,103.0,3.47,462243,"Negeri Sembilan, Malaysia",Malaysia,natural_slope,3,0,downpour,landslide,66.0
+E112N02,2.0,3.0,112.0,113.0,3.46,214010,"Sarawak, Malaysia",Malaysia,natural_slope,6,40,downpour,landslide,272.0
+W077N03,3.0,4.0,-77.0,-76.0,4.29,2894473,"Valle del Cauca, Colombia",Colombia,above_road,7,21,downpour,landslide,950.0
+E098N03,3.0,4.0,98.0,99.0,3.17,101924,"North Sumatra, Indonesia",Indonesia,above_road,4,24,downpour,landslide,88.0
+E101N03,3.0,4.0,101.0,102.0,4.08,3916962,"Kuala Lumpur, Malaysia",Malaysia,above_road,61,29,downpour,landslide,35.0
+E113N03,3.0,4.0,113.0,114.0,3.28,228212,"Sarawak, Malaysia",Malaysia,natural_slope,3,0,downpour,landslide,104.0
+E114N03,3.0,4.0,114.0,115.0,3.39,230062,"Sarawak, Malaysia",Malaysia,above_road,3,0,continuous_rain,landslide,424.0
+E125N03,3.0,4.0,125.0,126.0,3.67,15000,"Manganitu, Indonesia",Indonesia,above_road,6,31,downpour,landslide,247.0
+W076N04,4.0,5.0,-76.0,-75.0,4.61,691180,"Risaralda, Colombia",Colombia,natural_slope,5,17,downpour,landslide,3112.0
+W075N04,4.0,5.0,-75.0,-74.0,4.26,520939,"Cundinamarca, Colombia",Colombia,natural_slope,8,22,downpour,landslide,805.0
+E096N04,4.0,5.0,96.0,97.0,3.78,15000,"Aceh, Indonesia",Indonesia,natural_slope,4,5,earthquake,landslide,1065.0
+E100N04,4.0,5.0,100.0,101.0,3.54,257242,"Perak, Malaysia",Malaysia,mine,3,1,rain,landslide,0.0
+E101N04,4.0,5.0,101.0,102.0,4.53,746968,"Pahang, Malaysia",Malaysia,above_road,19,14,rain,landslide,1137.0
+E113N04,4.0,5.0,113.0,114.0,3.4,228212,"Sarawak, Malaysia",Malaysia,natural_slope,5,0,downpour,landslide,0.0
+E114N04,4.0,5.0,114.0,115.0,3.93,139856,"Tutong, Brunei",Brunei,below_road,13,0,downpour,landslide,16.0
+E115N04,4.0,5.0,115.0,116.0,3.58,84234,"Temburong, Brunei",Brunei,natural_slope,3,2,downpour,landslide,584.0
+W077N05,5.0,6.0,-77.0,-76.0,4.04,97757,"Chocó, Colombia",Colombia,above_road,4,110,downpour,landslide,102.0
+W076N05,5.0,6.0,-76.0,-75.0,5.0,596741,"Caldas, Colombia",Colombia,urban,14,118,downpour,landslide,2053.0
+W005N05,5.0,6.0,-5.0,-4.0,3.21,3777768,"Lagunes, Ivory Coast",Ivory Coast,natural_slope,4,41,downpour,landslide,78.0
+E095N05,5.0,6.0,95.0,96.0,3.16,24519,"Aceh, Indonesia",Indonesia,above_road,4,0,downpour,landslide,217.0
+E100N05,5.0,6.0,100.0,101.0,4.07,464920,"Pulau Pinang, Malaysia",Malaysia,above_road,23,0,downpour,landslide,8.0
+E102N05,5.0,6.0,102.0,103.0,3.26,306475,"Terengganu, Malaysia",Malaysia,above_road,3,0,downpour,landslide,146.0
+E115N05,5.0,6.0,115.0,116.0,3.61,138062,"Sabah, Malaysia",Malaysia,natural_slope,5,2,continuous_rain,landslide,27.0
+E116N05,5.0,6.0,116.0,117.0,4.64,625855,"Sabah, Malaysia",Malaysia,below_road,19,1,downpour,landslide,1197.0
+E117N05,5.0,6.0,117.0,118.0,3.36,411582,"Sabah, Malaysia",Malaysia,above_river,3,8,downpour,landslide,83.0
+E118N05,5.0,6.0,118.0,119.0,3.19,497910,"Sabah, Malaysia",Malaysia,natural_slope,5,4,downpour,landslide,7.0
+W076N06,6.0,7.0,-76.0,-75.0,5.0,2540945,"Antioquia, Colombia",Colombia,mine,13,173,downpour,landslide,2298.0
+W074N06,6.0,7.0,-74.0,-73.0,3.73,97652,"Santander, Colombia",Colombia,above_road,3,1,downpour,landslide,1362.0
+W073N06,6.0,7.0,-73.0,-72.0,3.96,27182,"Santander, Colombia",Colombia,above_road,4,0,downpour,landslide,2468.0
+W001N06,6.0,7.0,-1.0,0.0,3.11,107362,"Eastern, Ghana",Ghana,deforested_slope,3,3,downpour,landslide,565.0
+E003N06,6.0,7.0,3.0,4.0,3.07,313196,"Lagos, Nigeria",Nigeria,urban,5,17,rain,mudslide,0.0
+E007N06,6.0,7.0,7.0,8.0,3.25,266137,"Anambra, Nigeria",Nigeria,natural_slope,4,0,rain,landslide,177.0
+E080N06,6.0,7.0,80.0,81.0,4.44,276312,"Uva, Sri Lanka",Sri Lanka,urban,34,146,downpour,landslide,741.0
+E081N06,6.0,7.0,81.0,82.0,4.08,52308,"Uva, Sri Lanka",Sri Lanka,deforested_slope,16,47,downpour,landslide,66.0
+E100N06,6.0,7.0,100.0,101.0,3.55,63869,"Songkhla, Thailand",Thailand,natural_slope,5,4,downpour,landslide,126.0
+E116N06,6.0,7.0,116.0,117.0,4.09,521838,"Sabah, Malaysia",Malaysia,natural_slope,17,2,downpour,landslide,1.0
+E122N06,6.0,7.0,122.0,123.0,3.51,508883,"Zamboanga, Philippines",Philippines,natural_slope,6,0,downpour,landslide,0.0
+E124N06,6.0,7.0,124.0,125.0,4.48,99333,"Davao, Philippines",Philippines,natural_slope,21,15,downpour,landslide,955.0
+E125N06,6.0,7.0,125.0,126.0,4.04,71204,"Davao, Philippines",Philippines,above_road,11,10,downpour,landslide,88.0
+W073N07,7.0,8.0,-73.0,-72.0,3.99,727079,"Santander, Colombia",Colombia,natural_slope,4,5,downpour,mudslide,2144.0
+E080N07,7.0,8.0,80.0,81.0,4.3,279374,"Central, Sri Lanka",Sri Lanka,above_road,32,148,downpour,landslide,528.0
+E081N07,7.0,8.0,81.0,82.0,3.69,61487,"Uva, Sri Lanka",Sri Lanka,natural_slope,4,0,downpour,landslide,182.0
+E098N07,7.0,8.0,98.0,99.0,4.0,88880,"Phuket, Thailand",Thailand,retaining_wall,16,9,downpour,landslide,0.0
+E100N07,7.0,8.0,100.0,101.0,3.02,275960,"Songkhla, Thailand",Thailand,natural_slope,3,6,downpour,landslide,0.0
+E122N07,7.0,8.0,122.0,123.0,3.65,29208,"Zamboanga Peninsula, Philippines",Philippines,natural_slope,7,1,downpour,landslide,0.0
+E123N07,7.0,8.0,123.0,124.0,4.2,223357,"Northern Mindanao, Philippines",Philippines,above_road,12,8,downpour,landslide,0.0
+E124N07,7.0,8.0,124.0,125.0,4.14,58358,"Soccsksargen, Philippines",Philippines,below_road,5,3,downpour,landslide,713.0
+E125N07,7.0,8.0,125.0,126.0,4.22,1453889,"Davao, Philippines",Philippines,above_road,41,122,rain,landslide,349.0
+E126N07,7.0,8.0,126.0,127.0,4.36,148031,"Davao, Philippines",Philippines,mine,28,534,downpour,landslide,334.0
+W084N08,8.0,9.0,-84.0,-83.0,3.68,14608,"Puntarenas, Costa Rica",Costa Rica,natural_slope,4,1,tropical_cyclone,landslide,361.0
+W083N08,8.0,9.0,-83.0,-82.0,4.09,34277,"Chiriquí, Panama",Panama,above_road,13,8,rain,landslide,243.0
+W076N08,8.0,9.0,-76.0,-75.0,3.23,120086,"Córdoba, Colombia",Colombia,natural_slope,3,1,downpour,landslide,111.0
+W074N08,8.0,9.0,-74.0,-73.0,3.97,3582,"Norte de Santander, Colombia",Colombia,natural_slope,3,14,downpour,landslide,1559.0
+W014N08,8.0,9.0,-14.0,-13.0,3.56,808099,"Western Area, Sierra Leone",Sierra Leone,deforested_slope,8,352,downpour,landslide,0.0
+E076N08,8.0,9.0,76.0,77.0,3.49,820748,"Kerala, India",India,urban,5,8,downpour,landslide,0.0
+E077N08,8.0,9.0,77.0,78.0,3.6,1028466,"Tamil Nadu, India",India,above_road,4,0,downpour,landslide,456.0
+E098N08,8.0,9.0,98.0,99.0,3.91,9676,"Phangnga, Thailand",Thailand,above_road,9,18,downpour,mudslide,29.0
+E104N08,8.0,9.0,104.0,105.0,2.88,15000,"Cà Mau, Vietnam",Vietnam,above_river,3,0,downpour,riverbank_collapse,0.0
+E105N08,8.0,9.0,105.0,106.0,2.88,15000,"Bạc Li u, Vietnam",Vietnam,above_river,3,0,downpour,landslide,0.0
+E123N08,8.0,9.0,123.0,124.0,4.2,102900,"Zamboanga Peninsula, Philippines",Philippines,natural_slope,9,41,downpour,landslide,71.0
+E124N08,8.0,9.0,124.0,125.0,4.09,707896,"Northern Mindanao, Philippines",Philippines,above_road,26,10,tropical_cyclone,landslide,121.0
+E125N08,8.0,9.0,125.0,126.0,4.17,416747,"Caraga, Philippines",Philippines,above_road,9,2,downpour,landslide,168.0
+E126N08,8.0,9.0,126.0,127.0,3.63,94694,"Caraga, Philippines",Philippines,mine,4,7,downpour,landslide,0.0
+W085N09,9.0,10.0,-85.0,-84.0,4.08,448893,"San José, Costa Rica",Costa Rica,above_road,21,44,rain,landslide,0.0
+W084N09,9.0,10.0,-84.0,-83.0,4.78,103840,"San José, Costa Rica",Costa Rica,above_road,17,0,downpour,landslide,3647.0
+W083N09,9.0,10.0,-83.0,-82.0,3.58,31932,"Bocas del Toro, Panama",Panama,above_road,5,0,downpour,landslide,14.0
+W080N09,9.0,10.0,-80.0,-79.0,4.14,527402,"Colón, Panama",Panama,urban,23,17,downpour,landslide,147.0
+E076N09,9.0,10.0,76.0,77.0,4.0,245731,"Kerala, India",India,above_road,21,8,downpour,landslide,0.0
+E077N09,9.0,10.0,77.0,78.0,3.94,139876,"Kerala, India",India,natural_slope,6,7,downpour,landslide,189.0
+E098N09,9.0,10.0,98.0,99.0,3.67,24561,"Ranong, Thailand",Thailand,above_road,8,0,downpour,mudslide,1.0
+E099N09,9.0,10.0,99.0,100.0,3.54,40787,"Surat Thani, Thailand",Thailand,natural_slope,6,2,downpour,landslide,0.0
+E122N09,9.0,10.0,122.0,123.0,4.2,82695,"Central Visayas, Philippines",Philippines,natural_slope,7,26,downpour,landslide,0.0
+E123N09,9.0,10.0,123.0,124.0,4.0,13569,"Central Visayas, Philippines",Philippines,above_road,12,8,downpour,landslide,0.0
+E124N09,9.0,10.0,124.0,125.0,4.09,11531,"Central Visayas, Philippines",Philippines,natural_slope,9,7,downpour,landslide,0.0
+E125N09,9.0,10.0,125.0,126.0,4.08,151237,"Caraga, Philippines",Philippines,below_road,12,17,tropical_cyclone,landslide,36.0
+W085N10,10.0,11.0,-85.0,-84.0,4.11,119737,"Alajuela, Costa Rica",Costa Rica,above_road,20,4,downpour,landslide,68.0
+W084N10,10.0,11.0,-84.0,-83.0,4.07,65347,"San José, Costa Rica",Costa Rica,above_road,12,12,downpour,landslide,16.0
+W067N10,10.0,11.0,-67.0,-66.0,4.51,3825164,"Distrito Federal, Venezuela",Venezuela,natural_slope,17,28,downpour,landslide,1136.0
+W062N10,10.0,11.0,-62.0,-61.0,4.03,437902,"Petit Valley, Trinidad and Tobago",Trinidad and Tobago,natural_slope,48,5,downpour,landslide,0.0
+W061N10,10.0,11.0,-61.0,-60.0,3.55,15968,"Sangre Grande, Trinidad and Tobago",Trinidad and Tobago,above_road,4,1,downpour,landslide,0.0
+E076N10,10.0,11.0,76.0,77.0,4.25,310965,"Kerala, India",India,mine,14,21,monsoon,landslide,291.0
+E077N10,10.0,11.0,77.0,78.0,4.14,245274,"Tamil Nadu, India",India,above_road,13,3,downpour,landslide,294.0
+E098N10,10.0,11.0,98.0,99.0,3.25,24561,"Ranong, Thailand",Thailand,natural_slope,4,4,downpour,mudslide,28.0
+E105N10,10.0,11.0,105.0,106.0,3.08,123843,"Đồng Tháp, Vietnam",Vietnam,above_river,4,1,monsoon,riverbank_collapse,0.0
+E106N10,10.0,11.0,106.0,107.0,3.09,209608,"Trà Vinh, Vietnam",Vietnam,above_river,4,0,rain,landslide,2.0
+E122N10,10.0,11.0,122.0,123.0,4.19,91576,"Western Visayas, Philippines",Philippines,urban,9,0,downpour,landslide,21.0
+E123N10,10.0,11.0,123.0,124.0,4.02,1614168,"Central Visayas, Philippines",Philippines,above_road,99,10,downpour,landslide,0.0
+E124N10,10.0,11.0,124.0,125.0,4.0,16262,"Eastern Visayas, Philippines",Philippines,above_road,11,0,downpour,landslide,0.0
+E125N10,10.0,11.0,125.0,126.0,4.17,40346,"Eastern Visayas, Philippines",Philippines,above_road,19,97,downpour,landslide,0.0
+W061N11,11.0,12.0,-61.0,-60.0,4.05,17000,"Eastern Tobago, Trinidad and Tobago",Trinidad and Tobago,natural_slope,17,0,tropical_cyclone,landslide,0.0
+E075N11,11.0,12.0,75.0,76.0,3.64,557008,"Kerala, India",India,urban,5,2,downpour,landslide,0.0
+E076N11,11.0,12.0,76.0,77.0,4.5,360298,"Tamil Nadu, India",India,above_road,27,51,rain,landslide,958.0
+E077N11,11.0,12.0,77.0,78.0,3.63,127521,"Tamil Nadu, India",India,above_road,4,2,downpour,landslide,200.0
+E078N11,11.0,12.0,78.0,79.0,3.33,778396,"Salem, India",India,above_road,3,4,rain,landslide,352.0
+E108N11,11.0,12.0,108.0,109.0,3.19,343771,"Lâm Đồng, Vietnam",Vietnam,natural_slope,3,1,downpour,landslide,550.0
+E122N11,11.0,12.0,122.0,123.0,3.85,15929,"Western Visayas, Philippines",Philippines,natural_slope,5,2,tropical_cyclone,landslide,144.0
+E124N11,11.0,12.0,124.0,125.0,4.2,281645,"Eastern Visayas, Philippines",Philippines,above_road,19,40,downpour,landslide,340.0
+E125N11,11.0,12.0,125.0,126.0,4.06,32351,"Eastern Visayas, Philippines",Philippines,above_road,10,5,tropical_cyclone,landslide,6.0
+W087N12,12.0,13.0,-87.0,-86.0,3.14,88384,"Managua, Nicaragua",Nicaragua,above_road,3,12,downpour,mudslide,87.0
+W085N12,12.0,13.0,-85.0,-84.0,3.96,5827,"Chontales, Nicaragua",Nicaragua,natural_slope,14,0,continuous_rain,landslide,133.0
+E074N12,12.0,13.0,74.0,75.0,3.94,514122,"Karnataka, India",India,above_road,12,3,downpour,landslide,0.0
+E075N12,12.0,13.0,75.0,76.0,3.96,134831,"Karnataka, India",India,above_road,9,4,rain,landslide,157.0
+E123N12,12.0,13.0,123.0,124.0,3.73,8412,"Bicol, Philippines",Philippines,natural_slope,3,25,continuous_rain,landslide,0.0
+E124N12,12.0,13.0,124.0,125.0,4.0,21650,"Eastern Visayas, Philippines",Philippines,natural_slope,7,0,downpour,landslide,64.0
+E125N12,12.0,13.0,125.0,126.0,3.37,19640,"Eastern Visayas, Philippines",Philippines,natural_slope,3,13,rain,landslide,0.0
+W090N13,13.0,14.0,-90.0,-89.0,4.14,328960,"La Libertad, El Salvador",El Salvador,above_road,15,37,rain,landslide,196.0
+W089N13,13.0,14.0,-89.0,-88.0,4.54,106353,"San Vicente, El Salvador",El Salvador,mine,7,24,tropical_cyclone,landslide,1427.0
+W088N13,13.0,14.0,-88.0,-87.0,3.45,79910,"Choluteca, Honduras",Honduras,mine,4,14,downpour,rock_fall,22.0
+W087N13,13.0,14.0,-87.0,-86.0,3.74,3581,"Madriz, Nicaragua",Nicaragua,above_road,4,0,rain,landslide,752.0
+W086N13,13.0,14.0,-86.0,-85.0,3.59,60395,"Jinotega, Nicaragua",Nicaragua,below_road,3,0,rain,landslide,814.0
+W085N13,13.0,14.0,-85.0,-84.0,3.17,22371,"Ogun State, Nicaragua",Nicaragua,above_road,3,0,rain,landslide,47.0
+W062N13,13.0,14.0,-62.0,-61.0,3.78,4738,"Soufrière, Saint Vincent and the Grenadines",Saint Vincent and the Grenadines,natural_slope,11,9,tropical_cyclone,landslide,0.0
+W061N13,13.0,14.0,-61.0,-60.0,3.49,10481,"Praslin, Saint Lucia",Saint Lucia,above_road,5,0,downpour,landslide,0.0
+E074N13,13.0,14.0,74.0,75.0,3.26,15000,"13.5°, 74.5°",,above_road,3,0,rain,landslide,0.0
+E109N13,13.0,14.0,109.0,110.0,3.31,94066,"Phú Y n, Vietnam",Vietnam,natural_slope,3,0,downpour,landslide,0.0
+E121N13,13.0,14.0,121.0,122.0,3.78,249588,"Mimaropa, Philippines",Philippines,natural_slope,7,8,rain,landslide,0.0
+E123N13,13.0,14.0,123.0,124.0,4.23,228838,"Bicol, Philippines",Philippines,above_road,25,14,downpour,landslide,299.0
+E124N13,13.0,14.0,124.0,125.0,4.09,15362,"Bicol, Philippines",Philippines,above_road,17,2,tropical_cyclone,landslide,0.0
+W092N14,14.0,15.0,-92.0,-91.0,4.17,301134,"Sololá, Guatemala",Guatemala,above_road,16,61,rain,landslide,260.0
+W091N14,14.0,15.0,-91.0,-90.0,4.8,2233748,Guatemala,Guatemala,urban,46,632,rain,landslide,1611.0
+W090N14,14.0,15.0,-90.0,-89.0,4.03,14883,"Ocotepeque, Honduras",Honduras,above_road,5,24,rain,landslide,677.0
+W089N14,14.0,15.0,-89.0,-88.0,4.23,35297,"Copán, Honduras",Honduras,urban,5,24,continuous_rain,landslide,945.0
+W088N14,14.0,15.0,-88.0,-87.0,4.82,874162,"Francisco Morazán, Honduras",Honduras,urban,21,52,downpour,landslide,2081.0
+E074N14,14.0,15.0,74.0,75.0,3.98,156744,"Karnataka, India",India,above_road,10,28,downpour,landslide,55.0
+E108N14,14.0,15.0,108.0,109.0,4.24,15000,"Quảng Ngãi, Vietnam",Vietnam,natural_slope,7,2,downpour,landslide,1100.0
+E120N14,14.0,15.0,120.0,121.0,4.33,10993472,"Central Luzon, Philippines",Philippines,above_road,14,38,tropical_cyclone,landslide,597.0
+E121N14,14.0,15.0,121.0,122.0,4.17,2313150,"Calabarzon, Philippines",Philippines,above_road,30,145,tropical_cyclone,landslide,318.0
+W093N15,15.0,16.0,-93.0,-92.0,4.15,38896,"Chiapas, Mexico",Mexico,above_road,4,5,rain,landslide,2383.0
+W092N15,15.0,16.0,-92.0,-91.0,4.85,37580,"Huehuetenango, Guatemala",Guatemala,natural_slope,9,40,downpour,landslide,3448.0
+W091N15,15.0,16.0,-91.0,-90.0,4.57,59013,"Quiché, Guatemala",Guatemala,above_road,7,7,downpour,landslide,1517.0
+W089N15,15.0,16.0,-89.0,-88.0,3.56,22564,"Santa Bárbara, Honduras",Honduras,above_road,3,1,rain,landslide,596.0
+W062N15,15.0,16.0,-62.0,-61.0,3.97,30268,"Saint Paul, Dominica",Dominica,above_road,16,22,downpour,landslide,0.0
+E043N15,15.0,16.0,43.0,44.0,3.24,10634,"Al Maḩwīt, Yemen",Yemen,natural_slope,3,11,downpour,landslide,916.0
+E073N15,15.0,16.0,73.0,74.0,4.0,295092,"Goa, India",India,mine,21,8,downpour,landslide,0.0
+E074N15,15.0,16.0,74.0,75.0,4.17,57764,"Goa, India",India,above_road,9,0,downpour,landslide,712.0
+E107N15,15.0,16.0,107.0,108.0,4.02,15000,"Quảng Nam, Vietnam",Vietnam,above_river,5,16,tropical_cyclone,landslide,1151.0
+E108N15,15.0,16.0,108.0,109.0,4.06,91992,"Quảng Ngãi, Vietnam",Vietnam,above_road,14,31,downpour,landslide,33.0
+E120N15,15.0,16.0,120.0,121.0,4.05,108710,"Central Luzon, Philippines",Philippines,above_road,6,19,tropical_cyclone,landslide,122.0
+E121N15,15.0,16.0,121.0,122.0,3.81,12489,"Central Luzon, Philippines",Philippines,natural_slope,4,1,tropical_cyclone,landslide,0.0
+W100N16,16.0,17.0,-100.0,-99.0,3.23,1305290,"Guerrero, Mexico",Mexico,above_road,3,0,tropical_cyclone,landslide,0.0
+E073N16,16.0,17.0,73.0,74.0,3.84,38271,"Maharashtra, India",India,above_road,8,26,downpour,landslide,154.0
+E080N16,16.0,17.0,80.0,81.0,3.6,1787888,"Andhra Pradesh, India",India,mine,11,11,downpour,landslide,21.0
+E098N16,16.0,17.0,98.0,99.0,3.63,44563,"Mae Sot, Thailand",Thailand,above_road,3,0,downpour,landslide,625.0
+E107N16,16.0,17.0,107.0,108.0,3.42,287217,"Thừa Thi n-Huế, Vietnam",Vietnam,above_river,5,0,downpour,landslide,2.0
+E120N16,16.0,17.0,120.0,121.0,4.41,455708,"Cordillera Administrative Region, Philippines",Philippines,above_road,123,527,tropical_cyclone,landslide,761.0
+E121N16,16.0,17.0,121.0,122.0,4.12,28809,"Cordillera Administrative Region, Philippines",Philippines,above_road,21,46,tropical_cyclone,landslide,183.0
+W101N17,17.0,18.0,-101.0,-100.0,3.72,21407,"Guerrero, Mexico",Mexico,urban,3,81,rain,mudslide,1759.0
+W097N17,17.0,18.0,-97.0,-96.0,4.24,273498,"Oaxaca, Mexico",Mexico,natural_slope,6,19,tropical_cyclone,mudslide,2778.0
+W093N17,17.0,18.0,-93.0,-92.0,3.56,18046,"Tabasco, Mexico",Mexico,below_road,5,34,rain,landslide,297.0
+W077N17,17.0,18.0,-77.0,-76.0,3.64,5016,"Saint Thomas, Jamaica",Jamaica,above_road,6,1,tropical_cyclone,landslide,0.0
+E073N17,17.0,18.0,73.0,74.0,3.62,179052,"Maharashtra, India",India,above_road,7,21,downpour,landslide,36.0
+E078N17,17.0,18.0,78.0,79.0,3.07,279438,"Telangana, India",India,mine,3,3,construction,mudslide,562.0
+E120N17,17.0,18.0,120.0,121.0,4.1,17685,"Cordillera Administrative Region, Philippines",Philippines,above_road,11,5,downpour,landslide,212.0
+E121N17,17.0,18.0,121.0,122.0,4.08,61834,"Cordillera Administrative Region, Philippines",Philippines,above_road,29,4,tropical_cyclone,landslide,171.0
+W078N18,18.0,19.0,-78.0,-77.0,3.94,57995,"Saint Ann, Jamaica",Jamaica,above_road,11,0,continuous_rain,landslide,0.0
+W077N18,18.0,19.0,-77.0,-76.0,4.0,51061,"Portland, Jamaica",Jamaica,above_road,30,9,downpour,landslide,0.0
+W073N18,18.0,19.0,-73.0,-72.0,4.19,2302283,"Ouest, Haiti",Haiti,urban,14,92,downpour,mudslide,429.0
+W070N18,18.0,19.0,-70.0,-69.0,3.42,2234430,"Distrito Nacional, Dominican Republic",Dominican Republic,urban,6,12,tropical_cyclone,landslide,48.0
+W067N18,18.0,19.0,-67.0,-66.0,3.19,440755,"San Juan, Puerto Rico",Puerto Rico,mine,6,0,tropical_cyclone,landslide,0.0
+E073N18,18.0,19.0,73.0,74.0,4.29,242792,"Maharashtra, India",India,above_road,14,6,continuous_rain,landslide,631.0
+E082N18,18.0,19.0,82.0,83.0,3.42,91376,"Odisha, India",India,above_road,3,5,downpour,rock_fall,896.0
+E105N18,18.0,19.0,105.0,106.0,3.22,15000,"Hà Tĩnh, Vietnam",Vietnam,natural_slope,3,24,downpour,rock_fall,95.0
+E120N18,18.0,19.0,120.0,121.0,3.58,19844,"Ilocos, Philippines",Philippines,below_road,5,2,tropical_cyclone,landslide,0.0
+E121N18,18.0,19.0,121.0,122.0,3.74,2337,"Cagayan Valley, Philippines",Philippines,natural_slope,7,0,tropical_cyclone,landslide,0.0
+W156N19,19.0,20.0,-156.0,-155.0,4.2,6931,"Hawaii, United States",United States,above_road,5,0,downpour,landslide,3213.0
+W100N19,19.0,20.0,-100.0,-99.0,4.63,13072347,"The Federal District, Mexico",Mexico,above_road,7,37,downpour,mudslide,3350.0
+W098N19,19.0,20.0,-98.0,-97.0,4.65,55872,"Veracruz-Llave, Mexico",Mexico,deforested_slope,10,64,tropical_cyclone,landslide,2532.0
+W097N19,19.0,20.0,-97.0,-96.0,3.59,997983,"Veracruz-Llave, Mexico",Mexico,natural_slope,5,17,tropical_cyclone,landslide,132.0
+W073N19,19.0,20.0,-73.0,-72.0,3.59,394530,"Nord, Haiti",Haiti,urban,6,36,downpour,landslide,286.0
+W071N19,19.0,20.0,-71.0,-70.0,4.02,1393183,"Santiago, Dominican Republic",Dominican Republic,below_road,8,88,downpour,landslide,800.0
+E072N19,19.0,20.0,72.0,73.0,4.04,14842245,"Maharashtra, India",India,urban,19,28,downpour,landslide,0.0
+E073N19,19.0,20.0,73.0,74.0,4.15,4963850,"Maharashtra, India",India,above_road,22,183,downpour,landslide,238.0
+E083N19,19.0,20.0,83.0,84.0,3.21,93627,"State of Odisha, India",India,above_road,3,5,continuous_rain,landslide,414.0
+E084N19,19.0,20.0,84.0,85.0,3.38,33430,"Odisha, India",India,natural_slope,3,0,tropical_cyclone,landslide,368.0
+E099N19,19.0,20.0,99.0,100.0,3.19,78756,"Chiang Rai, Thailand",Thailand,above_road,3,1,monsoon,landslide,549.0
+E101N19,19.0,20.0,101.0,102.0,3.69,13500,"Xiagnabouli, Laos",Laos,natural_slope,5,16,downpour,landslide,739.0
+E105N19,19.0,20.0,105.0,106.0,3.39,15000,"Nghệ An, Vietnam",Vietnam,mine,3,10,downpour,landslide,137.0
+W157N20,20.0,21.0,-157.0,-156.0,4.0,33065,"Hawaii, United States",United States,above_road,21,0,rain,landslide,0.0
+W099N20,20.0,21.0,-99.0,-98.0,4.64,62028,"Hidalgo, Mexico",Mexico,above_road,8,32,tropical_cyclone,landslide,2254.0
+W098N20,20.0,21.0,-98.0,-97.0,3.21,35774,"Puebla, Mexico",Mexico,natural_slope,3,7,tropical_cyclone,mudslide,53.0
+E092N20,20.0,21.0,92.0,93.0,3.72,294345,"Teknāf, Myanmar [Burma]",Myanmar [Burma],natural_slope,7,75,downpour,landslide,0.0
+E105N20,20.0,21.0,105.0,106.0,3.77,31801,"Ha Nội, Vietnam",Vietnam,above_river,8,5,downpour,riverbank_collapse,98.0
+W160N21,21.0,22.0,-160.0,-159.0,3.27,8818,"Hawaii, United States",United States,natural_slope,4,0,downpour,complex,0.0
+W159N21,21.0,22.0,-159.0,-158.0,3.91,69438,"Hawaii, United States",United States,above_road,11,0,downpour,mudslide,0.0
+W158N21,21.0,22.0,-158.0,-157.0,4.04,458784,"Hawaii, United States",United States,above_road,20,0,downpour,landslide,0.0
+E091N21,21.0,22.0,91.0,92.0,3.44,253788,"Chittagong, Bangladesh",Bangladesh,natural_slope,3,3,rain,landslide,0.0
+E092N21,21.0,22.0,92.0,93.0,4.26,378873,"Chittagong, Bangladesh",Bangladesh,natural_slope,20,169,downpour,landslide,206.0
+E103N21,21.0,22.0,103.0,104.0,4.07,19054,"Sơn La, Vietnam",Vietnam,natural_slope,3,0,downpour,landslide,1148.0
+E104N21,21.0,22.0,104.0,105.0,4.18,19054,"Y n Bái, Vietnam",Vietnam,natural_slope,6,37,rain,landslide,584.0
+E105N21,21.0,22.0,105.0,106.0,3.54,15000,"Ha Nội, Vietnam",Vietnam,above_river,3,92,downpour,landslide,28.0
+E106N21,21.0,22.0,106.0,107.0,3.55,55981,"Lạng Sơn, Vietnam",Vietnam,natural_slope,4,48,tropical_cyclone,landslide,129.0
+E107N21,21.0,22.0,107.0,108.0,3.75,135477,"Quảng Ninh, Vietnam",Vietnam,mine,5,15,rain,landslide,772.0
+W160N22,22.0,23.0,-160.0,-159.0,3.53,12403,"Hawaii, United States",United States,natural_slope,7,0,downpour,landslide,0.0
+E091N22,22.0,23.0,91.0,92.0,4.21,4044762,"Chittagong, Bangladesh",Bangladesh,urban,23,292,downpour,landslide,8.0
+E092N22,22.0,23.0,92.0,93.0,4.25,133613,"Chittagong, Bangladesh",Bangladesh,natural_slope,19,181,downpour,landslide,259.0
+E096N22,22.0,23.0,96.0,97.0,3.63,208146,"Mandalay, Myanmar [Burma]",Myanmar [Burma],natural_slope,3,34,monsoon,landslide,1046.0
+E103N22,22.0,23.0,103.0,104.0,4.69,175124,"Lào Cai, Vietnam",Vietnam,above_road,13,19,downpour,landslide,1311.0
+E104N22,22.0,23.0,104.0,105.0,4.41,132761,"Hà Giang, Vietnam",Vietnam,above_road,12,53,downpour,landslide,493.0
+E105N22,22.0,23.0,105.0,106.0,3.46,17701,"Bắc Kạn, Vietnam",Vietnam,above_road,3,3,downpour,landslide,395.0
+E110N22,22.0,23.0,110.0,111.0,3.67,308625,"Guangxi Zhuangzu Zizhiqu, China",China,natural_slope,4,46,downpour,landslide,163.0
+E113N22,22.0,23.0,113.0,114.0,3.58,15000,"Guangdong, China",China,above_road,6,69,rain,landslide,7.0
+E114N22,22.0,23.0,114.0,115.0,3.89,12666642,"Guangdong, China",China,above_road,8,21,tropical_cyclone,landslide,285.0
+E120N22,22.0,23.0,120.0,121.0,3.9,1660583,Taiwan,Taiwan,above_road,10,10,tropical_cyclone,landslide,4.0
+E121N22,22.0,23.0,121.0,122.0,3.39,109584,Taiwan,Taiwan,above_road,4,2,downpour,landslide,0.0
+E091N23,23.0,24.0,91.0,92.0,3.65,12578,"Tripura, India",India,natural_slope,4,8,downpour,landslide,39.0
+E092N23,23.0,24.0,92.0,93.0,4.49,297298,"Mizoram, India",India,above_road,22,33,downpour,landslide,737.0
+E093N23,23.0,24.0,93.0,94.0,4.52,6499,"Mizoram, India",India,above_road,6,2,continuous_rain,landslide,1399.0
+E094N23,23.0,24.0,94.0,95.0,3.76,44540,"Mawlaik, India",India,above_road,5,0,rain,landslide,270.0
+E105N23,23.0,24.0,105.0,106.0,4.21,15000,"Hà Giang, Vietnam",Vietnam,above_road,7,31,downpour,landslide,1381.0
+E106N23,23.0,24.0,106.0,107.0,3.59,90603,"Guangxi Zhuangzu Zizhiqu, China",China,natural_slope,3,14,downpour,landslide,1144.0
+E111N23,23.0,24.0,111.0,112.0,3.16,265846,"Guangxi Zhuangzu Zizhiqu, China",China,natural_slope,4,11,tropical_cyclone,landslide,30.0
+E113N23,23.0,24.0,113.0,114.0,3.56,11071424,"Guangdong, China",China,urban,5,13,downpour,landslide,26.0
+E120N23,23.0,24.0,120.0,121.0,4.29,228284,Taiwan,Taiwan,above_road,21,495,downpour,landslide,46.0
+E085N24,24.0,25.0,85.0,86.0,2.98,173071,"Bihar, India",India,natural_slope,3,2,downpour,rock_fall,356.0
+E091N24,24.0,25.0,91.0,92.0,4.0,408755,"Sylhet, Bangladesh",Bangladesh,urban,11,18,rain,landslide,5.0
+E092N24,24.0,25.0,92.0,93.0,4.09,298570,"Assam, India",India,natural_slope,15,37,continuous_rain,landslide,80.0
+E093N24,24.0,25.0,93.0,94.0,4.31,379061,"Manipur, India",India,above_road,36,12,downpour,landslide,563.0
+E094N24,24.0,25.0,94.0,95.0,4.14,314806,"Manipur, India",India,above_road,15,24,continuous_rain,landslide,191.0
+E116N24,24.0,25.0,116.0,117.0,3.02,15000,"Fujian, China",China,above_road,3,11,continuous_rain,landslide,453.0
+E121N24,24.0,25.0,121.0,122.0,4.77,9210366,Taiwan,Taiwan,above_road,20,17,tropical_cyclone,landslide,1487.0
+E090N25,25.0,26.0,90.0,91.0,4.54,156706,"Meghalaya, India",India,urban,10,25,continuous_rain,landslide,473.0
+E091N25,25.0,26.0,91.0,92.0,4.77,228008,"Meghālaya, India",India,mine,21,31,rain,landslide,1656.0
+E092N25,25.0,26.0,92.0,93.0,4.5,625871,"Assam, India",India,above_road,21,11,downpour,landslide,1067.0
+E093N25,25.0,26.0,93.0,94.0,4.24,507018,"Assam, India",India,above_road,32,5,downpour,landslide,512.0
+E094N25,25.0,26.0,94.0,95.0,4.65,360253,"Kohima, India",India,above_road,62,0,downpour,landslide,1324.0
+E096N25,25.0,26.0,96.0,97.0,4.2,90894,"Kachin, Myanmar [Burma]",Myanmar [Burma],mine,11,290,mining,landslide,333.0
+E098N25,25.0,26.0,98.0,99.0,4.1,15000,"Yunnan, China",China,natural_slope,3,37,rain,landslide,2319.0
+E099N25,25.0,26.0,99.0,100.0,4.03,15000,"Yunnan, China",China,natural_slope,3,49,rain,mudslide,1711.0
+E104N25,25.0,26.0,104.0,105.0,3.78,15000,"Yunnan, China",China,natural_slope,3,10,downpour,landslide,1662.0
+E121N25,25.0,26.0,121.0,122.0,4.05,8269415,"Taipei, Taiwan",Taiwan,urban,14,5,tropical_cyclone,landslide,0.0
+E086N26,26.0,27.0,86.0,87.0,3.79,31495,"Eastern Region, Nepal",Nepal,above_road,4,0,downpour,landslide,74.0
+E087N26,26.0,27.0,87.0,88.0,4.03,378162,"Eastern Region, Nepal",Nepal,above_road,14,6,continuous_rain,landslide,74.0
+E088N26,26.0,27.0,88.0,89.0,4.09,797814,"Bengal, India",India,above_road,49,104,downpour,landslide,88.0
+E089N26,26.0,27.0,89.0,90.0,3.99,17043,"Chhukha, Bhutan",Bhutan,natural_slope,4,15,downpour,landslide,46.0
+E091N26,26.0,27.0,91.0,92.0,4.07,1007739,"Assam, India",India,natural_slope,50,46,rain,landslide,56.0
+E093N26,26.0,27.0,93.0,94.0,3.97,58851,"Assam, India",India,above_road,3,2,continuous_rain,landslide,594.0
+E094N26,26.0,27.0,94.0,95.0,4.4,198186,"Nāgāland, India",India,above_road,40,4,downpour,landslide,690.0
+E095N26,26.0,27.0,95.0,96.0,4.19,28929,"Mon, India",India,natural_slope,6,1,downpour,landslide,647.0
+E103N26,26.0,27.0,103.0,104.0,4.0,15000,"Yunnan, China",China,above_road,3,9,downpour,landslide,2216.0
+E105N26,26.0,27.0,105.0,106.0,4.23,15000,"Guizhou Sheng, China",China,natural_slope,3,6,tropical_cyclone,landslide,1919.0
+E106N26,26.0,27.0,106.0,107.0,3.83,1171633,"Guizhou Sheng, China",China,urban,4,25,downpour,landslide,1288.0
+E107N26,26.0,27.0,107.0,108.0,3.93,1262769,"Guizhou Sheng, China",China,natural_slope,5,32,rain,landslide,1100.0
+E118N26,26.0,27.0,118.0,119.0,3.44,171674,"Fujian, China",China,natural_slope,4,6,tropical_cyclone,landslide,162.0
+E119N26,26.0,27.0,119.0,120.0,3.14,10230,"Fujian, China",China,natural_slope,3,3,tropical_cyclone,mudslide,214.0
+E082N27,27.0,28.0,82.0,83.0,3.99,54114,"Mid Western, Nepal",Nepal,natural_slope,3,9,downpour,landslide,105.0
+E083N27,27.0,28.0,83.0,84.0,4.09,154860,"Western Region, Nepal",Nepal,above_road,36,39,downpour,landslide,108.0
+E084N27,27.0,28.0,84.0,85.0,4.23,258431,"Central Region, Nepal",Nepal,above_road,49,36,downpour,landslide,451.0
+E085N27,27.0,28.0,85.0,86.0,4.82,1932451,"Central Region, Nepal",Nepal,above_road,68,282,downpour,landslide,2265.0
+E086N27,27.0,28.0,86.0,87.0,4.9,63172,"Eastern Region, Nepal",Nepal,above_road,39,83,downpour,landslide,3011.0
+E087N27,27.0,28.0,87.0,88.0,4.99,76994,"Eastern Region, Nepal",Nepal,above_road,35,121,downpour,landslide,3160.0
+E088N27,27.0,28.0,88.0,89.0,4.86,214898,"Sikkim, India",India,above_road,82,115,downpour,landslide,1775.0
+E089N27,27.0,28.0,89.0,90.0,4.78,106491,"Paro, Bhutan",Bhutan,above_road,14,3,downpour,landslide,3723.0
+E090N27,27.0,28.0,90.0,91.0,4.63,3657,"Shemgang, Bhutan",Bhutan,mine,7,6,downpour,landslide,1852.0
+E091N27,27.0,28.0,91.0,92.0,4.71,4831,"Tawang, India",India,above_road,7,38,continuous_rain,landslide,2052.0
+E092N27,27.0,28.0,92.0,93.0,4.74,25860,"Arunāchal Pradesh, India",India,above_road,6,17,downpour,landslide,2230.0
+E093N27,27.0,28.0,93.0,94.0,4.88,92897,"Arunāchal Pradesh, India",India,above_road,34,67,downpour,landslide,1639.0
+E094N27,27.0,28.0,94.0,95.0,4.01,63998,"Assam, India",India,above_road,6,17,rain,landslide,108.0
+E096N27,27.0,28.0,96.0,97.0,3.36,14927,"Tezu, India",India,above_road,3,12,downpour,landslide,438.0
+E098N27,27.0,28.0,98.0,99.0,4.05,15000,"Yunnan, China",China,natural_slope,3,35,downpour,mudslide,2116.0
+E099N27,27.0,28.0,99.0,100.0,3.78,130000,"Yunnan, China",China,natural_slope,3,12,downpour,landslide,3143.0
+E103N27,27.0,28.0,103.0,104.0,4.95,109400,"Yunnan, China",China,natural_slope,11,116,downpour,landslide,2161.0
+E104N27,27.0,28.0,104.0,105.0,5.0,15000,"Yunnan, China",China,below_road,9,122,rain,landslide,1751.0
+E105N27,27.0,28.0,105.0,106.0,4.1,1249278,"Guizhou Sheng, China",China,natural_slope,3,25,rain,landslide,1312.0
+E111N27,27.0,28.0,111.0,112.0,3.54,332584,"Hunan, China",China,above_road,5,5,downpour,landslide,460.0
+E112N27,27.0,28.0,112.0,113.0,3.17,70783,"Hunan, China",China,natural_slope,3,7,downpour,landslide,95.0
+E120N27,27.0,28.0,120.0,121.0,3.34,930681,"Zhejiang, China",China,natural_slope,3,0,tropical_cyclone,mudslide,112.0
+E077N28,28.0,29.0,77.0,78.0,3.3,2336873,"NCT, India",India,natural_slope,5,3,downpour,landslide,197.0
+E080N28,28.0,29.0,80.0,81.0,3.77,137052,"Far Western, Nepal",Nepal,natural_slope,4,46,downpour,landslide,160.0
+E081N28,28.0,29.0,81.0,82.0,4.57,116689,"Mid Western, Nepal",Nepal,urban,8,18,downpour,landslide,1014.0
+E082N28,28.0,29.0,82.0,83.0,4.87,85053,"Mid Western, Nepal",Nepal,natural_slope,43,101,downpour,landslide,2133.0
+E083N28,28.0,29.0,83.0,84.0,4.81,280789,"Western Region, Nepal",Nepal,above_road,100,202,downpour,landslide,2312.0
+E084N28,28.0,29.0,84.0,85.0,4.89,373656,"Western Region, Nepal",Nepal,natural_slope,42,114,downpour,landslide,4795.0
+E085N28,28.0,29.0,85.0,86.0,4.94,1443871,"Central Region, Nepal",Nepal,above_road,20,332,downpour,landslide,5053.0
+E094N28,28.0,29.0,94.0,95.0,4.59,18425,"Arunachal Pradesh, India",India,above_road,5,2,downpour,landslide,1424.0
+E095N28,28.0,29.0,95.0,96.0,4.32,40508,"Arunāchal Pradesh, India",India,above_road,6,23,downpour,landslide,1977.0
+E096N28,28.0,29.0,96.0,97.0,4.03,16761,"Arunachal Pradesh, India",India,above_road,4,0,downpour,landslide,4148.0
+E101N28,28.0,29.0,101.0,102.0,3.8,15000,"Sichuan, China",China,natural_slope,3,16,downpour,landslide,3162.0
+E102N28,28.0,29.0,102.0,103.0,4.02,126787,"Sichuan, China",China,natural_slope,3,2,downpour,landslide,2207.0
+E103N28,28.0,29.0,103.0,104.0,4.32,15000,"Sichuan, China",China,above_road,6,63,rain,landslide,1254.0
+E104N28,28.0,29.0,104.0,105.0,3.76,242111,"Sichuan, China",China,natural_slope,3,25,downpour,landslide,441.0
+E105N28,28.0,29.0,105.0,106.0,3.59,15000,"Sichuan, China",China,natural_slope,4,20,downpour,landslide,600.0
+E106N28,28.0,29.0,106.0,107.0,3.63,81454,"Guizhou Sheng, China",China,above_road,3,3,downpour,mudslide,1183.0
+E109N28,28.0,29.0,109.0,110.0,3.57,15000,"Hunan, China",China,natural_slope,3,6,downpour,landslide,635.0
+E112N28,28.0,29.0,112.0,113.0,3.59,15000,"Hunan, China",China,above_road,6,12,rain,landslide,32.0
+E113N28,28.0,29.0,113.0,114.0,3.42,15000,"Hunan, China",China,natural_slope,4,10,downpour,landslide,294.0
+E119N28,28.0,29.0,119.0,120.0,3.57,98946,"Zhejiang Sheng, China",China,natural_slope,4,73,rain,landslide,379.0
+E078N29,29.0,30.0,78.0,79.0,4.04,221286,"Uttarakhand, India",India,above_road,5,3,downpour,landslide,254.0
+E079N29,29.0,30.0,79.0,80.0,4.55,281482,"Uttarakhand, India",India,above_road,20,58,downpour,landslide,1003.0
+E080N29,29.0,30.0,80.0,81.0,4.87,236274,"Far Western, Nepal",Nepal,above_road,43,80,downpour,landslide,1951.0
+E081N29,29.0,30.0,81.0,82.0,4.87,58423,"Far Western, Nepal",Nepal,above_road,47,105,downpour,landslide,2854.0
+E082N29,29.0,30.0,82.0,83.0,4.87,9073,"Mid Western, Nepal",Nepal,natural_slope,9,4,downpour,landslide,4832.0
+E095N29,29.0,30.0,95.0,96.0,3.98,15000,"Tibet Autonomous Region, China",China,above_road,4,0,downpour,mudslide,1555.0
+E102N29,29.0,30.0,102.0,103.0,4.55,15000,"Sichuan, China",China,natural_slope,4,14,downpour,landslide,2036.0
+E103N29,29.0,30.0,103.0,104.0,3.76,15000,"Sichuan, China",China,above_river,4,16,downpour,mudslide,452.0
+E106N29,29.0,30.0,106.0,107.0,3.18,3967028,"Chongqing Shi, China",China,natural_slope,3,9,rain,landslide,259.0
+E114N29,29.0,30.0,114.0,115.0,3.58,15000,"Jiangxi Sheng, China",China,natural_slope,5,10,downpour,landslide,236.0
+E119N29,29.0,30.0,119.0,120.0,3.31,15000,"Zhejiang Sheng, China",China,natural_slope,4,23,downpour,landslide,323.0
+E067N30,30.0,31.0,67.0,68.0,3.63,741305,"Balochistān, Pakistan",Pakistan,mine,3,15,downpour,landslide,2417.0
+E076N30,30.0,31.0,76.0,77.0,4.05,68578,"Himachal Pradesh, India",India,above_road,7,8,downpour,landslide,262.0
+E077N30,30.0,31.0,77.0,78.0,4.23,173575,"Himachal Pradesh, India",India,above_road,27,23,downpour,landslide,425.0
+E078N30,30.0,31.0,78.0,79.0,4.69,1304482,"Uttarakhand, India",India,above_road,93,72,downpour,landslide,1446.0
+E079N30,30.0,31.0,79.0,80.0,4.88,34869,"Uttarakhand, India",India,above_road,57,5082,downpour,landslide,2067.0
+E080N30,30.0,31.0,80.0,81.0,4.66,12357,"Uttarakhand, India",India,above_road,5,2,continuous_rain,landslide,6028.0
+E101N30,30.0,31.0,101.0,102.0,4.53,100000,"Sichuan, China",China,above_road,6,4,downpour,mudslide,3478.0
+E102N30,30.0,31.0,102.0,103.0,4.33,100000,"Sichuan, China",China,above_road,3,26,downpour,landslide,4215.0
+E103N30,30.0,31.0,103.0,104.0,4.09,15000,"Sichuan, China",China,natural_slope,5,45,downpour,landslide,528.0
+E104N30,30.0,31.0,104.0,105.0,3.71,3950437,"Sichuan, China",China,above_road,3,15,downpour,mudslide,409.0
+E110N30,30.0,31.0,110.0,111.0,4.03,15000,"Hubei, China",China,natural_slope,3,32,rain,complex,1812.0
+E114N30,30.0,31.0,114.0,115.0,3.01,4184206,"Hubei, China",China,natural_slope,3,38,downpour,landslide,48.0
+W111N31,31.0,32.0,-111.0,-110.0,3.83,58685,"Arizona, United States",United States,natural_slope,3,0,downpour,debris_flow,1613.0
+E076N31,31.0,32.0,76.0,77.0,4.36,122279,"Himachal Pradesh, India",India,above_road,24,6,downpour,landslide,705.0
+E077N31,31.0,32.0,77.0,78.0,4.82,292938,"Himachal Pradesh, India",India,above_road,54,58,downpour,landslide,2809.0
+E078N31,31.0,32.0,78.0,79.0,4.82,34503,"Himachal Pradesh, India",India,above_road,21,13,downpour,landslide,3989.0
+E103N31,31.0,32.0,103.0,104.0,5.0,15000,"Sichuan, China",China,above_road,16,233,downpour,landslide,2449.0
+E104N31,31.0,32.0,104.0,105.0,3.78,127225,"Sichuan, China",China,natural_slope,5,27,downpour,landslide,587.0
+E130N31,31.0,32.0,130.0,131.0,3.44,608059,"Kagoshima, Japan",Japan,natural_slope,3,0,downpour,landslide,80.0
+W118N32,32.0,33.0,-118.0,-117.0,4.0,105207,"California, United States",United States,urban,13,0,rain,landslide,0.0
+W117N32,32.0,33.0,-117.0,-116.0,4.38,1398550,"California, United States",United States,above_road,9,1,rain,mudslide,810.0
+W098N32,32.0,33.0,-98.0,-97.0,3.26,240893,"Texas, United States",United States,retaining_wall,5,0,rain,landslide,278.0
+W097N32,32.0,33.0,-97.0,-96.0,3.23,1459134,"Texas, United States",United States,above_road,3,0,downpour,mudslide,106.0
+W091N32,32.0,33.0,-91.0,-90.0,3.05,15000,"32.5°, -90.5°",,above_road,4,0,downpour,mudslide,99.0
+E074N32,32.0,33.0,74.0,75.0,3.81,465567,"Kashmir, India",India,above_road,3,1,downpour,landslide,249.0
+E075N32,32.0,33.0,75.0,76.0,4.32,186367,"Kashmir, India",India,above_road,29,13,downpour,landslide,679.0
+E076N32,32.0,33.0,76.0,77.0,4.83,64382,"Himachal Pradesh, India",India,above_road,15,4,downpour,landslide,2523.0
+E077N32,32.0,33.0,77.0,78.0,4.78,24523,"Himachal Pradesh, India",India,above_road,30,49,downpour,landslide,4655.0
+E078N32,32.0,33.0,78.0,79.0,4.71,9836,"Himachal Pradesh, India",India,above_road,7,1,rain,landslide,5558.0
+E103N32,32.0,33.0,103.0,104.0,4.56,15000,"Sichuan, China",China,natural_slope,4,103,continuous_rain,landslide,3877.0
+E109N32,32.0,33.0,109.0,110.0,3.84,132654,"Shaanxi, China",China,urban,4,16,rain,landslide,1352.0
+E130N32,32.0,33.0,130.0,131.0,4.05,1042443,"Kumamoto, Japan",Japan,natural_slope,14,6,earthquake,landslide,0.0
+E131N32,32.0,33.0,131.0,132.0,3.54,27978,"Kumamoto, Japan",Japan,deforested_slope,3,5,earthquake,earth_flow,133.0
+W118N33,33.0,34.0,-118.0,-117.0,4.16,1382669,"California, United States",United States,above_road,44,1,downpour,mudslide,342.0
+W117N33,33.0,34.0,-117.0,-116.0,4.66,146822,"California, United States",United States,above_road,26,0,downpour,mudslide,1412.0
+W112N33,33.0,34.0,-112.0,-111.0,3.31,1424,"Arizona, United States",United States,natural_slope,3,0,downpour,complex,657.0
+W087N33,33.0,34.0,-87.0,-86.0,3.13,117479,"Alabama, United States",United States,above_road,3,0,downpour,landslide,262.0
+E035N33,33.0,34.0,35.0,36.0,3.55,141704,"Mont-Liban, Lebanon",Lebanon,natural_slope,6,1,downpour,landslide,563.0
+E070N33,33.0,34.0,70.0,71.0,3.68,12227,"Federally Administered Tribal Areas, Pakistan",Pakistan,mine,4,7,continuous_rain,landslide,1089.0
+E073N33,33.0,34.0,73.0,74.0,4.44,3057252,"Azad Kashmir, Pakistan",Pakistan,mine,12,103,rain,landslide,664.0
+E074N33,33.0,34.0,74.0,75.0,4.8,145315,"Kashmir, India",India,above_road,47,72,downpour,landslide,3533.0
+E075N33,33.0,34.0,75.0,76.0,4.79,1052112,"Kashmir, India",India,above_road,113,101,downpour,landslide,3275.0
+E077N33,33.0,34.0,77.0,78.0,4.55,62475,"Kashmir, India",India,above_road,4,0,continuous_rain,landslide,4573.0
+E104N33,33.0,34.0,104.0,105.0,4.55,15000,"Gansu Sheng, China",China,urban,6,1790,downpour,landslide,1999.0
+E130N33,33.0,34.0,130.0,131.0,3.62,181133,"Fukuoka, Japan",Japan,above_road,5,2,downpour,landslide,44.0
+W120N34,34.0,35.0,-120.0,-119.0,4.33,171387,"California, United States",United States,above_road,21,0,rain,mudslide,707.0
+W119N34,34.0,35.0,-119.0,-118.0,4.32,4951822,"California, United States",United States,above_road,78,0,downpour,mudslide,596.0
+W118N34,34.0,35.0,-118.0,-117.0,4.53,532319,"California, United States",United States,above_road,40,0,downpour,mudslide,1008.0
+W117N34,34.0,35.0,-117.0,-116.0,4.48,61281,"California, United States",United States,above_road,10,0,downpour,mudslide,872.0
+W112N34,34.0,35.0,-112.0,-111.0,3.8,10031,"Arizona, United States",United States,natural_slope,3,0,continuous_rain,rock_fall,1947.0
+W086N34,34.0,35.0,-86.0,-85.0,3.56,7979,"Georgia, United States",United States,above_road,4,0,downpour,mudslide,452.0
+W085N34,34.0,35.0,-85.0,-84.0,3.68,29178,"Georgia, United States",United States,above_road,4,0,rain,mudslide,417.0
+E071N34,34.0,35.0,71.0,72.0,4.05,1219884,"Khyber Pakhtunkhwa, Pakistan",Pakistan,above_road,6,50,downpour,landslide,664.0
+E072N34,34.0,35.0,72.0,73.0,4.34,416425,"Khyber Pakhtunkhwa, Pakistan",Pakistan,above_road,9,24,downpour,landslide,731.0
+E073N34,34.0,35.0,73.0,74.0,4.86,957535,"Khyber Pakhtunkhwa, Pakistan",Pakistan,above_road,38,47,downpour,landslide,1790.0
+E074N34,34.0,35.0,74.0,75.0,4.8,1914267,"Kashmir, India",India,natural_slope,37,33,continuous_rain,landslide,2413.0
+E075N34,34.0,35.0,75.0,76.0,4.78,29338,"Kashmir, India",India,above_road,10,3,rain,landslide,4219.0
+E076N34,34.0,35.0,76.0,77.0,4.71,51313,"Kashmir, India",India,above_road,6,13,downpour,landslide,3414.0
+E077N34,34.0,35.0,77.0,78.0,5.0,37475,"Kashmir, India",India,natural_slope,12,429,downpour,landslide,4643.0
+E104N34,34.0,35.0,104.0,105.0,4.19,15000,"Gansu Sheng, China",China,natural_slope,3,65,earthquake,landslide,2480.0
+E105N34,34.0,35.0,105.0,106.0,4.55,15000,"Gansu Sheng, China",China,above_road,7,68,rain,landslide,1684.0
+E108N34,34.0,35.0,108.0,109.0,3.45,15000,"Shaanxi, China",China,natural_slope,3,27,rain,landslide,525.0
+E131N34,34.0,35.0,131.0,132.0,3.21,209327,"Yamaguchi, Japan",Japan,natural_slope,3,8,continuous_rain,landslide,211.0
+E132N34,34.0,35.0,132.0,133.0,3.88,2358029,"Hiroshima, Japan",Japan,natural_slope,7,96,downpour,landslide,392.0
+E135N34,34.0,35.0,135.0,136.0,2.94,2088756,"Nara, Japan",Japan,natural_slope,3,1,downpour,landslide,69.0
+W122N35,35.0,36.0,-122.0,-121.0,3.88,18906,"California, United States",United States,above_road,8,0,rain,landslide,0.0
+W121N35,35.0,36.0,-121.0,-120.0,4.11,1295,"California, United States",United States,above_road,7,0,rain,mudslide,378.0
+W119N35,35.0,36.0,-119.0,-118.0,4.55,66348,"California, United States",United States,above_road,9,0,rain,mudslide,1191.0
+W112N35,35.0,36.0,-112.0,-111.0,3.82,68492,"Arizona, United States",United States,above_road,3,0,rain,rock_fall,1761.0
+W107N35,35.0,36.0,-107.0,-106.0,3.86,555969,"New Mexico, United States",United States,above_road,4,0,downpour,mudslide,1872.0
+W094N35,35.0,36.0,-94.0,-93.0,3.16,7810,"Arkansas, United States",United States,above_road,4,0,downpour,landslide,158.0
+W088N35,35.0,36.0,-88.0,-87.0,3.2,37375,"Tennessee, United States",United States,natural_slope,3,0,downpour,landslide,247.0
+W086N35,35.0,36.0,-86.0,-85.0,4.06,211766,"Tennessee, United States",United States,above_road,9,0,downpour,mudslide,586.0
+W085N35,35.0,36.0,-85.0,-84.0,3.98,32110,"Tennessee, United States",United States,above_road,5,0,rain,mudslide,307.0
+W084N35,35.0,36.0,-84.0,-83.0,4.43,219161,"North Carolina, United States",United States,above_road,27,0,rain,landslide,916.0
+W083N35,35.0,36.0,-83.0,-82.0,4.35,128188,"North Carolina, United States",United States,above_road,40,1,rain,landslide,753.0
+W082N35,35.0,36.0,-82.0,-81.0,3.97,66065,"North Carolina, United States",United States,above_road,7,1,rain,mudslide,308.0
+W006N35,35.0,36.0,-6.0,-5.0,2.46,36280,"Tanger-Tétouan, Morocco",Morocco,mine,1,5,construction,landslide,279.0
+E071N35,35.0,36.0,71.0,72.0,4.84,29869,"Khyber Pakhtunkhwa, Pakistan",Pakistan,natural_slope,9,77,snowfall_snowmelt,landslide,3015.0
+E072N35,35.0,36.0,72.0,73.0,5.0,29331,"Khyber Pakhtunkhwa, Pakistan",Pakistan,above_road,7,70,rain,landslide,2208.0
+E073N35,35.0,36.0,73.0,74.0,4.95,15000,"Khyber Pakhtunkhwa, Pakistan",Pakistan,above_road,19,196,downpour,landslide,2219.0
+E074N35,35.0,36.0,74.0,75.0,4.85,10414,"Gilgit-Baltistan, Pakistan",Pakistan,above_road,11,3,downpour,landslide,1694.0
+E075N35,35.0,36.0,75.0,76.0,4.84,2100,"Gilgit-Baltistan, Pakistan",Pakistan,natural_slope,6,60,downpour,landslide,4779.0
+E076N35,35.0,36.0,76.0,77.0,4.39,10414,"Gilgit-Baltistan, Pakistan",Pakistan,natural_slope,4,18,rain,landslide,5154.0
+E135N35,35.0,36.0,135.0,136.0,3.09,264897,"Fukui, Japan",Japan,natural_slope,4,3,downpour,mudslide,118.0
+E137N35,35.0,36.0,137.0,138.0,3.4,201742,"Gifu, Japan",Japan,natural_slope,5,4,downpour,landslide,286.0
+W122N36,36.0,37.0,-122.0,-121.0,4.01,58374,"California, United States",United States,above_road,28,0,rain,mudslide,30.0
+W120N36,36.0,37.0,-120.0,-119.0,3.54,101153,"California, United States",United States,above_road,4,0,downpour,mudslide,93.0
+W119N36,36.0,37.0,-119.0,-118.0,4.48,10984,"California, United States",United States,above_road,5,0,downpour,rock_fall,2857.0
+W116N36,36.0,37.0,-116.0,-115.0,3.52,60526,"Nevada, United States",United States,natural_slope,5,0,downpour,debris_flow,972.0
+W113N36,36.0,37.0,-113.0,-112.0,3.94,15000,"36.5°, -112.5°",,above_river,3,0,downpour,rock_fall,1944.0
+W112N36,36.0,37.0,-112.0,-111.0,3.9,8690,"Arizona, United States",United States,above_road,3,0,downpour,landslide,1936.0
+W106N36,36.0,37.0,-106.0,-105.0,3.87,1770,"New Mexico, United States",United States,above_road,3,0,continuous_rain,mudslide,3248.0
+W088N36,36.0,37.0,-88.0,-87.0,3.18,47865,"Tennessee, United States",United States,natural_slope,3,0,downpour,landslide,145.0
+W087N36,36.0,37.0,-87.0,-86.0,3.46,7724,"Tennessee, United States",United States,above_road,4,0,downpour,landslide,288.0
+W085N36,36.0,37.0,-85.0,-84.0,4.1,8681,"Kentucky, United States",United States,above_road,7,0,downpour,landslide,454.0
+W084N36,36.0,37.0,-84.0,-83.0,4.18,13919,"Kentucky, United States",United States,above_road,19,0,rain,mudslide,379.0
+W083N36,36.0,37.0,-83.0,-82.0,4.21,24170,"Virginia, United States",United States,above_road,12,0,downpour,rock_fall,447.0
+W082N36,36.0,37.0,-82.0,-81.0,4.43,6582,"North Carolina, United States",United States,above_road,12,0,rain,landslide,919.0
+W081N36,36.0,37.0,-81.0,-80.0,3.61,8059,"North Carolina, United States",United States,natural_slope,3,0,downpour,mudslide,440.0
+W006N36,36.0,37.0,-6.0,-5.0,2.53,13813,"Andalusia, Spain",Spain,natural_slope,1,0,downpour,mudslide,444.0
+W005N36,36.0,37.0,-5.0,-4.0,3.23,15000,"36.5°, -4.5°",,above_road,1,0,flooding,mudslide,0.0
+W004N36,36.0,37.0,-4.0,-3.0,2.65,17397,"Andalusia, Spain",Spain,natural_slope,2,3,downpour,mudslide,0.0
+E005N36,36.0,37.0,5.0,6.0,3.12,148000,"Jijel, Algeria",Algeria,natural_slope,2,7,downpour,landslide,1371.0
+E029N36,36.0,37.0,29.0,30.0,2.93,15000,"Muğla, Turkey",Turkey,natural_slope,1,1,rain,mudslide,2004.0
+E072N36,36.0,37.0,72.0,73.0,4.5,15000,"Khyber Pakhtunkhwa, Pakistan",Pakistan,above_road,5,1,downpour,landslide,3047.0
+E073N36,36.0,37.0,73.0,74.0,4.3,15000,"Gilgit-Baltistan, Pakistan",Pakistan,above_road,4,13,downpour,landslide,3635.0
+E074N36,36.0,37.0,74.0,75.0,4.84,12419,"Gilgit-Baltistan, Pakistan",Pakistan,above_road,14,2,downpour,landslide,5973.0
+E103N36,36.0,37.0,103.0,104.0,3.66,3200000,"Gansu Sheng, China",China,natural_slope,3,4,rain,landslide,1902.0
+E109N36,36.0,37.0,109.0,110.0,3.85,15000,"Shaanxi, China",China,mine,4,24,downpour,landslide,1207.0
+E137N36,36.0,37.0,137.0,138.0,3.88,131282,"Nagano, Japan",Japan,urban,5,2,downpour,mudslide,1258.0
+W123N37,37.0,38.0,-123.0,-122.0,4.0,1193062,"California, United States",United States,above_road,94,1,rain,mudslide,0.0
+W122N37,37.0,38.0,-122.0,-121.0,4.42,619520,"California, United States",United States,above_road,34,0,downpour,mudslide,860.0
+W121N37,37.0,38.0,-121.0,-120.0,3.83,15000,"37.5°, -120.5°",,above_road,5,0,rain,rock_fall,62.0
+W120N37,37.0,38.0,-120.0,-119.0,4.85,21807,"California, United States",United States,above_road,23,3,rain,rock_fall,2480.0
+W114N37,37.0,38.0,-114.0,-113.0,3.85,21487,"Utah, United States",United States,urban,3,2,rain,rock_fall,2062.0
+W113N37,37.0,38.0,-113.0,-112.0,4.56,31583,"Utah, United States",United States,above_road,8,0,rain,rock_fall,2225.0
+W109N37,37.0,38.0,-109.0,-108.0,4.46,1320,"Colorado, United States",United States,above_road,7,0,downpour,mudslide,2267.0
+W108N37,37.0,38.0,-108.0,-107.0,4.78,21169,"Colorado, United States",United States,above_road,18,0,downpour,rock_fall,3380.0
+W106N37,37.0,38.0,-106.0,-105.0,4.21,3697,"Colorado, United States",United States,above_road,4,0,downpour,mudslide,2462.0
+W085N37,37.0,38.0,-85.0,-84.0,3.71,284745,"Kentucky, United States",United States,above_road,4,0,rain,landslide,282.0
+W084N37,37.0,38.0,-84.0,-83.0,4.21,16168,"Kentucky, United States",United States,above_road,24,0,downpour,mudslide,307.0
+W083N37,37.0,38.0,-83.0,-82.0,4.16,35528,"Kentucky, United States",United States,above_road,63,0,downpour,mudslide,299.0
+W082N37,37.0,38.0,-82.0,-81.0,4.32,29574,"West Virginia, United States",United States,above_road,28,0,rain,mudslide,692.0
+W081N37,37.0,38.0,-81.0,-80.0,4.39,30241,"Virginia, United States",United States,above_road,7,1,rain,landslide,786.0
+W080N37,37.0,38.0,-80.0,-79.0,3.87,29896,"Virginia, United States",United States,above_road,6,0,downpour,mudslide,858.0
+W003N37,37.0,38.0,-3.0,-2.0,3.19,8407,"Andalusia, Spain",Spain,natural_slope,2,0,rain,landslide,1252.0
+E015N37,37.0,38.0,15.0,16.0,2.6,587,"Sicily, Italy",Italy,natural_slope,1,0,downpour,landslide,0.0
+E021N37,37.0,38.0,21.0,22.0,2.26,5894,"West Greece, Greece",Greece,natural_slope,1,0,rain,landslide,0.0
+E069N37,37.0,38.0,69.0,70.0,4.0,104422,"Takhār, Afghanistan",Afghanistan,natural_slope,5,46,downpour,landslide,460.0
+E070N37,37.0,38.0,70.0,71.0,4.59,15000,"Badakhshan, Afghanistan",Afghanistan,natural_slope,5,2152,downpour,landslide,2138.0
+E126N37,37.0,38.0,126.0,127.0,3.58,10349312,"Seoul, South Korea",South Korea,natural_slope,4,78,downpour,mudslide,15.0
+E138N37,37.0,38.0,138.0,139.0,3.0,89962,"Niigata, Japan",Japan,natural_slope,3,3,downpour,landslide,0.0
+W124N38,38.0,39.0,-124.0,-123.0,4.0,20362,"California, United States",United States,above_road,16,0,downpour,landslide,0.0
+W123N38,38.0,39.0,-123.0,-122.0,4.1,53692,"California, United States",United States,above_road,28,0,rain,mudslide,206.0
+W122N38,38.0,39.0,-122.0,-121.0,4.0,27576,"California, United States",United States,above_road,6,0,rain,mudslide,5.0
+W121N38,38.0,39.0,-121.0,-120.0,4.57,51116,"California, United States",United States,above_road,20,0,rain,mudslide,1237.0
+W120N38,38.0,39.0,-120.0,-119.0,4.76,11312,"Gardnerville Ranchos, United States",United States,above_road,9,0,downpour,landslide,1856.0
+W119N38,38.0,39.0,-119.0,-118.0,4.18,3844,"Nevada, United States",United States,above_road,4,0,rain,mudslide,1595.0
+W109N38,38.0,39.0,-109.0,-108.0,4.7,20452,"Colorado, United States",United States,above_road,9,0,downpour,mudslide,2688.0
+W108N38,38.0,39.0,-108.0,-107.0,4.57,1451,"Colorado, United States",United States,above_road,6,0,downpour,rock_fall,2938.0
+W107N38,38.0,39.0,-107.0,-106.0,4.59,7853,"Colorado, United States",United States,above_road,6,5,rain,mudslide,2757.0
+W106N38,38.0,39.0,-106.0,-105.0,4.75,14019,"Colorado, United States",United States,above_road,10,0,continuous_rain,mudslide,2441.0
+W105N38,38.0,39.0,-105.0,-104.0,4.77,450467,"Colorado, United States",United States,above_road,16,1,rain,mudslide,1556.0
+W093N38,38.0,39.0,-93.0,-92.0,3.0,15007,"Missouri, United States",United States,above_river,3,0,continuous_rain,landslide,254.0
+W091N38,38.0,39.0,-91.0,-90.0,3.47,71847,"Illinois, United States",United States,below_road,7,0,downpour,mudslide,192.0
+W086N38,38.0,39.0,-86.0,-85.0,3.67,4537,"Kentucky, United States",United States,above_road,4,0,rain,mudslide,218.0
+W085N38,38.0,39.0,-85.0,-84.0,4.19,86304,"Kentucky, United States",United States,natural_slope,12,0,downpour,landslide,262.0
+W084N38,38.0,39.0,-84.0,-83.0,4.17,20643,"Kentucky, United States",United States,above_road,7,0,downpour,mudslide,356.0
+W083N38,38.0,39.0,-83.0,-82.0,4.13,79298,"Ohio, United States",United States,above_road,25,0,downpour,landslide,270.0
+W082N38,38.0,39.0,-82.0,-81.0,4.15,106211,"West Virginia, United States",United States,above_road,42,0,downpour,mudslide,332.0
+W081N38,38.0,39.0,-81.0,-80.0,4.18,9839,"West Virginia, United States",United States,above_road,6,0,downpour,landslide,704.0
+W078N38,38.0,39.0,-78.0,-77.0,3.03,247344,"Virginia, United States",United States,above_road,3,0,downpour,mudslide,106.0
+W010N38,38.0,39.0,-10.0,-9.0,2.33,15000,"38.5°, -9.5°",,retaining_wall,1,0,no_apparent_trigger,landslide,0.0
+E014N38,38.0,39.0,14.0,15.0,2.53,3942,"Sicily, Italy",Italy,natural_slope,1,0,downpour,mudslide,0.0
+E015N38,38.0,39.0,15.0,16.0,3.6,390561,"Sicily, Italy",Italy,natural_slope,6,34,downpour,mudslide,0.0
+E016N38,38.0,39.0,16.0,17.0,3.14,9391,"Calabria, Italy",Italy,natural_slope,3,0,downpour,mudslide,304.0
+E020N38,38.0,39.0,20.0,21.0,3.18,8673,"Ionian Islands, Greece",Greece,natural_slope,1,0,earthquake,rock_fall,0.0
+E048N38,38.0,39.0,48.0,49.0,3.71,13664,"Lerik, Azerbaijan",Azerbaijan,below_road,4,0,downpour,landslide,1875.0
+E075N38,38.0,39.0,75.0,76.0,3.59,15000,"Xinjiang Uygur Zizhiqu, China",China,above_road,3,1,rain,mudslide,4308.0
+W124N39,39.0,40.0,-124.0,-123.0,4.22,13464,"California, United States",United States,above_road,11,0,rain,landslide,468.0
+W123N39,39.0,40.0,-123.0,-122.0,4.02,21975,"California, United States",United States,above_road,6,0,downpour,mudslide,384.0
+W122N39,39.0,40.0,-122.0,-121.0,4.06,50419,"California, United States",United States,above_road,15,0,rain,mudslide,132.0
+W121N39,39.0,40.0,-121.0,-120.0,4.78,28102,"California, United States",United States,above_road,15,0,rain,mudslide,1986.0
+W120N39,39.0,40.0,-120.0,-119.0,4.6,8635,"Nevada, United States",United States,above_road,8,0,downpour,mudslide,1919.0
+W112N39,39.0,40.0,-112.0,-111.0,4.78,35222,"Utah, United States",United States,above_road,20,0,downpour,mudslide,1746.0
+W109N39,39.0,40.0,-109.0,-108.0,4.1,3985,"Colorado, United States",United States,above_road,3,0,downpour,mudslide,2090.0
+W108N39,39.0,40.0,-108.0,-107.0,4.81,47563,"Colorado, United States",United States,above_road,23,3,rain,mudslide,2022.0
+W107N39,39.0,40.0,-107.0,-106.0,4.78,25241,"Colorado, United States",United States,above_road,14,0,downpour,mudslide,3478.0
+W106N39,39.0,40.0,-106.0,-105.0,4.78,82039,"Colorado, United States",United States,above_road,15,0,rain,landslide,2765.0
+W092N39,39.0,40.0,-92.0,-91.0,3.34,58549,"Missouri, United States",United States,below_road,4,0,continuous_rain,landslide,220.0
+W087N39,39.0,40.0,-87.0,-86.0,3.08,13540,"Indiana, United States",United States,above_river,3,0,downpour,mudslide,255.0
+W085N39,39.0,40.0,-85.0,-84.0,4.16,454046,"Kentucky, United States",United States,above_road,48,0,downpour,landslide,277.0
+W083N39,39.0,40.0,-83.0,-82.0,3.84,6373,"Ohio, United States",United States,above_road,5,0,downpour,landslide,307.0
+W082N39,39.0,40.0,-82.0,-81.0,3.75,2683,"West Virginia, United States",United States,above_road,3,0,downpour,mudslide,218.0
+W081N39,39.0,40.0,-81.0,-80.0,4.13,27558,"Ohio, United States",United States,above_road,15,0,rain,mudslide,280.0
+W080N39,39.0,40.0,-80.0,-79.0,4.15,10777,"Maryland, United States",United States,above_road,4,0,downpour,landslide,836.0
+W078N39,39.0,40.0,-78.0,-77.0,3.33,9123,"Maryland, United States",United States,above_road,3,0,downpour,mudslide,521.0
+W009N39,39.0,40.0,-9.0,-8.0,3.0,29385,"Santarém, Portugal",Portugal,urban,2,0,rain,landslide,106.0
+E002N39,39.0,40.0,2.0,3.0,2.17,401270,"Balearic Islands, Spain",Spain,natural_slope,1,0,downpour,complex,25.0
+E016N39,39.0,40.0,16.0,17.0,3.32,2238,"Calabria, Italy",Italy,natural_slope,2,1,downpour,mudslide,1016.0
+E019N39,39.0,40.0,19.0,20.0,2.33,15000,"39.5°, 19.5°",,above_road,1,0,downpour,rock_fall,0.0
+E020N39,39.0,40.0,20.0,21.0,2.68,208,"Epirus, Greece",Greece,natural_slope,1,0,downpour,landslide,649.0
+E022N39,39.0,40.0,22.0,23.0,2.64,2113,"Thessaly, Greece",Greece,above_road,2,1,rain,rock_fall,184.0
+E068N39,39.0,40.0,68.0,69.0,3.96,2128,"Viloyati Sughd, Tajikistan",Tajikistan,above_road,4,3,rain,mudslide,2438.0
+E069N39,39.0,40.0,69.0,70.0,4.13,30038,"Batken, Kyrgyzstan",Kyrgyzstan,above_road,5,7,downpour,mudslide,3722.0
+E070N39,39.0,40.0,70.0,71.0,4.09,11886,"Rasht, Tajikistan",Tajikistan,urban,4,8,rain,mudslide,3517.0
+E071N39,39.0,40.0,71.0,72.0,4.36,2899,"Karakenja, Tajikistan",Tajikistan,natural_slope,5,1,downpour,mudslide,3415.0
+E140N39,39.0,40.0,140.0,141.0,2.93,31220,"Akita, Japan",Japan,natural_slope,3,16,rain,mudslide,32.0
+E141N39,39.0,40.0,141.0,142.0,3.35,161477,"Iwate, Japan",Japan,natural_slope,4,1,tropical_cyclone,landslide,685.0
+W125N40,40.0,41.0,-125.0,-124.0,3.41,37731,"California, United States",United States,above_road,4,0,rain,landslide,0.0
+W124N40,40.0,41.0,-124.0,-123.0,4.83,8903,"California, United States",United States,above_road,14,0,rain,rock_fall,1658.0
+W123N40,40.0,41.0,-123.0,-122.0,4.02,4793,"California, United States",United States,above_road,9,0,rain,rock_fall,248.0
+W122N40,40.0,41.0,-122.0,-121.0,4.14,1728,"California, United States",United States,above_road,3,0,rain,landslide,2536.0
+W113N40,40.0,41.0,-113.0,-112.0,4.51,30678,"Utah, United States",United States,mine,4,0,downpour,landslide,1615.0
+W112N40,40.0,41.0,-112.0,-111.0,4.78,496903,"Utah, United States",United States,above_road,37,0,downpour,mudslide,1864.0
+W107N40,40.0,41.0,-107.0,-106.0,4.46,12088,"Colorado, United States",United States,above_road,5,0,rain,landslide,2548.0
+W106N40,40.0,41.0,-106.0,-105.0,4.82,109002,"Colorado, United States",United States,above_road,21,3,downpour,landslide,2964.0
+W092N40,40.0,41.0,-92.0,-91.0,3.21,47494,"Iowa, United States",United States,above_road,4,0,rain,mudslide,186.0
+W090N40,40.0,41.0,-90.0,-89.0,2.9,23402,"Illinois, United States",United States,urban,3,0,rain,landslide,193.0
+W081N40,40.0,41.0,-81.0,-80.0,4.18,445699,"Pennsylvania, United States",United States,above_road,70,0,downpour,landslide,356.0
+W080N40,40.0,41.0,-80.0,-79.0,4.18,528236,"Pennsylvania, United States",United States,above_road,62,3,rain,landslide,378.0
+W079N40,40.0,41.0,-79.0,-78.0,3.77,20978,"Pennsylvania, United States",United States,above_road,3,0,rain,landslide,675.0
+W076N40,40.0,41.0,-76.0,-75.0,3.81,14031,"Pennsylvania, United States",United States,above_road,9,0,downpour,mudslide,206.0
+W075N40,40.0,41.0,-75.0,-74.0,3.67,268098,"New Jersey, United States",United States,bluff,7,0,downpour,mudslide,26.0
+W074N40,40.0,41.0,-74.0,-73.0,3.64,221462,"New Jersey, United States",United States,above_road,8,0,downpour,mudslide,0.0
+E013N40,40.0,41.0,13.0,14.0,2.53,8011,"Campania, Italy",Italy,natural_slope,1,1,rain,landslide,0.0
+E014N40,40.0,41.0,14.0,15.0,2.97,1016743,"Campania, Italy",Italy,natural_slope,4,3,downpour,mudslide,0.0
+E016N40,40.0,41.0,16.0,17.0,2.36,9205,"Basilicate, Italy",Italy,natural_slope,1,0,downpour,landslide,64.0
+E021N40,40.0,41.0,21.0,22.0,3.78,15000,"40.5°, 21.5°",,natural_slope,1,0,downpour,landslide,1113.0
+E030N40,40.0,41.0,30.0,31.0,2.82,4705,"Sakarya, Turkey",Turkey,natural_slope,1,0,downpour,landslide,1208.0
+E039N40,40.0,41.0,39.0,40.0,3.43,248141,"Trabzon, Turkey",Turkey,natural_slope,3,5,rain,landslide,1443.0
+E045N40,40.0,41.0,45.0,46.0,4.06,27312,"Gǝdǝbǝy, Azerbaijan",Azerbaijan,natural_slope,4,4,downpour,landslide,2676.0
+E046N40,40.0,41.0,46.0,47.0,3.49,323200,"Daşkǝsǝn, Azerbaijan",Azerbaijan,natural_slope,3,0,downpour,landslide,1048.0
+E049N40,40.0,41.0,49.0,50.0,3.58,73455,"Baki, Azerbaijan",Azerbaijan,above_road,4,0,rain,landslide,113.0
+E071N40,40.0,41.0,71.0,72.0,3.72,15000,"Batken, Kyrgyzstan",Kyrgyzstan,above_road,5,0,downpour,mudslide,420.0
+E072N40,40.0,41.0,72.0,73.0,4.02,200000,"Jalal-Abad, Kyrgyzstan",Kyrgyzstan,above_road,6,6,downpour,mudslide,766.0
+E073N40,40.0,41.0,73.0,74.0,4.99,15000,"Osh, Kyrgyzstan",Kyrgyzstan,natural_slope,15,31,rain,landslide,2125.0
+E125N40,40.0,41.0,125.0,126.0,3.07,48903,"P'yŏngan-bukto, North Korea",North Korea,natural_slope,3,10,downpour,landslide,484.0
+W125N41,41.0,42.0,-125.0,-124.0,4.0,3641,"California, United States",United States,above_road,10,0,rain,landslide,0.0
+W123N41,41.0,42.0,-123.0,-122.0,4.41,3394,"California, United States",United States,natural_slope,3,0,snowfall_snowmelt,mudslide,874.0
+W113N41,41.0,42.0,-113.0,-112.0,4.14,15000,"41.5°, -112.5°",,natural_slope,3,0,snowfall_snowmelt,mudslide,1937.0
+W112N41,41.0,42.0,-112.0,-111.0,4.6,75570,"Utah, United States",United States,above_road,8,6,downpour,mudslide,2682.0
+W082N41,41.0,42.0,-82.0,-81.0,3.84,26434,"Ohio, United States",United States,above_river,5,0,downpour,landslide,337.0
+W079N41,41.0,42.0,-79.0,-78.0,3.72,1655,"Pennsylvania, United States",United States,above_road,3,1,downpour,landslide,614.0
+W075N41,41.0,42.0,-75.0,-74.0,3.45,17259,"New Jersey, United States",United States,below_road,3,0,downpour,mudslide,272.0
+W074N41,41.0,42.0,-74.0,-73.0,3.8,71568,"Connecticut, United States",United States,above_road,7,0,downpour,mudslide,259.0
+W009N41,41.0,42.0,-9.0,-8.0,2.35,40604,"Braga, Portugal",Portugal,urban,1,0,rain,landslide,193.0
+W002N41,41.0,42.0,-2.0,-1.0,2.38,1026,"Aragon, Spain",Spain,natural_slope,1,0,rain,landslide,478.0
+E012N41,41.0,42.0,12.0,13.0,3.49,20865,"Latium, Italy",Italy,natural_slope,2,0,downpour,landslide,0.0
+E014N41,41.0,42.0,14.0,15.0,2.8,669,"Molise, Italy",Italy,natural_slope,1,1,rain,rock_fall,519.0
+E020N41,41.0,42.0,20.0,21.0,2.81,3629,"Gostivar, Macedonia",Macedonia,above_road,1,0,downpour,landslide,611.0
+E021N41,41.0,42.0,21.0,22.0,3.04,474889,"Karpoš, Macedonia",Macedonia,natural_slope,1,0,downpour,mudslide,1046.0
+E023N41,41.0,42.0,23.0,24.0,3.35,10315,"Sofiya, Bulgaria",Bulgaria,above_road,4,4,mining,rock_fall,315.0
+E024N41,41.0,42.0,24.0,25.0,4.09,45522,"Plovdiv, Bulgaria",Bulgaria,above_road,4,0,snowfall_snowmelt,landslide,1464.0
+E025N41,41.0,42.0,25.0,26.0,2.82,51000,"Khaskovo, Bulgaria",Bulgaria,deforested_slope,1,0,snowfall_snowmelt,landslide,430.0
+E026N41,41.0,42.0,26.0,27.0,2.52,19279,"Khaskovo, Bulgaria",Bulgaria,natural_slope,1,0,downpour,landslide,40.0
+E028N41,41.0,42.0,28.0,29.0,2.55,249298,"Istanbul, Turkey",Turkey,mine,2,0,downpour,mudslide,0.0
+E031N41,41.0,42.0,31.0,32.0,2.26,15000,"Zonguldak, Turkey",Turkey,mine,1,1,downpour,landslide,0.0
+E041N41,41.0,42.0,41.0,42.0,3.97,79814,"Ajaria, Georgia",Georgia,urban,17,20,downpour,landslide,0.0
+E044N41,41.0,42.0,44.0,45.0,4.39,33325,"Mtskheta-Mtianeti, Georgia",Georgia,above_river,11,15,downpour,landslide,784.0
+E045N41,41.0,42.0,45.0,46.0,3.7,43439,"Kakheti, Georgia",Georgia,mine,4,1,downpour,landslide,680.0
+E048N41,41.0,42.0,48.0,49.0,3.46,38427,"Quba, Azerbaijan",Azerbaijan,natural_slope,5,0,downpour,landslide,434.0
+E072N41,41.0,42.0,72.0,73.0,4.88,51298,"Jalal-Abad, Kyrgyzstan",Kyrgyzstan,above_road,16,3,downpour,mudslide,1926.0
+W125N42,42.0,43.0,-125.0,-124.0,4.02,14627,"Oregon, United States",United States,above_road,39,0,rain,landslide,0.0
+W124N42,42.0,43.0,-124.0,-123.0,4.13,19980,"Oregon, United States",United States,above_road,31,0,rain,landslide,280.0
+W123N42,42.0,43.0,-123.0,-122.0,4.4,52291,"Oregon, United States",United States,above_road,20,0,downpour,landslide,868.0
+W121N42,42.0,43.0,-121.0,-120.0,3.63,2294,"Oregon, United States",United States,above_road,3,0,downpour,landslide,1903.0
+W077N42,42.0,43.0,-77.0,-76.0,3.24,16689,"New York, United States",United States,above_road,3,0,rain,mudslide,260.0
+W075N42,42.0,43.0,-75.0,-74.0,3.71,6025,"New York, United States",United States,above_road,5,0,rain,mudslide,546.0
+W074N42,42.0,43.0,-74.0,-73.0,3.37,10815,"New York, United States",United States,above_river,3,0,rain,landslide,209.0
+W073N42,42.0,43.0,-73.0,-72.0,3.72,81203,"Massachusetts, United States",United States,above_road,7,0,downpour,mudslide,209.0
+W072N42,42.0,43.0,-72.0,-71.0,3.18,14415,"Massachusetts, United States",United States,natural_slope,3,0,rain,landslide,86.0
+W009N42,42.0,43.0,-9.0,-8.0,2.51,26983,"Galicia, Spain",Spain,above_road,1,0,rain,landslide,550.0
+E000N42,42.0,43.0,0.0,1.0,2.89,3380,"Midi-Pyrénées, France",France,above_road,1,0,downpour,landslide,1208.0
+E001N42,42.0,43.0,1.0,2.0,2.87,1510,"Midi-Pyrénées, France",France,natural_slope,1,0,downpour,landslide,1178.0
+E008N42,42.0,43.0,8.0,9.0,2.43,1882,"Corsica, France",France,natural_slope,1,4,downpour,landslide,0.0
+E013N42,42.0,43.0,13.0,14.0,4.19,15000,"42.5°, 13.5°",,deforested_slope,3,35,snowfall_snowmelt,landslide,1558.0
+E018N42,42.0,43.0,18.0,19.0,3.17,31417,"Dubrovačko-Neretvanska, Croatia",Croatia,above_road,4,0,leaking_pipe,landslide,500.0
+E019N42,42.0,43.0,19.0,20.0,3.26,15000,"Shkodër, Albania",Albania,natural_slope,1,0,downpour,landslide,1569.0
+E020N42,42.0,43.0,20.0,21.0,2.75,72944,"Tetovo, Macedonia",Macedonia,urban,1,0,rain,debris_flow,470.0
+E021N42,42.0,43.0,21.0,22.0,3.25,7313,"Central Serbia, Serbia",Serbia,above_road,3,0,downpour,landslide,569.0
+E022N42,42.0,43.0,22.0,23.0,3.39,4886,"Sofiya, Bulgaria",Bulgaria,above_road,2,0,rain,landslide,884.0
+E023N42,42.0,43.0,23.0,24.0,3.86,1280331,"Sofia-Capital, Bulgaria",Bulgaria,above_road,5,0,rain,landslide,1009.0
+E024N42,42.0,43.0,24.0,25.0,3.27,349239,"Plovdiv, Bulgaria",Bulgaria,above_road,2,0,continuous_rain,landslide,572.0
+E025N42,42.0,43.0,25.0,26.0,2.87,2889,"Stara Zagora, Bulgaria",Bulgaria,natural_slope,1,0,downpour,landslide,432.0
+E026N42,42.0,43.0,26.0,27.0,3.04,111309,"Burgas, Bulgaria",Bulgaria,above_road,3,0,downpour,landslide,127.0
+E027N42,42.0,43.0,27.0,28.0,2.58,4231,"Varna, Bulgaria",Bulgaria,natural_slope,1,0,downpour,landslide,0.0
+E042N42,42.0,43.0,42.0,43.0,3.73,35834,"Samegrelo and Zemo Svaneti, Georgia",Georgia,above_road,3,0,tropical_cyclone,landslide,1126.0
+E043N42,42.0,43.0,43.0,44.0,4.09,12925,"Khashuris Raioni, Georgia",Georgia,above_road,5,4,downpour,landslide,1354.0
+E044N42,42.0,43.0,44.0,45.0,4.77,10182,"Mtskheta-Mtianeti, Georgia",Georgia,above_road,11,20,downpour,landslide,2908.0
+W125N43,43.0,44.0,-125.0,-124.0,4.02,44249,"Oregon, United States",United States,above_road,43,0,downpour,landslide,0.0
+W124N43,43.0,44.0,-124.0,-123.0,4.12,64152,"Oregon, United States",United States,above_road,59,0,downpour,landslide,251.0
+W123N43,43.0,44.0,-123.0,-122.0,4.57,6045,"Oregon, United States",United States,above_road,55,0,rain,landslide,1222.0
+W117N43,43.0,44.0,-117.0,-116.0,3.76,165895,"Idaho, United States",United States,urban,4,0,downpour,mudslide,792.0
+W116N43,43.0,44.0,-116.0,-115.0,4.78,15107,"Idaho, United States",United States,above_road,18,0,downpour,mudslide,1574.0
+W115N43,43.0,44.0,-115.0,-114.0,4.2,12055,"Idaho, United States",United States,natural_slope,5,0,downpour,mudslide,2250.0
+W111N43,43.0,44.0,-111.0,-110.0,4.43,12235,"Wyoming, United States",United States,above_road,7,0,snowfall_snowmelt,landslide,3156.0
+W109N43,43.0,44.0,-109.0,-108.0,4.19,3009,"Wyoming, United States",United States,above_road,6,0,rain,rock_fall,2112.0
+W092N43,43.0,44.0,-92.0,-91.0,4.1,71570,"Wisconsin, United States",United States,above_road,13,1,rain,mudslide,342.0
+W091N43,43.0,44.0,-91.0,-90.0,3.35,10615,"Wisconsin, United States",United States,natural_slope,3,0,downpour,landslide,366.0
+W080N43,43.0,44.0,-80.0,-79.0,3.74,635322,"Ontario, Canada",Canada,above_road,12,0,downpour,rock_fall,74.0
+W077N43,43.0,44.0,-77.0,-76.0,3.2,1213,"New York, United States",United States,natural_slope,4,0,downpour,mudslide,74.0
+W076N43,43.0,44.0,-76.0,-75.0,3.33,12723,"New York, United States",United States,natural_slope,3,0,downpour,mudslide,503.0
+W074N43,43.0,44.0,-74.0,-73.0,3.69,8211,"New York, United States",United States,above_road,5,0,rain,mudslide,105.0
+W073N43,43.0,44.0,-73.0,-72.0,3.7,5031,"Vermont, United States",United States,above_road,5,0,downpour,rock_fall,446.0
+W005N43,43.0,44.0,-5.0,-4.0,2.15,2262,"Asturias, Spain",Spain,natural_slope,1,0,downpour,landslide,0.0
+W003N43,43.0,44.0,-3.0,-2.0,2.48,13546,"Basque Country, Spain",Spain,urban,2,0,downpour,rock_fall,0.0
+E000N43,43.0,44.0,0.0,1.0,2.44,3516,"Midi-Pyrénées, France",France,above_road,1,0,downpour,complex,231.0
+E006N43,43.0,44.0,6.0,7.0,2.86,6983,"Provence-Alpes-Côte d'Azur, France",France,above_road,2,2,snowfall_snowmelt,rock_fall,169.0
+E007N43,43.0,44.0,7.0,8.0,3.06,17354,"Provence-Alpes-Côte d'Azur, France",France,above_road,3,1,downpour,mudslide,0.0
+E008N43,43.0,44.0,8.0,9.0,2.72,1773,"Liguria, Italy",Italy,above_road,1,0,continuous_rain,landslide,0.0
+E011N43,43.0,44.0,11.0,12.0,3.42,42867,"Tuscany, Italy",Italy,natural_slope,1,0,downpour,landslide,336.0
+E012N43,43.0,44.0,12.0,13.0,3.01,27640,"The Marches, Italy",Italy,retaining_wall,2,0,downpour,landslide,557.0
+E013N43,43.0,44.0,13.0,14.0,2.49,6385,"The Marches, Italy",Italy,natural_slope,1,0,earthquake,landslide,47.0
+E016N43,43.0,44.0,16.0,17.0,2.33,2169,"Splitsko-Dalmatinska, Croatia",Croatia,above_road,1,0,downpour,rock_fall,0.0
+E020N43,43.0,44.0,20.0,21.0,2.85,6762,"Central Serbia, Serbia",Serbia,natural_slope,1,0,downpour,landslide,823.0
+E022N43,43.0,44.0,22.0,23.0,3.42,3371,"Central Serbia, Serbia",Serbia,above_road,2,0,rain,landslide,1025.0
+E023N43,43.0,44.0,23.0,24.0,3.28,27002,"Vratsa, Bulgaria",Bulgaria,natural_slope,4,2,rain,landslide,116.0
+E024N43,43.0,44.0,24.0,25.0,2.72,42211,"Lovech, Bulgaria",Bulgaria,above_road,1,0,rain,rock_fall,99.0
+E025N43,43.0,44.0,25.0,26.0,2.83,28110,"Lovech, Bulgaria",Bulgaria,natural_slope,2,2,no_apparent_trigger,rock_fall,103.0
+E027N43,43.0,44.0,27.0,28.0,2.84,322530,"Varna, Bulgaria",Bulgaria,natural_slope,2,0,rain,mudslide,260.0
+E028N43,43.0,44.0,28.0,29.0,2.4,9760,"Varna, Bulgaria",Bulgaria,above_road,1,0,rain,landslide,46.0
+E040N43,43.0,44.0,40.0,41.0,3.63,4020,"Krasnodarskiy, Russia",Russia,above_road,3,0,rain,mudslide,1902.0
+W125N44,44.0,45.0,-125.0,-124.0,4.0,23931,"Oregon, United States",United States,above_road,47,2,rain,landslide,0.0
+W124N44,44.0,45.0,-124.0,-123.0,4.25,487885,"Oregon, United States",United States,above_road,156,0,rain,landslide,513.0
+W123N44,44.0,45.0,-123.0,-122.0,4.27,100925,"Oregon, United States",United States,above_road,60,0,downpour,landslide,580.0
+W122N44,44.0,45.0,-122.0,-121.0,4.5,6838,"Oregon, United States",United States,above_road,15,0,downpour,landslide,1083.0
+W121N44,44.0,45.0,-121.0,-120.0,4.78,15772,"Oregon, United States",United States,above_road,12,0,downpour,landslide,1673.0
+W120N44,44.0,45.0,-120.0,-119.0,4.18,3508,"Oregon, United States",United States,above_road,7,0,downpour,landslide,944.0
+W119N44,44.0,45.0,-119.0,-118.0,4.5,12275,"Oregon, United States",United States,above_road,7,0,downpour,landslide,1834.0
+W118N44,44.0,45.0,-118.0,-117.0,4.2,15335,"Oregon, United States",United States,above_road,5,0,downpour,landslide,1301.0
+W117N44,44.0,45.0,-117.0,-116.0,4.33,2263,"Idaho, United States",United States,above_road,9,0,downpour,rock_fall,994.0
+W110N44,44.0,45.0,-110.0,-109.0,4.44,9520,"Wyoming, United States",United States,above_road,8,0,rain,mudslide,2201.0
+W104N44,44.0,45.0,-104.0,-103.0,3.22,13618,"South Dakota, United States",United States,retaining_wall,3,0,rain,landslide,991.0
+W095N44,44.0,45.0,-95.0,-94.0,3.24,52703,"Minnesota, United States",United States,above_road,3,0,downpour,mudslide,311.0
+W094N44,44.0,45.0,-94.0,-93.0,4.01,809082,"Minnesota, United States",United States,above_road,14,2,continuous_rain,mudslide,328.0
+W092N44,44.0,45.0,-92.0,-91.0,3.65,102870,"Wisconsin, United States",United States,natural_slope,6,0,downpour,mudslide,349.0
+W074N44,44.0,45.0,-74.0,-73.0,3.42,5661,"Vermont, United States",United States,above_river,4,0,downpour,mudslide,160.0
+W073N44,44.0,45.0,-73.0,-72.0,3.66,12315,"Vermont, United States",United States,above_road,5,0,downpour,landslide,450.0
+W072N44,44.0,45.0,-72.0,-71.0,3.48,5081,"New Hampshire, United States",United States,natural_slope,5,1,rain,mudslide,332.0
+E006N44,44.0,45.0,6.0,7.0,3.51,15000,"44.5°, 6.5°",,above_road,1,1,downpour,rock_fall,2028.0
+E007N44,44.0,45.0,7.0,8.0,3.69,18014,"Piedmont, Italy",Italy,above_road,3,3,downpour,mudslide,487.0
+E008N44,44.0,45.0,8.0,9.0,3.49,21764,"Liguria, Italy",Italy,above_road,4,0,downpour,landslide,406.0
+E009N44,44.0,45.0,9.0,10.0,4.16,28857,"Liguria, Italy",Italy,bluff,6,2,downpour,landslide,1303.0
+E010N44,44.0,45.0,10.0,11.0,3.15,74806,"Tuscany, Italy",Italy,natural_slope,2,4,downpour,mudslide,614.0
+E011N44,44.0,45.0,11.0,12.0,2.48,2001,"Emilia-Romagna, Italy",Italy,natural_slope,1,0,downpour,landslide,35.0
+E017N44,44.0,45.0,17.0,18.0,3.15,5783,"Federation of Bosnia and Herzegovina, Bosnia and Herzegovina",Bosnia and Herzegovina,deforested_slope,2,0,continuous_rain,landslide,576.0
+E018N44,44.0,45.0,18.0,19.0,3.79,381914,"Federation of Bosnia and Herzegovina, Bosnia and Herzegovina",Bosnia and Herzegovina,mine,11,5,rain,landslide,195.0
+E022N44,44.0,45.0,22.0,23.0,2.77,13720,"Mehedinţi, Romania",Romania,above_road,2,0,rain,landslide,46.0
+W124N45,45.0,46.0,-124.0,-123.0,4.31,56186,"Oregon, United States",United States,above_road,167,0,downpour,landslide,672.0
+W123N45,45.0,46.0,-123.0,-122.0,4.04,963413,"Oregon, United States",United States,above_road,193,0,rain,landslide,77.0
+W122N45,45.0,46.0,-122.0,-121.0,4.63,23919,"Oregon, United States",United States,above_road,27,0,rain,landslide,1220.0
+W121N45,45.0,46.0,-121.0,-120.0,4.05,4413,"Oregon, United States",United States,above_road,6,0,downpour,landslide,493.0
+W119N45,45.0,46.0,-119.0,-118.0,4.55,42088,"Oregon, United States",United States,above_road,18,0,downpour,landslide,1178.0
+W118N45,45.0,46.0,-118.0,-117.0,4.5,4272,"Oregon, United States",United States,above_road,8,2,rain,landslide,1230.0
+W117N45,45.0,46.0,-117.0,-116.0,4.09,6012,"Idaho, United States",United States,above_road,3,0,rain,landslide,1691.0
+W116N45,45.0,46.0,-116.0,-115.0,4.28,3141,"Idaho, United States",United States,above_road,5,0,rain,landslide,1856.0
+W115N45,45.0,46.0,-115.0,-114.0,4.05,7460,"Hamilton, United States",United States,natural_slope,4,0,downpour,debris_flow,1869.0
+W076N45,45.0,46.0,-76.0,-75.0,2.9,1054253,"Ontario, Canada",Canada,above_road,3,0,rain,landslide,40.0
+W075N45,45.0,46.0,-75.0,-74.0,3.07,22722,"Quebec, Canada",Canada,natural_slope,3,0,rain,landslide,65.0
+W074N45,45.0,46.0,-74.0,-73.0,3.28,3329671,"Quebec, Canada",Canada,above_river,4,0,rain,landslide,25.0
+W073N45,45.0,46.0,-73.0,-72.0,3.24,4872,"Quebec, Canada",Canada,deforested_slope,3,4,downpour,landslide,166.0
+E004N45,45.0,46.0,4.0,5.0,2.96,35118,"Rhône-Alpes, France",France,above_road,3,0,downpour,mudslide,536.0
+E006N45,45.0,46.0,6.0,7.0,3.98,19699,"Rhône-Alpes, France",France,natural_slope,8,0,downpour,landslide,509.0
+E007N45,45.0,46.0,7.0,8.0,3.67,5707,"Valais, Switzerland",Switzerland,natural_slope,2,4,rain,landslide,1181.0
+E008N45,45.0,46.0,8.0,9.0,3.37,52737,"Piedmont, Italy",Italy,natural_slope,3,3,downpour,mudslide,173.0
+E009N45,45.0,46.0,9.0,10.0,3.24,10670,"Lombardy, Italy",Italy,natural_slope,3,1,downpour,landslide,106.0
+E013N45,45.0,46.0,13.0,14.0,2.38,187056,"Friuli Venezia Giulia, Italy",Italy,natural_slope,1,1,rain,landslide,0.0
+E026N45,45.0,46.0,26.0,27.0,2.91,3747,"Buzău, Romania",Romania,natural_slope,2,0,rain,landslide,921.0
+W124N46,46.0,47.0,-124.0,-123.0,4.17,60257,"Oregon, United States",United States,above_road,59,0,rain,landslide,315.0
+W123N46,46.0,47.0,-123.0,-122.0,4.16,27547,"Washington, United States",United States,above_road,28,1,rain,landslide,336.0
+W122N46,46.0,47.0,-122.0,-121.0,4.78,12399,"Washington, United States",United States,above_road,18,0,downpour,rock_fall,1880.0
+W121N46,46.0,47.0,-121.0,-120.0,4.13,20746,"Washington, United States",United States,above_road,9,0,downpour,mudslide,285.0
+W120N46,46.0,47.0,-120.0,-119.0,3.76,133698,"Washington, United States",United States,natural_slope,3,0,downpour,landslide,163.0
+W117N46,46.0,47.0,-117.0,-116.0,3.81,28079,"Idaho, United States",United States,above_road,7,0,rain,landslide,276.0
+W116N46,46.0,47.0,-116.0,-115.0,4.05,1295,"Idaho, United States",United States,above_road,4,0,rain,landslide,1438.0
+W115N46,46.0,47.0,-115.0,-114.0,3.91,8240,"Montana, United States",United States,above_road,3,0,rain,translational_slide,1607.0
+W073N46,46.0,47.0,-73.0,-72.0,3.01,15000,"46.5°, -72.5°",,above_road,3,0,rain,landslide,53.0
+E006N46,46.0,47.0,6.0,7.0,3.85,5985,"Vaud, Switzerland",Switzerland,urban,4,0,rain,landslide,368.0
+E007N46,46.0,47.0,7.0,8.0,4.69,137494,"Bern, Switzerland",Switzerland,natural_slope,9,0,rain,debris_flow,2329.0
+E008N46,46.0,47.0,8.0,9.0,4.01,5751,"Ticino, Switzerland",Switzerland,natural_slope,4,5,downpour,landslide,1483.0
+E009N46,46.0,47.0,9.0,10.0,4.23,5710,"Lombardy, Italy",Italy,natural_slope,5,8,downpour,debris_flow,2406.0
+E011N46,46.0,47.0,11.0,12.0,3.24,3175,"Trentino-Alto Adige, Italy",Italy,above_road,2,0,downpour,rock_fall,946.0
+E012N46,46.0,47.0,12.0,13.0,3.93,1548,"Veneto, Italy",Italy,natural_slope,2,3,rain,landslide,1399.0
+E013N46,46.0,47.0,13.0,14.0,3.74,15000,"46.5°, 13.5°",,natural_slope,1,0,dam_embankment_collapse,landslide,784.0
+E015N46,46.0,47.0,15.0,16.0,2.89,7933,"Slovenj Gradec, Slovenia",Slovenia,natural_slope,1,0,rain,mudslide,1221.0
+E030N46,46.0,47.0,30.0,31.0,2.19,15000,"46.5°, 30.5°",,natural_slope,1,0,construction,landslide,71.0
+W124N47,47.0,48.0,-124.0,-123.0,4.44,79281,"Washington, United States",United States,above_road,14,1,downpour,mudslide,955.0
+W123N47,47.0,48.0,-123.0,-122.0,4.01,2258742,"Washington, United States",United States,above_road,240,0,downpour,mudslide,0.0
+W122N47,47.0,48.0,-122.0,-121.0,4.63,33878,"Washington, United States",United States,above_road,24,3,downpour,mudslide,1283.0
+W121N47,47.0,48.0,-121.0,-120.0,4.3,14421,"Washington, United States",United States,above_road,23,0,downpour,mudslide,507.0
+W120N47,47.0,48.0,-120.0,-119.0,3.74,5404,"Washington, United States",United States,above_road,4,0,downpour,mudslide,432.0
+W118N47,47.0,48.0,-118.0,-117.0,3.88,8509,"Washington, United States",United States,above_road,5,0,rain,mudslide,725.0
+W117N47,47.0,48.0,-117.0,-116.0,3.99,46257,"Idaho, United States",United States,above_road,5,0,rain,landslide,989.0
+W116N47,47.0,48.0,-116.0,-115.0,3.98,2339,"Idaho, United States",United States,above_road,3,0,rain,landslide,1474.0
+E008N47,47.0,48.0,8.0,9.0,2.92,9175,"Saint Gallen, Switzerland",Switzerland,natural_slope,1,0,rain,landslide,418.0
+E011N47,47.0,48.0,11.0,12.0,3.58,15000,"Tyrol, Austria",Austria,natural_slope,2,0,downpour,landslide,1786.0
+E012N47,47.0,48.0,12.0,13.0,3.5,16724,"Tyrol, Austria",Austria,natural_slope,4,2,downpour,landslide,754.0
+E013N47,47.0,48.0,13.0,14.0,3.94,17520,"Upper Austria, Austria",Austria,natural_slope,2,0,downpour,mudslide,1627.0
+E015N47,47.0,48.0,15.0,16.0,3.61,15000,"Styria, Austria",Austria,natural_slope,1,0,downpour,landslide,1047.0
+E016N47,47.0,48.0,16.0,17.0,2.46,15000,"Lower Austria, Austria",Austria,natural_slope,1,1,downpour,mudslide,294.0
+W125N48,48.0,49.0,-125.0,-124.0,4.02,9677,"Washington, United States",United States,above_road,10,0,downpour,landslide,0.0
+W124N48,48.0,49.0,-124.0,-123.0,4.11,110093,"Washington, United States",United States,above_road,14,1,downpour,landslide,243.0
+W123N48,48.0,49.0,-123.0,-122.0,4.0,189745,"Washington, United States",United States,above_road,32,0,rain,landslide,0.0
+W122N48,48.0,49.0,-122.0,-121.0,4.18,4671,"Washington, United States",United States,above_road,12,43,downpour,landslide,99.0
+W121N48,48.0,49.0,-121.0,-120.0,4.96,9137,"Washington, United States",United States,above_road,13,2,downpour,debris_flow,2156.0
+W120N48,48.0,49.0,-120.0,-119.0,3.78,4922,"Washington, United States",United States,above_road,5,0,rain,debris_flow,258.0
+W119N48,48.0,49.0,-119.0,-118.0,4.42,1073,"Washington, United States",United States,above_road,8,0,rain,mudslide,1325.0
+W117N48,48.0,49.0,-117.0,-116.0,4.48,10253,"Idaho, United States",United States,above_road,16,0,downpour,mudslide,1037.0
+W114N48,48.0,49.0,-114.0,-113.0,3.74,4688,"Montana, United States",United States,above_road,4,0,downpour,mudslide,1517.0
+E005N48,48.0,49.0,5.0,6.0,2.48,1397,"Grand-Est, France",France,natural_slope,1,1,construction,landslide,319.0
+E020N48,48.0,49.0,20.0,21.0,2.6,8812,"Košický, Slovakia",Slovakia,natural_slope,1,0,downpour,landslide,463.0
+E021N48,48.0,49.0,21.0,22.0,2.36,236563,"Košický, Slovakia",Slovakia,urban,1,0,downpour,landslide,219.0
+E023N48,48.0,49.0,23.0,24.0,2.58,2885,"Zakarpattia, Ukraine",Ukraine,above_road,1,0,downpour,mudslide,415.0
+E024N48,48.0,49.0,24.0,25.0,3.42,3155,"Zakarpattia, Ukraine",Ukraine,above_road,3,0,downpour,mudslide,827.0
+W125N49,49.0,50.0,-125.0,-124.0,3.32,42432,"British Columbia, Canada",Canada,above_river,3,0,downpour,landslide,0.0
+W124N49,49.0,50.0,-124.0,-123.0,4.03,235695,"British Columbia, Canada",Canada,above_road,17,1,rain,landslide,66.0
+W123N49,49.0,50.0,-123.0,-122.0,4.29,477775,"British Columbia, Canada",Canada,above_road,15,0,rain,mudslide,516.0
+W122N49,49.0,50.0,-122.0,-121.0,4.33,9336,"British Columbia, Canada",Canada,above_road,10,0,downpour,rock_fall,532.0
+W120N49,49.0,50.0,-120.0,-119.0,4.5,160194,"British Columbia, Canada",Canada,above_road,15,0,rain,landslide,1074.0
+W119N49,49.0,50.0,-119.0,-118.0,3.9,1706,"British Columbia, Canada",Canada,below_road,3,0,rain,landslide,1056.0
+W118N49,49.0,50.0,-118.0,-117.0,4.42,18528,"British Columbia, Canada",Canada,above_road,9,1,rain,mudslide,1198.0
+W117N49,49.0,50.0,-117.0,-116.0,4.52,9813,"British Columbia, Canada",Canada,above_road,8,0,rain,mudslide,1815.0
+W003N49,49.0,50.0,-3.0,-2.0,3.18,28000,"St Helier, Jersey",Jersey,above_road,2,0,downpour,landslide,0.0
+E000N49,49.0,50.0,0.0,1.0,2.75,1224,"Haute-Normandie, France",France,above_coast,2,0,downpour,landslide,3.0
+E005N49,49.0,50.0,5.0,6.0,2.48,3306,Luxembourg,Luxembourg,natural_slope,1,0,rain,landslide,321.0
+E006N49,49.0,50.0,6.0,7.0,2.55,845,"Diekirch, Luxembourg",Luxembourg,mine,1,0,downpour,rock_fall,361.0
+E013N49,49.0,50.0,13.0,14.0,2.47,3190,"Jihočeský, Czech Republic",Czech Republic,above_road,1,0,rain,landslide,465.0
+E017N49,49.0,50.0,17.0,18.0,2.26,8727,"Zlín Region, Czechia",Czechia,natural_slope,1,0,downpour,landslide,223.0
+E019N49,49.0,50.0,19.0,20.0,2.87,2100,"Lesser Poland Voivodeship, Poland",Poland,urban,2,0,downpour,landslide,677.0
+W128N50,50.0,51.0,-128.0,-127.0,2.9,33430,"British Columbia, Canada",Canada,natural_slope,3,0,downpour,mudslide,298.0
+W123N50,50.0,51.0,-123.0,-122.0,4.18,19141,"British Columbia, Canada",Canada,above_road,8,0,downpour,landslide,729.0
+W122N50,50.0,51.0,-122.0,-121.0,4.52,3385,"British Columbia, Canada",Canada,above_road,9,0,rain,mudslide,1485.0
+W120N50,50.0,51.0,-120.0,-119.0,4.41,66211,"British Columbia, Canada",Canada,above_road,19,1,rain,mudslide,884.0
+W119N50,50.0,51.0,-119.0,-118.0,4.22,5562,"British Columbia, Canada",Canada,above_river,4,0,downpour,mudslide,1540.0
+W117N50,50.0,51.0,-117.0,-116.0,4.02,11519,"British Columbia, Canada",Canada,natural_slope,3,0,downpour,mudslide,3072.0
+W058N50,50.0,51.0,-58.0,-57.0,2.81,4163,"Newfoundland and Labrador, Canada",Canada,bluff,3,0,rain,landslide,0.0
+W006N50,50.0,51.0,-6.0,-5.0,3.22,22502,"England, United Kingdom",United Kingdom,above_road,4,0,rain,landslide,0.0
+W005N50,50.0,51.0,-5.0,-4.0,3.9,23648,"England, United Kingdom",United Kingdom,above_road,9,1,rain,landslide,201.0
+W004N50,50.0,51.0,-4.0,-3.0,4.0,189301,"England, United Kingdom",United Kingdom,below_road,12,0,downpour,landslide,0.0
+W003N50,50.0,51.0,-3.0,-2.0,4.09,131227,"England, United Kingdom",United Kingdom,above_road,17,2,downpour,landslide,0.0
+W002N50,50.0,51.0,-2.0,-1.0,4.05,185095,"England, United Kingdom",United Kingdom,above_road,17,0,downpour,landslide,0.0
+E000N50,50.0,51.0,0.0,1.0,3.84,116906,"England, United Kingdom",United Kingdom,above_coast,6,0,downpour,landslide,0.0
+E007N50,50.0,51.0,7.0,8.0,2.38,1053,"Hesse, Germany",Germany,above_road,1,0,downpour,rock_fall,270.0
+E011N50,50.0,51.0,11.0,12.0,2.43,15000,"50.5°, 11.5°",,above_road,1,0,rain,mudslide,604.0
+E014N50,50.0,51.0,14.0,15.0,2.42,1165581,"Praha, Czechia",Czechia,natural_slope,1,0,construction,landslide,363.0
+W119N51,51.0,52.0,-119.0,-118.0,3.67,7533,"British Columbia, Canada",Canada,above_road,4,0,downpour,landslide,572.0
+W118N51,51.0,52.0,-118.0,-117.0,3.6,4038,"British Columbia, Canada",Canada,above_road,3,0,rain,mudslide,897.0
+W117N51,51.0,52.0,-117.0,-116.0,4.16,5079,"British Columbia, Canada",Canada,above_road,6,0,rain,landslide,1804.0
+W010N51,51.0,52.0,-10.0,-9.0,2.58,15000,"51.5°, -9.5°",,natural_slope,1,0,mining,landslide,0.0
+W005N51,51.0,52.0,-5.0,-4.0,3.54,31943,"England, United Kingdom",United Kingdom,above_road,5,0,rain,landslide,0.0
+W004N51,51.0,52.0,-4.0,-3.0,4.11,269783,"Wales, United Kingdom",United Kingdom,above_road,12,0,rain,landslide,96.0
+W003N51,51.0,52.0,-3.0,-2.0,4.02,235328,"England, United Kingdom",United Kingdom,above_road,10,0,rain,landslide,48.0
+W002N51,51.0,52.0,-2.0,-1.0,3.35,2168,"England, United Kingdom",United Kingdom,urban,2,0,rain,landslide,181.0
+W001N51,51.0,52.0,-1.0,0.0,4.07,372858,"England, United Kingdom",United Kingdom,above_road,13,0,rain,landslide,24.0
+E000N51,51.0,52.0,0.0,1.0,4.0,61277,"England, United Kingdom",United Kingdom,above_road,14,0,downpour,landslide,0.0
+E001N51,51.0,52.0,1.0,2.0,3.6,45992,"England, United Kingdom",United Kingdom,natural_slope,1,0,continuous_rain,landslide,0.0
+E017N51,51.0,52.0,17.0,18.0,2.21,15000,"51.5°, 17.5°",,above_river,1,0,downpour,landslide,115.0
+W120N52,52.0,53.0,-120.0,-119.0,3.65,3907,"Alberta, Canada",Canada,above_road,3,0,flooding,mudslide,1305.0
+W119N52,52.0,53.0,-119.0,-118.0,4.37,3907,"Alberta, Canada",Canada,natural_slope,4,0,snowfall_snowmelt,landslide,2418.0
+W011N52,52.0,53.0,-11.0,-10.0,2.8,1965,"Munster, Ireland",Ireland,natural_slope,2,2,downpour,landslide,0.0
+W010N52,52.0,53.0,-10.0,-9.0,3.45,7579,"Munster, Ireland",Ireland,above_road,5,0,downpour,landslide,51.0
+W009N52,52.0,53.0,-9.0,-8.0,2.95,3044,"Munster, Ireland",Ireland,natural_slope,2,0,downpour,mudslide,75.0
+W008N52,52.0,53.0,-8.0,-7.0,2.88,50177,"Leinster, Ireland",Ireland,natural_slope,2,0,downpour,rock_fall,76.0
+W007N52,52.0,53.0,-7.0,-6.0,2.94,15634,"Leinster, Ireland",Ireland,natural_slope,3,0,downpour,landslide,61.0
+W005N52,52.0,53.0,-5.0,-4.0,2.77,2031,"Wales, United Kingdom",United Kingdom,below_road,1,0,downpour,landslide,0.0
+W004N52,52.0,53.0,-4.0,-3.0,3.02,15000,"Wales, United Kingdom",United Kingdom,natural_slope,1,0,rain,complex,132.0
+W003N52,52.0,53.0,-3.0,-2.0,3.8,21041,"England, United Kingdom",United Kingdom,below_road,6,0,rain,landslide,221.0
+W002N52,52.0,53.0,-2.0,-1.0,3.56,259748,"England, United Kingdom",United Kingdom,above_road,4,0,downpour,landslide,105.0
+W001N52,52.0,53.0,-1.0,0.0,2.98,5240,"England, United Kingdom",United Kingdom,above_road,1,0,downpour,landslide,36.0
+E000N52,52.0,53.0,0.0,1.0,2.88,22500,"England, United Kingdom",United Kingdom,above_road,1,0,rain,landslide,2.0
+E001N52,52.0,53.0,1.0,2.0,3.14,8637,"England, United Kingdom",United Kingdom,above_coast,3,1,downpour,mudslide,53.0
+W010N53,53.0,54.0,-10.0,-9.0,2.98,2056,"Connaught, Ireland",Ireland,mine,2,0,downpour,landslide,114.0
+W009N53,53.0,54.0,-9.0,-8.0,3.01,8337,"Connaught, Ireland",Ireland,deforested_slope,2,0,construction,landslide,70.0
+W008N53,53.0,54.0,-8.0,-7.0,3.01,23739,"Leinster, Ireland",Ireland,natural_slope,2,0,rain,complex,125.0
+W007N53,53.0,54.0,-7.0,-6.0,2.72,1756,"Leinster, Ireland",Ireland,natural_slope,1,0,downpour,landslide,90.0
+W005N53,53.0,54.0,-5.0,-4.0,2.7,4005,"Wales, United Kingdom",United Kingdom,natural_slope,1,0,downpour,mudslide,0.0
+W004N53,53.0,54.0,-4.0,-3.0,3.09,19837,"Wales, United Kingdom",United Kingdom,urban,2,0,no_apparent_trigger,mudslide,0.0
+W003N53,53.0,54.0,-3.0,-2.0,3.88,270456,"England, United Kingdom",United Kingdom,engineered_slope,10,0,downpour,landslide,19.0
+W002N53,53.0,54.0,-2.0,-1.0,4.06,187868,"England, United Kingdom",United Kingdom,above_road,12,0,downpour,landslide,159.0
+W001N53,53.0,54.0,-1.0,0.0,3.06,21897,"England, United Kingdom",United Kingdom,above_road,2,0,downpour,landslide,1.0
+W009N54,54.0,55.0,-9.0,-8.0,3.13,4697,"Ulster, Ireland",Ireland,natural_slope,4,1,downpour,mudslide,0.0
+W008N54,54.0,55.0,-8.0,-7.0,2.94,83652,"N Ireland, United Kingdom",United Kingdom,retaining_wall,2,0,downpour,landslide,118.0
+W007N54,54.0,55.0,-7.0,-6.0,2.63,1172,"N Ireland, United Kingdom",United Kingdom,natural_slope,1,0,downpour,landslide,13.0
+W006N54,54.0,55.0,-6.0,-5.0,3.2,29320,"N Ireland, United Kingdom",United Kingdom,mine,4,0,rain,landslide,14.0
+W005N54,54.0,55.0,-5.0,-4.0,3.23,31516,"Laxey, Isle of Man",Isle of Man,bluff,4,0,downpour,landslide,0.0
+W004N54,54.0,55.0,-4.0,-3.0,3.47,40606,"England, United Kingdom",United Kingdom,above_road,4,1,rain,landslide,227.0
+W003N54,54.0,55.0,-3.0,-2.0,3.53,12495,"England, United Kingdom",United Kingdom,above_road,4,0,downpour,landslide,218.0
+W002N54,54.0,55.0,-2.0,-1.0,3.17,79330,"England, United Kingdom",United Kingdom,below_road,2,0,downpour,mudslide,33.0
+W001N54,54.0,55.0,-1.0,0.0,3.57,58850,"England, United Kingdom",United Kingdom,bluff,7,0,downpour,landslide,0.0
+E013N54,54.0,55.0,13.0,14.0,2.48,15909,"Mecklenburg-Vorpommern, Germany",Germany,natural_slope,2,1,rain,landslide,0.0
+E025N54,54.0,55.0,25.0,26.0,2.27,15000,"54.5°, 25.5°",,engineered_slope,1,0,freeze_thaw,landslide,251.0
+W122N55,55.0,56.0,-122.0,-121.0,3.42,5041,"British Columbia, Canada",Canada,natural_slope,4,0,downpour,mudslide,957.0
+W007N55,55.0,56.0,-7.0,-6.0,2.85,5566,"Northern Ireland, United Kingdom",United Kingdom,bluff,2,0,rain,landslide,0.0
+W005N55,55.0,56.0,-5.0,-4.0,3.32,612127,"Scotland, United Kingdom",United Kingdom,above_road,3,0,rain,landslide,113.0
+W004N55,55.0,56.0,-4.0,-3.0,3.15,1987,"Scotland, United Kingdom",United Kingdom,natural_slope,1,0,downpour,landslide,454.0
+W003N55,55.0,56.0,-3.0,-2.0,3.38,31608,"Scotland, United Kingdom",United Kingdom,natural_slope,4,0,downpour,landslide,96.0
+W002N55,55.0,56.0,-2.0,-1.0,3.2,28007,"England, United Kingdom",United Kingdom,below_road,3,0,downpour,landslide,0.0
+W133N56,56.0,57.0,-133.0,-132.0,3.27,5317,"Alaska, United States",United States,above_road,6,0,downpour,mudslide,0.0
+W007N56,56.0,57.0,-7.0,-6.0,2.58,2667,"Scotland, United Kingdom",United Kingdom,natural_slope,1,0,downpour,landslide,0.0
+W006N56,56.0,57.0,-6.0,-5.0,3.1,9652,"Scotland, United Kingdom",United Kingdom,above_road,2,0,continuous_rain,landslide,0.0
+W005N56,56.0,57.0,-5.0,-4.0,4.22,27089,"Scotland, United Kingdom",United Kingdom,above_road,15,0,rain,landslide,369.0
+W004N56,56.0,57.0,-4.0,-3.0,3.52,10266,"Scotland, United Kingdom",United Kingdom,above_road,4,0,downpour,landslide,95.0
+W003N56,56.0,57.0,-3.0,-2.0,3.59,192368,"Scotland, United Kingdom",United Kingdom,retaining_wall,7,0,downpour,landslide,0.0
+W136N57,57.0,58.0,-136.0,-135.0,3.29,8881,"Alaska, United States",United States,natural_slope,4,3,downpour,landslide,112.0
+W007N57,57.0,58.0,-7.0,-6.0,2.61,9232,"Scotland, United Kingdom",United Kingdom,natural_slope,1,0,downpour,landslide,164.0
+W006N57,57.0,58.0,-6.0,-5.0,3.55,3386,"Scotland, United Kingdom",United Kingdom,above_road,4,0,downpour,rock_fall,453.0
+W005N57,57.0,58.0,-5.0,-4.0,3.85,18935,"Scotland, United Kingdom",United Kingdom,below_road,7,0,downpour,landslide,169.0
+W004N57,57.0,58.0,-4.0,-3.0,3.68,26355,"Scotland, United Kingdom",United Kingdom,below_road,5,0,downpour,landslide,308.0
+W003N57,57.0,58.0,-3.0,-2.0,3.43,28844,"Scotland, United Kingdom",United Kingdom,natural_slope,5,0,rain,landslide,121.0
+W135N58,58.0,59.0,-135.0,-134.0,3.47,31275,"Alaska, United States",United States,retaining_wall,3,0,downpour,mudslide,1197.0
+W004N58,58.0,59.0,-4.0,-3.0,2.74,1095,"Scotland, United Kingdom",United Kingdom,above_road,1,0,downpour,landslide,42.0
+E006N58,58.0,59.0,6.0,7.0,2.29,715,"Rogaland, Norway",Norway,natural_slope,1,1,rain,complex,82.0
+E006N59,59.0,60.0,6.0,7.0,2.81,4290,"Rogaland, Norway",Norway,above_road,1,0,downpour,rock_fall,549.0
+E010N59,59.0,60.0,10.0,11.0,2.33,1912,"Vestfold, Norway",Norway,retaining_wall,1,0,downpour,landslide,0.0
+W003N60,60.0,61.0,-3.0,-2.0,2.26,1217,"Scotland, United Kingdom",United Kingdom,natural_slope,1,0,rain,mudslide,0.0
+W002N60,60.0,61.0,-2.0,-1.0,2.32,6594,"Scotland, United Kingdom",United Kingdom,natural_slope,1,0,downpour,landslide,129.0
+E005N60,60.0,61.0,5.0,6.0,2.57,1167,"Hordaland, Norway",Norway,above_road,1,0,downpour,complex,79.0
+E006N60,60.0,61.0,6.0,7.0,3.74,10344,"Hordaland, Norway",Norway,above_road,5,0,rain,mudslide,894.0
+E007N60,60.0,61.0,7.0,8.0,3.12,15000,"Sogn og Fjordane, Norway",Norway,above_road,1,0,downpour,rock_fall,1165.0
+E008N60,60.0,61.0,8.0,9.0,2.94,2278,"Buskerud, Norway",Norway,natural_slope,1,0,downpour,mudslide,951.0
+E009N60,60.0,61.0,9.0,10.0,2.98,15000,"Buskerud, Norway",Norway,natural_slope,1,21,rain,mudslide,971.0
+E011N60,60.0,61.0,11.0,12.0,2.45,15000,"60.5°, 11.5°",,natural_slope,1,3,construction,mudslide,265.0
+E006N61,61.0,62.0,6.0,7.0,3.3,15000,"Sogn og Fjordane, Norway",Norway,natural_slope,1,0,snowfall_snowmelt,complex,1502.0
+E008N61,61.0,62.0,8.0,9.0,3.23,15000,"Oppland, Norway",Norway,natural_slope,1,0,downpour,mudslide,1511.0
+E009N61,61.0,62.0,9.0,10.0,3.36,2888,"Oppland, Norway",Norway,natural_slope,3,0,downpour,landslide,967.0
+E010N61,61.0,62.0,10.0,11.0,2.95,859,"Oppland, Norway",Norway,natural_slope,1,0,downpour,mudslide,977.0
+E006N62,62.0,63.0,6.0,7.0,2.61,46595,"Møre og Romsdal, Norway",Norway,natural_slope,2,0,rain,landslide,0.0
+E007N62,62.0,63.0,7.0,8.0,3.5,15000,"62.5°, 7.5°",,above_coast,1,0,downpour,landslide,586.0
+E010N62,62.0,63.0,10.0,11.0,2.9,914,"Sør-Trøndelag, Norway",Norway,natural_slope,1,0,rain,landslide,937.0
+E010N63,63.0,64.0,10.0,11.0,2.26,15000,"Sør-Trøndelag, Norway",Norway,natural_slope,1,0,downpour,landslide,0.0

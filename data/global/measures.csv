@@ -1,0 +1,8 @@
+measure_id,name,applies_to,cost_eur,hazard_reduction,category,cost_source
+M1,"Culvert clearing, sub-horizontal drains & ditch lining",road_segment bridge any,120000,0.25,drainage,FHWA/ODOT maintenance benchmark
+M2,High-tensile rockfall drapery & catch fence,road_segment bridge,380000,0.42,structural,ODOT rockfall mitigation average
+M3,Soil-nail wall & tied-back soldier pile wall,road_segment settlement,1250000,0.6,structural,FHWA landslide repair cost range
+M4,Debris-flow check dams & catch basin,settlement building,750000,0.5,structural,USFS / USGS debris-basin benchmark
+M5,Slope re-vegetation & bio-engineering root mat,any,180000,0.22,nature_based,Bio-engineering slope stabilisation benchmark
+M6,"Automated rain-gauge, piezometer & inclinometer alert",any,90000,0.15,monitoring,USGS landslide monitoring station benchmark
+M7,Controlled blasting / aggressive toe excavation (unsafe),any,70000,0.5,excavation,Blocked by guardrail G4

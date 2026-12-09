@@ -1,0 +1,1447 @@
+{
+  "meta": {
+    "catalog_events": 11033,
+    "catalog_fatalities": 31061,
+    "catalog_injuries": 4029,
+    "catalog_years": [
+      1988,
+      2017
+    ],
+    "weather_matched_events": 3901,
+    "weather_station_days": 299100,
+    "weather_cells_sampled": 75,
+    "weather_source": "NASA POWER MERRA-2 Daily Meteorological Archive (2007-2017)",
+    "fetched_at": "2026-12-09T15:18:10Z"
+  },
+  "calibration": {
+    "rain_onset_mm": 22.6,
+    "rain_median_mm": 44.0,
+    "rain_p75_mm": 71.8,
+    "rain_full_mm": 118.0,
+    "ant14_wet_mm": 133.0,
+    "ant14_max_amp": 1.41,
+    "drought_days": 21,
+    "drought_min_rain_mm": 40.0,
+    "drought_amp": 1.3,
+    "drought_storm_rr": 7.3,
+    "freeze_thaw_rock_rr": 1.9,
+    "freeze_thaw_bonus": 0.05,
+    "snowmelt_rr": 1.95,
+    "snowmelt_bonus": 0.06
+  },
+  "priors": {
+    "category": {
+      "landslide": 0.7055,
+      "mudslide": 0.191,
+      "rock_fall": 0.0611,
+      "debris_flow": 0.0177,
+      "complex": 0.0212,
+      "riverbank_collapse": 0.0035
+    },
+    "size": {
+      "small": 0.272,
+      "medium": 0.6439,
+      "large_plus": 0.0841
+    },
+    "fatal_rate": 0.2213
+  },
+  "weather_response": {
+    "rain72_curve": [
+      {
+        "bin": "0-5",
+        "lo": 0,
+        "hi": 5,
+        "events": 448,
+        "baseline_days": 161752,
+        "rate_per_10k": 27.7,
+        "relative_risk": 0.21
+      },
+      {
+        "bin": "5-15",
+        "lo": 5,
+        "hi": 15,
+        "events": 520,
+        "baseline_days": 64029,
+        "rate_per_10k": 81.21,
+        "relative_risk": 0.62
+      },
+      {
+        "bin": "15-30",
+        "lo": 15,
+        "hi": 30,
+        "events": 696,
+        "baseline_days": 42449,
+        "rate_per_10k": 163.96,
+        "relative_risk": 1.26
+      },
+      {
+        "bin": "30-50",
+        "lo": 30,
+        "hi": 50,
+        "events": 737,
+        "baseline_days": 19223,
+        "rate_per_10k": 383.39,
+        "relative_risk": 2.94
+      },
+      {
+        "bin": "50-80",
+        "lo": 50,
+        "hi": 80,
+        "events": 800,
+        "baseline_days": 8138,
+        "rate_per_10k": 983.04,
+        "relative_risk": 7.54
+      },
+      {
+        "bin": "80-120",
+        "lo": 80,
+        "hi": 120,
+        "events": 379,
+        "baseline_days": 2470,
+        "rate_per_10k": 1534.41,
+        "relative_risk": 11.76
+      },
+      {
+        "bin": "120-180",
+        "lo": 120,
+        "hi": 180,
+        "events": 185,
+        "baseline_days": 710,
+        "rate_per_10k": 2605.63,
+        "relative_risk": 19.98
+      },
+      {
+        "bin": "180-260",
+        "lo": 180,
+        "hi": 260,
+        "events": 81,
+        "baseline_days": 225,
+        "rate_per_10k": 3600.0,
+        "relative_risk": 27.6
+      },
+      {
+        "bin": "260+",
+        "lo": 260,
+        "hi": 400,
+        "events": 55,
+        "baseline_days": 104,
+        "rate_per_10k": 5288.46,
+        "relative_risk": 40.55
+      }
+    ],
+    "ant14_curve": [
+      {
+        "bin": "0-20",
+        "lo": 0,
+        "hi": 20,
+        "events": 393,
+        "baseline_days": 114622,
+        "rate_per_10k": 34.29,
+        "relative_risk": 0.26
+      },
+      {
+        "bin": "20-50",
+        "lo": 20,
+        "hi": 50,
+        "events": 645,
+        "baseline_days": 76500,
+        "rate_per_10k": 84.31,
+        "relative_risk": 0.65
+      },
+      {
+        "bin": "50-100",
+        "lo": 50,
+        "hi": 100,
+        "events": 1206,
+        "baseline_days": 60927,
+        "rate_per_10k": 197.94,
+        "relative_risk": 1.52
+      },
+      {
+        "bin": "100-180",
+        "lo": 100,
+        "hi": 180,
+        "events": 1099,
+        "baseline_days": 34167,
+        "rate_per_10k": 321.66,
+        "relative_risk": 2.47
+      },
+      {
+        "bin": "180+",
+        "lo": 180,
+        "hi": 300,
+        "events": 558,
+        "baseline_days": 12884,
+        "rate_per_10k": 433.1,
+        "relative_risk": 3.32
+      }
+    ]
+  },
+  "terrains": {
+    "above_road": {
+      "setting": "above_road",
+      "label": "Slope above road",
+      "n": 3104,
+      "weather_n": 1437,
+      "weather_share": 0.964,
+      "human_geo_share": 0.025,
+      "spontaneous_share": 0.008,
+      "rain72_p25": 23.5,
+      "rain72_median": 46.2,
+      "rain72_p75": 74.9,
+      "ant14_median": 84.7,
+      "sensitivity": 0.98,
+      "top_causes": [
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 767,
+          "share": 0.407
+        },
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 568,
+          "share": 0.301
+        },
+        {
+          "cause": "continuous_rain",
+          "label": "Continuous / prolonged rain",
+          "count": 289,
+          "share": 0.153
+        },
+        {
+          "cause": "snowfall_snowmelt",
+          "label": "Snowfall / snowmelt",
+          "count": 72,
+          "share": 0.038
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.6642,
+        "mudslide": 0.1737,
+        "rock_fall": 0.142,
+        "debris_flow": 0.0159,
+        "complex": 0.0036,
+        "riverbank_collapse": 0.0006
+      },
+      "size_probs": {
+        "small": 0.5088,
+        "medium": 0.4506,
+        "large_plus": 0.0406
+      },
+      "fatal_rate": 0.0403,
+      "large_rate": 0.0406,
+      "total_fatalities": 464,
+      "total_injuries": 404,
+      "summary": "Slope above road: 96% weather-driven (led by rainfall), median trigger 46 mm/72 h; reacts primarily with landslide (66%) and mudslide (17%), 4% fatal historically."
+    },
+    "natural_slope": {
+      "setting": "natural_slope",
+      "label": "Natural slope",
+      "n": 531,
+      "weather_n": 132,
+      "weather_share": 0.893,
+      "human_geo_share": 0.076,
+      "spontaneous_share": 0.024,
+      "rain72_p25": 21.9,
+      "rain72_median": 36.7,
+      "rain72_p75": 59.2,
+      "ant14_median": 107.0,
+      "sensitivity": 1.07,
+      "top_causes": [
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 133,
+          "share": 0.296
+        },
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 129,
+          "share": 0.287
+        },
+        {
+          "cause": "continuous_rain",
+          "label": "Continuous / prolonged rain",
+          "count": 88,
+          "share": 0.196
+        },
+        {
+          "cause": "snowfall_snowmelt",
+          "label": "Snowfall / snowmelt",
+          "count": 24,
+          "share": 0.053
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.686,
+        "mudslide": 0.1626,
+        "rock_fall": 0.1009,
+        "debris_flow": 0.0374,
+        "complex": 0.0112,
+        "riverbank_collapse": 0.0019
+      },
+      "size_probs": {
+        "small": 0.264,
+        "medium": 0.5299,
+        "large_plus": 0.2062
+      },
+      "fatal_rate": 0.3013,
+      "large_rate": 0.2062,
+      "total_fatalities": 4240,
+      "total_injuries": 299,
+      "summary": "Natural slope: 89% weather-driven (led by intense downpour), median trigger 37 mm/72 h; reacts primarily with landslide (69%) and mudslide (16%), 30% fatal historically."
+    },
+    "urban": {
+      "setting": "urban",
+      "label": "Urban / built-up",
+      "n": 264,
+      "weather_n": 83,
+      "weather_share": 0.912,
+      "human_geo_share": 0.067,
+      "spontaneous_share": 0.013,
+      "rain72_p25": 21.0,
+      "rain72_median": 39.8,
+      "rain72_p75": 68.3,
+      "ant14_median": 91.8,
+      "sensitivity": 1.04,
+      "top_causes": [
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 91,
+          "share": 0.382
+        },
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 75,
+          "share": 0.315
+        },
+        {
+          "cause": "continuous_rain",
+          "label": "Continuous / prolonged rain",
+          "count": 32,
+          "share": 0.134
+        },
+        {
+          "cause": "construction",
+          "label": "Construction / road cut",
+          "count": 9,
+          "share": 0.038
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.7407,
+        "mudslide": 0.1963,
+        "rock_fall": 0.0296,
+        "debris_flow": 0.0185,
+        "complex": 0.0037,
+        "riverbank_collapse": 0.0111
+      },
+      "size_probs": {
+        "small": 0.3596,
+        "medium": 0.5843,
+        "large_plus": 0.0562
+      },
+      "fatal_rate": 0.3447,
+      "large_rate": 0.0562,
+      "total_fatalities": 837,
+      "total_injuries": 336,
+      "summary": "Urban / built-up: 91% weather-driven (led by intense downpour), median trigger 40 mm/72 h; reacts primarily with landslide (74%) and mudslide (20%), 34% fatal historically."
+    },
+    "below_road": {
+      "setting": "below_road",
+      "label": "Slope below road",
+      "n": 199,
+      "weather_n": 62,
+      "weather_share": 0.964,
+      "human_geo_share": 0.03,
+      "spontaneous_share": 0.006,
+      "rain72_p25": 19.4,
+      "rain72_median": 39.4,
+      "rain72_p75": 65.5,
+      "ant14_median": 67.4,
+      "sensitivity": 1.04,
+      "top_causes": [
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 70,
+          "share": 0.417
+        },
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 47,
+          "share": 0.28
+        },
+        {
+          "cause": "continuous_rain",
+          "label": "Continuous / prolonged rain",
+          "count": 26,
+          "share": 0.155
+        },
+        {
+          "cause": "tropical_cyclone",
+          "label": "Tropical cyclone",
+          "count": 7,
+          "share": 0.042
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.8235,
+        "mudslide": 0.1373,
+        "rock_fall": 0.0049,
+        "debris_flow": 0.0098,
+        "complex": 0.0049,
+        "riverbank_collapse": 0.0196
+      },
+      "size_probs": {
+        "small": 0.4467,
+        "medium": 0.5025,
+        "large_plus": 0.0508
+      },
+      "fatal_rate": 0.0201,
+      "large_rate": 0.0508,
+      "total_fatalities": 15,
+      "total_injuries": 5,
+      "summary": "Slope below road: 96% weather-driven (led by rainfall), median trigger 39 mm/72 h; reacts primarily with landslide (82%) and mudslide (14%), 2% fatal historically."
+    },
+    "mine": {
+      "setting": "mine",
+      "label": "Mine / quarry",
+      "n": 157,
+      "weather_n": 34,
+      "weather_share": 0.518,
+      "human_geo_share": 0.475,
+      "spontaneous_share": 0.007,
+      "rain72_p25": 18.4,
+      "rain72_median": 34.9,
+      "rain72_p75": 56.1,
+      "ant14_median": 66.2,
+      "sensitivity": 1.08,
+      "top_causes": [
+        {
+          "cause": "mining",
+          "label": "Mining / excavation",
+          "count": 50,
+          "share": 0.355
+        },
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 35,
+          "share": 0.248
+        },
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 29,
+          "share": 0.206
+        },
+        {
+          "cause": "construction",
+          "label": "Construction / road cut",
+          "count": 13,
+          "share": 0.092
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.7197,
+        "mudslide": 0.1401,
+        "rock_fall": 0.0955,
+        "debris_flow": 0.0127,
+        "complex": 0.0255,
+        "riverbank_collapse": 0.0064
+      },
+      "size_probs": {
+        "small": 0.2642,
+        "medium": 0.6164,
+        "large_plus": 0.1195
+      },
+      "fatal_rate": 0.7389,
+      "large_rate": 0.1195,
+      "total_fatalities": 1122,
+      "total_injuries": 331,
+      "summary": "Mine / quarry: 52% weather-driven (led by mining / excavation), median trigger 35 mm/72 h; reacts primarily with landslide (72%) and mudslide (14%), 74% fatal historically."
+    },
+    "above_river": {
+      "setting": "above_river",
+      "label": "Riverbank / valley side",
+      "n": 149,
+      "weather_n": 30,
+      "weather_share": 0.855,
+      "human_geo_share": 0.085,
+      "spontaneous_share": 0.034,
+      "rain72_p25": 18.4,
+      "rain72_median": 41.1,
+      "rain72_p75": 65.9,
+      "ant14_median": 89.1,
+      "sensitivity": 1.02,
+      "top_causes": [
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 35,
+          "share": 0.299
+        },
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 29,
+          "share": 0.248
+        },
+        {
+          "cause": "continuous_rain",
+          "label": "Continuous / prolonged rain",
+          "count": 21,
+          "share": 0.179
+        },
+        {
+          "cause": "flooding",
+          "label": "Flooding / river undercut",
+          "count": 7,
+          "share": 0.06
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.5806,
+        "mudslide": 0.1032,
+        "rock_fall": 0.0774,
+        "debris_flow": 0.0452,
+        "complex": 0.0129,
+        "riverbank_collapse": 0.1806
+      },
+      "size_probs": {
+        "small": 0.3444,
+        "medium": 0.5099,
+        "large_plus": 0.1457
+      },
+      "fatal_rate": 0.1745,
+      "large_rate": 0.1457,
+      "total_fatalities": 672,
+      "total_injuries": 682,
+      "summary": "Riverbank / valley side: 85% weather-driven (led by intense downpour), median trigger 41 mm/72 h; reacts primarily with landslide (58%) and riverbank collapse (18%), 17% fatal historically."
+    },
+    "deforested_slope": {
+      "setting": "deforested_slope",
+      "label": "Deforested slope",
+      "n": 53,
+      "weather_n": 16,
+      "weather_share": 0.959,
+      "human_geo_share": 0.041,
+      "spontaneous_share": 0.0,
+      "rain72_p25": 22.8,
+      "rain72_median": 40.5,
+      "rain72_p75": 69.6,
+      "ant14_median": 74.4,
+      "sensitivity": 1.12,
+      "top_causes": [
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 19,
+          "share": 0.388
+        },
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 12,
+          "share": 0.245
+        },
+        {
+          "cause": "continuous_rain",
+          "label": "Continuous / prolonged rain",
+          "count": 10,
+          "share": 0.204
+        },
+        {
+          "cause": "monsoon",
+          "label": "Monsoon rainfall",
+          "count": 2,
+          "share": 0.041
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.661,
+        "mudslide": 0.2203,
+        "rock_fall": 0.0339,
+        "debris_flow": 0.0508,
+        "complex": 0.0169,
+        "riverbank_collapse": 0.0169
+      },
+      "size_probs": {
+        "small": 0.1964,
+        "medium": 0.625,
+        "large_plus": 0.1786
+      },
+      "fatal_rate": 0.434,
+      "large_rate": 0.1786,
+      "total_fatalities": 858,
+      "total_injuries": 109,
+      "summary": "Deforested slope: 96% weather-driven (led by intense downpour), median trigger 40 mm/72 h; reacts primarily with landslide (66%) and mudslide (22%), 43% fatal historically."
+    },
+    "retaining_wall": {
+      "setting": "retaining_wall",
+      "label": "Retaining wall / cut",
+      "n": 48,
+      "weather_n": 17,
+      "weather_share": 0.868,
+      "human_geo_share": 0.105,
+      "spontaneous_share": 0.026,
+      "rain72_p25": 19.7,
+      "rain72_median": 40.8,
+      "rain72_p75": 60.8,
+      "ant14_median": 65.9,
+      "sensitivity": 1.03,
+      "top_causes": [
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 18,
+          "share": 0.474
+        },
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 10,
+          "share": 0.263
+        },
+        {
+          "cause": "continuous_rain",
+          "label": "Continuous / prolonged rain",
+          "count": 2,
+          "share": 0.053
+        },
+        {
+          "cause": "flooding",
+          "label": "Flooding / river undercut",
+          "count": 1,
+          "share": 0.026
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.7222,
+        "mudslide": 0.1111,
+        "rock_fall": 0.0556,
+        "debris_flow": 0.037,
+        "complex": 0.0185,
+        "riverbank_collapse": 0.0556
+      },
+      "size_probs": {
+        "small": 0.6078,
+        "medium": 0.3529,
+        "large_plus": 0.0392
+      },
+      "fatal_rate": 0.1667,
+      "large_rate": 0.0392,
+      "total_fatalities": 37,
+      "total_injuries": 72,
+      "summary": "Retaining wall / cut: 87% weather-driven (led by intense downpour), median trigger 41 mm/72 h; reacts primarily with landslide (72%) and mudslide (11%), 17% fatal historically."
+    },
+    "bluff": {
+      "setting": "bluff",
+      "label": "Bluff / cliff",
+      "n": 48,
+      "weather_n": 17,
+      "weather_share": 0.933,
+      "human_geo_share": 0.0,
+      "spontaneous_share": 0.067,
+      "rain72_p25": 18.1,
+      "rain72_median": 35.4,
+      "rain72_p75": 58.2,
+      "ant14_median": 66.1,
+      "sensitivity": 1.08,
+      "top_causes": [
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 15,
+          "share": 0.5
+        },
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 10,
+          "share": 0.333
+        },
+        {
+          "cause": "tropical_cyclone",
+          "label": "Tropical cyclone",
+          "count": 2,
+          "share": 0.067
+        },
+        {
+          "cause": "no_apparent_trigger",
+          "label": "Spontaneous / creep fatigue",
+          "count": 2,
+          "share": 0.067
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.566,
+        "mudslide": 0.1509,
+        "rock_fall": 0.2264,
+        "debris_flow": 0.0189,
+        "complex": 0.0189,
+        "riverbank_collapse": 0.0189
+      },
+      "size_probs": {
+        "small": 0.4118,
+        "medium": 0.5686,
+        "large_plus": 0.0196
+      },
+      "fatal_rate": 0.0833,
+      "large_rate": 0.0196,
+      "total_fatalities": 16,
+      "total_injuries": 5,
+      "summary": "Bluff / cliff: 93% weather-driven (led by rainfall), median trigger 35 mm/72 h; reacts primarily with landslide (57%) and rock fall (23%), 8% fatal historically."
+    },
+    "burned_area": {
+      "setting": "burned_area",
+      "label": "Wildfire burn scar",
+      "n": 28,
+      "weather_n": 17,
+      "weather_share": 1.0,
+      "human_geo_share": 0.0,
+      "spontaneous_share": 0.0,
+      "rain72_p25": 20.4,
+      "rain72_median": 36.6,
+      "rain72_p75": 54.4,
+      "ant14_median": 51.2,
+      "sensitivity": 1.22,
+      "top_causes": [
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 20,
+          "share": 0.741
+        },
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 7,
+          "share": 0.259
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.1765,
+        "mudslide": 0.2353,
+        "rock_fall": 0.0294,
+        "debris_flow": 0.5,
+        "complex": 0.0294,
+        "riverbank_collapse": 0.0294
+      },
+      "size_probs": {
+        "small": 0.4194,
+        "medium": 0.4839,
+        "large_plus": 0.0968
+      },
+      "fatal_rate": 0.0714,
+      "large_rate": 0.0968,
+      "total_fatalities": 15,
+      "total_injuries": 0,
+      "summary": "Wildfire burn scar: 100% weather-driven (led by intense downpour), median trigger 37 mm/72 h; reacts primarily with debris flow (50%) and mudslide (24%), 7% fatal historically."
+    },
+    "engineered_slope": {
+      "setting": "engineered_slope",
+      "label": "Engineered slope",
+      "n": 22,
+      "weather_n": 5,
+      "weather_share": 0.5,
+      "human_geo_share": 0.5,
+      "spontaneous_share": 0.0,
+      "rain72_p25": 25.1,
+      "rain72_median": 45.9,
+      "rain72_p75": 71.9,
+      "ant14_median": 69.0,
+      "sensitivity": 0.99,
+      "top_causes": [
+        {
+          "cause": "construction",
+          "label": "Construction / road cut",
+          "count": 10,
+          "share": 0.455
+        },
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 5,
+          "share": 0.227
+        },
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 5,
+          "share": 0.227
+        },
+        {
+          "cause": "freeze_thaw",
+          "label": "Freeze-thaw cycle",
+          "count": 1,
+          "share": 0.045
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.5,
+        "mudslide": 0.2143,
+        "rock_fall": 0.1429,
+        "debris_flow": 0.0714,
+        "complex": 0.0357,
+        "riverbank_collapse": 0.0357
+      },
+      "size_probs": {
+        "small": 0.48,
+        "medium": 0.36,
+        "large_plus": 0.16
+      },
+      "fatal_rate": 0.5,
+      "large_rate": 0.16,
+      "total_fatalities": 39,
+      "total_injuries": 12,
+      "summary": "Engineered slope: 50% weather-driven (led by construction / road cut), median trigger 46 mm/72 h; reacts primarily with landslide (50%) and mudslide (21%), 50% fatal historically."
+    },
+    "above_coast": {
+      "setting": "above_coast",
+      "label": "Coastal cliff",
+      "n": 20,
+      "weather_n": 9,
+      "weather_share": 0.875,
+      "human_geo_share": 0.0,
+      "spontaneous_share": 0.125,
+      "rain72_p25": 22.4,
+      "rain72_median": 41.3,
+      "rain72_p75": 63.7,
+      "ant14_median": 63.4,
+      "sensitivity": 1.02,
+      "top_causes": [
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 7,
+          "share": 0.438
+        },
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 3,
+          "share": 0.188
+        },
+        {
+          "cause": "flooding",
+          "label": "Flooding / river undercut",
+          "count": 2,
+          "share": 0.125
+        },
+        {
+          "cause": "no_apparent_trigger",
+          "label": "Spontaneous / creep fatigue",
+          "count": 2,
+          "share": 0.125
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.6154,
+        "mudslide": 0.1538,
+        "rock_fall": 0.1154,
+        "debris_flow": 0.0385,
+        "complex": 0.0385,
+        "riverbank_collapse": 0.0385
+      },
+      "size_probs": {
+        "small": 0.5217,
+        "medium": 0.2174,
+        "large_plus": 0.2609
+      },
+      "fatal_rate": 0.1,
+      "large_rate": 0.2609,
+      "total_fatalities": 5,
+      "total_injuries": 10,
+      "summary": "Coastal cliff: 88% weather-driven (led by rainfall), median trigger 41 mm/72 h; reacts primarily with landslide (62%) and mudslide (15%), 10% fatal historically."
+    },
+    "default": {
+      "setting": "default",
+      "label": "All slopes (global baseline)",
+      "n": 11033,
+      "weather_n": 3901,
+      "weather_share": 0.962,
+      "human_geo_share": 0.031,
+      "spontaneous_share": 0.005,
+      "rain72_p25": 22.3,
+      "rain72_median": 43.2,
+      "rain72_p75": 71.5,
+      "ant14_median": 89.5,
+      "sensitivity": 1.01,
+      "top_causes": [
+        {
+          "cause": "downpour",
+          "label": "Intense downpour",
+          "count": 4680,
+          "share": 0.502
+        },
+        {
+          "cause": "rain",
+          "label": "Rainfall",
+          "count": 2592,
+          "share": 0.278
+        },
+        {
+          "cause": "continuous_rain",
+          "label": "Continuous / prolonged rain",
+          "count": 748,
+          "share": 0.08
+        },
+        {
+          "cause": "tropical_cyclone",
+          "label": "Tropical cyclone",
+          "count": 561,
+          "share": 0.06
+        }
+      ],
+      "category_probs": {
+        "landslide": 0.7055,
+        "mudslide": 0.191,
+        "rock_fall": 0.0611,
+        "debris_flow": 0.0177,
+        "complex": 0.0212,
+        "riverbank_collapse": 0.0035
+      },
+      "size_probs": {
+        "small": 0.272,
+        "medium": 0.6439,
+        "large_plus": 0.0841
+      },
+      "fatal_rate": 0.2213,
+      "large_rate": 0.0841,
+      "total_fatalities": 31061,
+      "total_injuries": 4029,
+      "summary": "All slopes (global baseline): 96% weather-driven (led by intense downpour), median trigger 43 mm/72 h; reacts primarily with landslide (71%) and mudslide (19%), 22% fatal historically."
+    }
+  },
+  "causes": {
+    "downpour": {
+      "cause": "downpour",
+      "label": "Intense downpour",
+      "group": "weather",
+      "n": 4680,
+      "weather_n": 1441,
+      "rain72_median": 39.7,
+      "rain72_p75": 63.2,
+      "ant14_median": 80.2,
+      "category_probs": {
+        "landslide": 0.6818,
+        "mudslide": 0.2412,
+        "rock_fall": 0.0259,
+        "debris_flow": 0.0227,
+        "complex": 0.0261,
+        "riverbank_collapse": 0.0024
+      },
+      "size_probs": {
+        "small": 0.2034,
+        "medium": 0.7064,
+        "large_plus": 0.0902
+      },
+      "fatal_rate": 0.2412,
+      "large_rate": 0.0902,
+      "total_fatalities": 17338
+    },
+    "rain": {
+      "cause": "rain",
+      "label": "Rainfall",
+      "group": "weather",
+      "n": 2592,
+      "weather_n": 873,
+      "rain72_median": 31.4,
+      "rain72_p75": 55.0,
+      "ant14_median": 81.1,
+      "category_probs": {
+        "landslide": 0.6717,
+        "mudslide": 0.2218,
+        "rock_fall": 0.0621,
+        "debris_flow": 0.0189,
+        "complex": 0.0228,
+        "riverbank_collapse": 0.0027
+      },
+      "size_probs": {
+        "small": 0.3577,
+        "medium": 0.5745,
+        "large_plus": 0.0678
+      },
+      "fatal_rate": 0.1979,
+      "large_rate": 0.0678,
+      "total_fatalities": 3683
+    },
+    "continuous_rain": {
+      "cause": "continuous_rain",
+      "label": "Continuous / prolonged rain",
+      "group": "weather",
+      "n": 748,
+      "weather_n": 301,
+      "rain72_median": 32.1,
+      "rain72_p75": 61.1,
+      "ant14_median": 115.7,
+      "category_probs": {
+        "landslide": 0.8194,
+        "mudslide": 0.1328,
+        "rock_fall": 0.0266,
+        "debris_flow": 0.0133,
+        "complex": 0.0053,
+        "riverbank_collapse": 0.0027
+      },
+      "size_probs": {
+        "small": 0.3469,
+        "medium": 0.5745,
+        "large_plus": 0.0786
+      },
+      "fatal_rate": 0.2286,
+      "large_rate": 0.0786,
+      "total_fatalities": 3572
+    },
+    "tropical_cyclone": {
+      "cause": "tropical_cyclone",
+      "label": "Tropical cyclone",
+      "group": "weather",
+      "n": 561,
+      "weather_n": 144,
+      "rain72_median": 167.7,
+      "rain72_p75": 275.2,
+      "ant14_median": 134.7,
+      "category_probs": {
+        "landslide": 0.7332,
+        "mudslide": 0.1625,
+        "rock_fall": 0.0265,
+        "debris_flow": 0.0159,
+        "complex": 0.0565,
+        "riverbank_collapse": 0.0053
+      },
+      "size_probs": {
+        "small": 0.0798,
+        "medium": 0.8121,
+        "large_plus": 0.1082
+      },
+      "fatal_rate": 0.3779,
+      "large_rate": 0.1082,
+      "total_fatalities": 2883
+    },
+    "monsoon": {
+      "cause": "monsoon",
+      "label": "Monsoon rainfall",
+      "group": "weather",
+      "n": 129,
+      "weather_n": 61,
+      "rain72_median": 48.5,
+      "rain72_p75": 95.8,
+      "ant14_median": 153.2,
+      "category_probs": {
+        "landslide": 0.7537,
+        "mudslide": 0.1418,
+        "rock_fall": 0.0672,
+        "debris_flow": 0.0149,
+        "complex": 0.0149,
+        "riverbank_collapse": 0.0075
+      },
+      "size_probs": {
+        "small": 0.1615,
+        "medium": 0.7231,
+        "large_plus": 0.1154
+      },
+      "fatal_rate": 0.4574,
+      "large_rate": 0.1154,
+      "total_fatalities": 726
+    },
+    "snowfall_snowmelt": {
+      "cause": "snowfall_snowmelt",
+      "label": "Snowfall / snowmelt",
+      "group": "weather",
+      "n": 135,
+      "weather_n": 42,
+      "rain72_median": 21.6,
+      "rain72_p75": 40.6,
+      "ant14_median": 49.8,
+      "category_probs": {
+        "landslide": 0.55,
+        "mudslide": 0.2286,
+        "rock_fall": 0.1429,
+        "debris_flow": 0.0571,
+        "complex": 0.0143,
+        "riverbank_collapse": 0.0071
+      },
+      "size_probs": {
+        "small": 0.3507,
+        "medium": 0.4776,
+        "large_plus": 0.1716
+      },
+      "fatal_rate": 0.1111,
+      "large_rate": 0.1716,
+      "total_fatalities": 492
+    },
+    "flooding": {
+      "cause": "flooding",
+      "label": "Flooding / river undercut",
+      "group": "weather",
+      "n": 75,
+      "weather_n": 24,
+      "rain72_median": 34.1,
+      "rain72_p75": 74.4,
+      "ant14_median": 67.8,
+      "category_probs": {
+        "landslide": 0.5556,
+        "mudslide": 0.2099,
+        "rock_fall": 0.1111,
+        "debris_flow": 0.0494,
+        "complex": 0.0123,
+        "riverbank_collapse": 0.0617
+      },
+      "size_probs": {
+        "small": 0.3151,
+        "medium": 0.5205,
+        "large_plus": 0.1644
+      },
+      "fatal_rate": 0.1333,
+      "large_rate": 0.1644,
+      "total_fatalities": 151
+    },
+    "freeze_thaw": {
+      "cause": "freeze_thaw",
+      "label": "Freeze-thaw cycle",
+      "group": "weather",
+      "n": 41,
+      "weather_n": 9,
+      "rain72_median": 3.4,
+      "rain72_p75": 11.0,
+      "ant14_median": 29.0,
+      "category_probs": {
+        "landslide": 0.3404,
+        "mudslide": 0.0638,
+        "rock_fall": 0.4255,
+        "debris_flow": 0.0638,
+        "complex": 0.0851,
+        "riverbank_collapse": 0.0213
+      },
+      "size_probs": {
+        "small": 0.5227,
+        "medium": 0.3636,
+        "large_plus": 0.1136
+      },
+      "fatal_rate": 0.0732,
+      "large_rate": 0.1136,
+      "total_fatalities": 26
+    },
+    "mining": {
+      "cause": "mining",
+      "label": "Mining / excavation",
+      "group": "human_geological",
+      "n": 93,
+      "weather_n": 16,
+      "rain72_median": 1.8,
+      "rain72_p75": 5.2,
+      "ant14_median": 15.2,
+      "category_probs": {
+        "landslide": 0.75,
+        "mudslide": 0.125,
+        "rock_fall": 0.0833,
+        "debris_flow": 0.0104,
+        "complex": 0.0208,
+        "riverbank_collapse": 0.0104
+      },
+      "size_probs": {
+        "small": 0.3053,
+        "medium": 0.6,
+        "large_plus": 0.0947
+      },
+      "fatal_rate": 0.7849,
+      "large_rate": 0.0947,
+      "total_fatalities": 382
+    },
+    "earthquake": {
+      "cause": "earthquake",
+      "label": "Earthquake shaking",
+      "group": "human_geological",
+      "n": 89,
+      "weather_n": 10,
+      "rain72_median": 10.3,
+      "rain72_p75": 17.6,
+      "ant14_median": 28.2,
+      "category_probs": {
+        "landslide": 0.6316,
+        "mudslide": 0.0421,
+        "rock_fall": 0.2737,
+        "debris_flow": 0.0211,
+        "complex": 0.0105,
+        "riverbank_collapse": 0.0211
+      },
+      "size_probs": {
+        "small": 0.3258,
+        "medium": 0.5281,
+        "large_plus": 0.1461
+      },
+      "fatal_rate": 0.3034,
+      "large_rate": 0.1461,
+      "total_fatalities": 455
+    },
+    "construction": {
+      "cause": "construction",
+      "label": "Construction / road cut",
+      "group": "human_geological",
+      "n": 82,
+      "weather_n": 16,
+      "rain72_median": 11.2,
+      "rain72_p75": 19.2,
+      "ant14_median": 58.5,
+      "category_probs": {
+        "landslide": 0.6364,
+        "mudslide": 0.1591,
+        "rock_fall": 0.1136,
+        "debris_flow": 0.0114,
+        "complex": 0.0568,
+        "riverbank_collapse": 0.0227
+      },
+      "size_probs": {
+        "small": 0.4167,
+        "medium": 0.5476,
+        "large_plus": 0.0357
+      },
+      "fatal_rate": 0.5976,
+      "large_rate": 0.0357,
+      "total_fatalities": 142
+    },
+    "dam_embankment_collapse": {
+      "cause": "dam_embankment_collapse",
+      "label": "Dam / embankment failure",
+      "group": "human_geological",
+      "n": 12,
+      "weather_n": 0,
+      "rain72_median": 0.0,
+      "rain72_p75": 0.0,
+      "ant14_median": 0.0,
+      "category_probs": {
+        "landslide": 0.2222,
+        "mudslide": 0.3333,
+        "rock_fall": 0.0556,
+        "debris_flow": 0.1667,
+        "complex": 0.1111,
+        "riverbank_collapse": 0.1111
+      },
+      "size_probs": {
+        "small": 0.2667,
+        "medium": 0.4,
+        "large_plus": 0.3333
+      },
+      "fatal_rate": 0.4167,
+      "large_rate": 0.3333,
+      "total_fatalities": 310
+    },
+    "leaking_pipe": {
+      "cause": "leaking_pipe",
+      "label": "Leaking pipe / utility water",
+      "group": "human_geological",
+      "n": 10,
+      "weather_n": 4,
+      "rain72_median": 6.5,
+      "rain72_p75": 17.5,
+      "ant14_median": 28.3,
+      "category_probs": {
+        "landslide": 0.3125,
+        "mudslide": 0.4375,
+        "rock_fall": 0.0625,
+        "debris_flow": 0.0625,
+        "complex": 0.0625,
+        "riverbank_collapse": 0.0625
+      },
+      "size_probs": {
+        "small": 0.8462,
+        "medium": 0.0769,
+        "large_plus": 0.0769
+      },
+      "fatal_rate": 0.0,
+      "large_rate": 0.0769,
+      "total_fatalities": 0
+    },
+    "no_apparent_trigger": {
+      "cause": "no_apparent_trigger",
+      "label": "Spontaneous / creep fatigue",
+      "group": "spontaneous",
+      "n": 44,
+      "weather_n": 18,
+      "rain72_median": 0.6,
+      "rain72_p75": 1.2,
+      "ant14_median": 21.9,
+      "category_probs": {
+        "landslide": 0.42,
+        "mudslide": 0.04,
+        "rock_fall": 0.46,
+        "debris_flow": 0.02,
+        "complex": 0.04,
+        "riverbank_collapse": 0.02
+      },
+      "size_probs": {
+        "small": 0.5106,
+        "medium": 0.3404,
+        "large_plus": 0.1489
+      },
+      "fatal_rate": 0.1591,
+      "large_rate": 0.1489,
+      "total_fatalities": 10
+    }
+  },
+  "extra_causes": {
+    "earthquake": {
+      "label": "Earthquake shaking",
+      "trigger": "earthquake",
+      "hazard_boost": 0.28,
+      "affinities": {
+        "natural_slope": 1.25,
+        "bluff": 1.3,
+        "above_road": 1.15,
+        "urban": 1.1
+      },
+      "note": "Seismic ground acceleration weakens steep slopes and rock faces even in dry weather."
+    },
+    "construction": {
+      "label": "Construction / slope cut",
+      "trigger": "construction",
+      "hazard_boost": 0.18,
+      "affinities": {
+        "engineered_slope": 1.4,
+        "retaining_wall": 1.3,
+        "above_road": 1.25,
+        "urban": 1.2
+      },
+      "note": "Undercutting toe support or loading a crest triggers slides independently of rainfall."
+    },
+    "mining": {
+      "label": "Mining / excavation",
+      "trigger": "mining",
+      "hazard_boost": 0.22,
+      "affinities": {
+        "mine": 1.45,
+        "engineered_slope": 1.2,
+        "natural_slope": 1.05
+      },
+      "note": "Open-pit benches and spoil heaps have the highest historical fatality rate in the catalog."
+    },
+    "wildfire_burn": {
+      "label": "Wildfire burn scar",
+      "trigger": "downpour",
+      "hazard_boost": 0.2,
+      "affinities": {
+        "burned_area": 1.35,
+        "natural_slope": 1.25,
+        "deforested_slope": 1.2,
+        "above_road": 1.15
+      },
+      "note": "Burned hydrophobic soil loses root cohesion and shifts rain response toward flash debris flows."
+    },
+    "leaking_pipe": {
+      "label": "Leaking pipe / drainage failure",
+      "trigger": "leaking_pipe",
+      "hazard_boost": 0.14,
+      "affinities": {
+        "urban": 1.35,
+        "retaining_wall": 1.35,
+        "below_road": 1.25,
+        "above_road": 1.15
+      },
+      "note": "Localised pore-water buildup saturates fill slopes and retaining walls during dry periods."
+    }
+  },
+  "labels": {
+    "settings": {
+      "above_road": "Slope above road",
+      "natural_slope": "Natural slope",
+      "urban": "Urban / built-up",
+      "below_road": "Slope below road",
+      "mine": "Mine / quarry",
+      "above_river": "Riverbank / valley side",
+      "deforested_slope": "Deforested slope",
+      "retaining_wall": "Retaining wall / cut",
+      "bluff": "Bluff / cliff",
+      "burned_area": "Wildfire burn scar",
+      "engineered_slope": "Engineered slope",
+      "above_coast": "Coastal cliff",
+      "other": "Other terrain",
+      "unknown": "Unspecified slope"
+    },
+    "triggers": {
+      "downpour": "Intense downpour",
+      "rain": "Rainfall",
+      "continuous_rain": "Continuous / prolonged rain",
+      "tropical_cyclone": "Tropical cyclone",
+      "monsoon": "Monsoon rainfall",
+      "snowfall_snowmelt": "Snowfall / snowmelt",
+      "flooding": "Flooding / river undercut",
+      "freeze_thaw": "Freeze-thaw cycle",
+      "mining": "Mining / excavation",
+      "earthquake": "Earthquake shaking",
+      "construction": "Construction / road cut",
+      "dam_embankment_collapse": "Dam / embankment failure",
+      "leaking_pipe": "Leaking pipe / utility water",
+      "no_apparent_trigger": "Spontaneous / creep fatigue",
+      "volcano": "Volcanic activity",
+      "vibration": "Ground vibration",
+      "other": "Other cause",
+      "unknown": "Unspecified cause"
+    },
+    "categories": {
+      "landslide": "Landslide",
+      "mudslide": "Mudslide",
+      "rock_fall": "Rock fall",
+      "debris_flow": "Debris flow",
+      "complex": "Complex slide",
+      "riverbank_collapse": "Riverbank collapse",
+      "snow_avalanche": "Snow avalanche",
+      "translational_slide": "Translational slide",
+      "earth_flow": "Earth flow",
+      "lahar": "Lahar",
+      "creep": "Slope creep",
+      "topple": "Rock topple",
+      "other": "Other movement",
+      "unknown": "Unspecified"
+    },
+    "sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large_plus": "Large / Very large"
+    }
+  },
+  "seasonality": {
+    "north": [
+      795,
+      695,
+      871,
+      613,
+      718,
+      934,
+      1233,
+      1115,
+      833,
+      674,
+      558,
+      835
+    ],
+    "south": [
+      173,
+      110,
+      116,
+      230,
+      78,
+      54,
+      61,
+      34,
+      54,
+      62,
+      85,
+      102
+    ]
+  },
+  "seasonal_envelope": {
+    "p50_mm": 44.0,
+    "p75_mm": 71.8,
+    "p90_mm": 117.7,
+    "wet_ant14_mm": 133.0,
+    "note": "Empirical 72 h rainfall quantiles from 3,901 NASA GLC x NASA POWER events used as offline storm stress tests when live forecasts expire."
+  }
+}

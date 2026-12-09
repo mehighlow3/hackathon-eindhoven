@@ -1,4 +1,0 @@
-inspection_id,asset_id,date,cracks_observed,drainage_blocked,note
-INS-0412,H2,2026-11-20,true,false,Tension cracks 15 m upslope of the road edge
-INS-0388,S3,2026-10-02,false,true,Culvert under the road half blocked by debris
-INS-0371,B1,2026-09-15,false,false,No defects

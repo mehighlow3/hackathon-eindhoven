@@ -1,0 +1,230 @@
+# Case 1 of the pitch: Brienz/Brinzauls (Graubünden, Switzerland), "improve on their case".
+# A monitored slope: measured movement (movement.py) sets the hazard where rain cannot.
+# Level 1 is a window of the Europe grid with ERA5 rain on the same dates.
+# Built to build/site/brienz/.
+
+[region]
+name = "Central Alps (window of the Europe grid)"
+label = "Alps screening"
+short = "Central Alps"
+bbox = [45.5, 7.0, 48.0, 12.0]
+grid_step_deg = 0.5
+pilot_cell = "E009.5N46.5"
+
+[pilot]
+name = "Brienz/Brinzauls, Albula valley"
+short = "Brienz/Brinzauls"
+bbox = [46.645, 9.56, 46.69, 9.63]
+
+[case]
+id = "brienz"
+name = "Brienz/Brinzauls"
+short = "Brienz"
+country = "Switzerland"
+tagline = "Improve on a monitored case"
+base_scenario = "nov2026"
+default_scenario = "jun2023"
+storm = { lat = 46.67, lon = 9.6, peak = 150, radius = 150 }
+budget_steps = [0, 500_000, 1_000_000, 5_000_000, 12_000_000, 25_000_000, 45_000_000, 60_000_000, 80_000_000, 120_000_000]
+unit = 500_000
+default_budget = 45_000_000
+budget_note = "Costs are the canton's own figures in CHF, at 0.9278 CHF per EUR (ECB, 8 Dec 2026), rounded to EUR 0.5 M."
+
+[case.brief]
+title = "Brienz/Brinzauls: improve on a monitored case"
+lead = "A village of about 85 people that rides on a slide, below a rock slope that broke up in June 2023 and again in November 2025. Radar, 14 GNSS stations, a total station and cameras watch it; it was evacuated twice. The readings exist. What was missing is a level for each road, railway segment and building, with the reason and the source behind it."
+facts = [
+  "The Insel compartment (about 2 million m³) went from 0.25 to 4 m/day in the 18 days before it collapsed on 15 Jun 2023. The debris stopped about 35 m from the school.",
+  "The village slide reached 2.5 m/yr in autumn 2024. A drainage tunnel (CHF 39.8 M) brought it under 5 cm/yr by Nov 2026.",
+  "Evacuated from 12 May to 3 Jul 2023, and from 17 Nov 2024 to 26 Jan 2026 (62 weeks).",
+  "The 72-hour rain was 3 to 20 mm on every date here. The water that drives the slide builds up over seasons, so a rain trigger alone would have stayed green.",
+]
+adds = [
+  ["Movement as a second hazard", "the published velocities set the hazard where rain cannot: the velocity class plus the trend of the last 60 days"],
+  ["A level per asset", "the Albula railway, the cantonal roads, the village road and buildings each get the level of the compartment that can reach them"],
+  ["The trend as an early sign", "four days before the collapse, the power-law fit already reads 'failure very probable'"],
+  ["One budget scale", "the exploration tunnel, the drainage tunnel, resettlement and stop signals compared in EUR from the canton's figures"],
+]
+caution = "The readings are the values the canton, the municipality and the press published, not the raw monitoring feed; some dates are approximate (each reading says so). Which zones a compartment reaches comes from the cantonal hazard map's red zones, not from a runout model."
+sources = [
+  ["Loew et al., AGU Landslide Blog, 21 Jun 2023", "https://blogs.agu.org/landslideblog/wp-json/wp/v2/posts/44011"],
+  ["Manconi et al. 2024, NHESS 24:3833", "https://nhess.copernicus.org/articles/24/3833/2024/"],
+  ["Municipal bulletin 139, 13 Nov 2026", "https://www.albula-alvra.ch/_doc/7348000"],
+  ["Canton Graubünden, 16 Sep 2025", "https://www.gr.ch/DE/Medien/Mitteilungen/MMStaka/2025/Seiten/2025091601.aspx"],
+  ["Geopraevent monitoring system", "https://www.geopraevent.ch/project/monitoring-system-in-brienz-brinzauls-switzerland/?lang=en"],
+]
+
+[[case.scenario]]
+id = "may2023"
+label = "Phase orange, 9 May 2023"
+short = "9 May 2023"
+sub = "Insel over 10 cm/day"
+icon = "alert"
+date = "2023-05-09"
+desc = "The Insel compartment moves over 10 cm a day; the rain is only 10 mm in 72 hours."
+declared = "The municipal command staff declared phase orange on 9 May. About 85 residents had to leave by 12 May."
+
+[[case.scenario]]
+id = "jun2023"
+label = "Four days before the collapse, 11 Jun 2023"
+short = "11 Jun 2023"
+sub = "Insel at 1 m/day"
+icon = "move"
+date = "2023-06-11"
+desc = "The Insel has doubled its speed three times in a month: 0.25, 0.5, then 1 m a day."
+declared = "The village had been empty since 12 May. The Insel collapsed on 15 Jun at about 23:36 (about 1.2 million m³); the debris stopped about 35 m from the school. Residents returned on 3 Jul."
+
+[[case.scenario]]
+id = "nov2024"
+label = "Second evacuation, 12 Nov 2024"
+short = "12 Nov 2024"
+sub = "debris field 20-35 cm/day"
+icon = "slide"
+date = "2024-11-12"
+desc = "The debris field moves 20 to 35 cm a day and the village slide 2.5 m a year, after a wet autumn."
+declared = "On 12 Nov the canton ordered the second evacuation, by Sunday 17 Nov at 13:00, with CHF 500,000 in emergency aid."
+
+[[case.scenario]]
+id = "nov2025"
+label = "Plateau Ost breaks up, 26 Nov 2025"
+short = "26 Nov 2025"
+sub = "up to 5 m/hour"
+icon = "alert"
+date = "2025-11-26"
+desc = "Plateau Ost accelerates from 17 m a day to 5 m an hour and breaks up onto the debris field."
+declared = "The village was still empty. The debris stopped about 400 m above it, and geologists ruled out a larger collapse."
+
+[[case.scenario]]
+id = "nov2026"
+label = "After the drainage, 13 Nov 2026"
+short = "13 Nov 2026"
+sub = "village under 5 cm/yr"
+icon = "drop"
+date = "2026-11-13"
+desc = "The drainage tunnel has slowed the village slide fiftyfold; the rock slope moves a few decimetres a year."
+declared = "Inhabited again since 26 Jan 2026. The hazard commission keeps the red zone for at least 10 more years; the Vazerol-Brienz road reopened for permit holders."
+
+[[case.scenario]]
+id = "live_forecast"
+label = "Live 72 h forecast"
+short = "Live 72 h"
+sub = "Open-Meteo next 3 days"
+icon = "rain"
+desc = "Real Open-Meteo rainfall, snowmelt and freeze-thaw forecast for the next 72 hours combined with observed 14-day wetness."
+
+# ---- Level 1: a window of the Alps grid (real DEM + NASA GLC) ----------------
+
+[europe_cells]
+status = "real"
+path = "data/cases/brienz/region_cells.csv"
+dataset = "Central Alps 0.5° grid: topographic relief from Open-Meteo Copernicus DEM + NASA GLC events (pilot cell takes Brienz hazard-map mean)"
+publisher = "Open-Meteo DEM & NASA Global Landslide Catalog"
+date = "2026-12-09"
+licence = "CC BY 4.0 / Public domain (NASA)"
+
+[europe_rain]
+status = "real"
+path = "data/cases/brienz/region_rain.csv"
+dataset = "ERA5 72 h rain and dry days on the historical case dates + live Open-Meteo 72 h forecast"
+publisher = "Copernicus ERA5 & Open-Meteo Forecast API"
+date = "2026-12-09"
+licence = "CC BY 4.0"
+
+[pattern]
+status = "real"
+path = "data/predictive_pattern.json"
+dataset = "Inferred terrain-weather-cause-consequence predictive model (NASA GLC × NASA POWER 2007–2017)"
+publisher = "Team 1 empirical inference pipeline"
+date = "2026-12-09"
+licence = "CC BY 4.0"
+
+[forecast_daily]
+status = "real"
+path = "data/cases/brienz/forecast_daily.json"
+dataset = "7-day daily Open-Meteo forecast trajectories for the Central Alps & Brienz"
+publisher = "Open-Meteo Forecast API"
+date = "2026-12-09"
+licence = "CC BY 4.0"
+
+# ---- Level 2: Brienz/Brinzauls -----------------------------------------------
+
+[zones]
+status = "real"
+path = "data/cases/brienz/zones.csv"
+dataset = "360 zones of about 270 m: slope class from the terrain, raised by the cantonal hazard map (red = class 5); with the compartments that can reach each zone"
+publisher = "Team 1, from AWS Terrain Tiles and the Graubünden hazard maps (geodienste.ch)"
+date = "2026-12-09"
+licence = "Terrain Tiles: open sources, see tilezen/joerd attribution; hazard maps: geodienste.ch terms of use"
+real_candidate = "swissALTI3D at 2 m and the hazard map polygons themselves"
+
+[scenarios]
+status = "real"
+path = "data/cases/brienz/scenarios.csv"
+dataset = "ERA5 72 h rain and dry days at the village on the case dates (one value for all zones)"
+publisher = "Copernicus ERA5 via the Open-Meteo archive API"
+date = "2026-12-09"
+licence = "CC BY 4.0"
+real_candidate = "MeteoSwiss station rain and the canton's own weather stations on the slope"
+
+[assets]
+status = "real"
+path = "data/cases/brienz/assets.csv"
+dataset = "Roads, bridges, the Albula railway, villages and key buildings (49), with their geometry"
+publisher = "OpenStreetMap contributors (via overpass.osm.ch)"
+date = "2026-12-09"
+licence = "ODbL"
+real_candidate = "The canton's road and building register"
+
+[boreholes]
+status = "real"
+path = "data/cases/brienz/boreholes.csv"
+dataset = "Boreholes (none loaded: the 12 deep boreholes of 2018-21 are not public)"
+publisher = "Team 1"
+date = "2026-12-09"
+licence = "CC0"
+real_candidate = "The canton's borehole logs, through the data space"
+
+[landslides]
+status = "real"
+path = "data/cases/brienz/landslides.csv"
+dataset = "StorMe natural-event cadastre: 95 falls and slides in the box since 1923"
+publisher = "Canton Graubünden (StorMe) via geodienste.ch"
+date = "2026-12-09"
+licence = "geodienste.ch terms of use"
+real_candidate = "The 2023 and 2025 events once the cadastre records them"
+
+[inspections]
+status = "real"
+path = "data/cases/brienz/inspections.csv"
+dataset = "Road inspections (none public)"
+publisher = "Team 1"
+date = "2026-12-09"
+licence = "Restricted: would be shared under policy policy-inspections-safety"
+real_candidate = "The canton's road inspections, through the data space"
+
+[measures]
+status = "real"
+path = "data/cases/brienz/measures.csv"
+dataset = "Measures taken or proposed at Brienz, with the canton's costs (the stop signals are a placeholder)"
+publisher = "Team 1, from Canton Graubünden releases"
+date = "2026-12-09"
+licence = "CC BY 4.0"
+real_candidate = "The canton's project accounts"
+
+[compartments]
+status = "real"
+path = "data/cases/brienz/compartments.csv"
+dataset = "Moving parts of the slope: Insel, Plateau Ost, the debris field and the village slide"
+publisher = "Team 1, from the municipal bulletins and Loew et al. 2023"
+date = "2026-12-09"
+licence = "CC BY 4.0"
+real_candidate = "The monitoring operator's compartment outlines"
+
+[movement]
+status = "real"
+path = "data/cases/brienz/movement.csv"
+dataset = "24 published velocity readings, 2021-2026, each with its source"
+publisher = "Team 1, from the canton, the municipality, Manconi et al. 2024 and the press"
+date = "2026-12-09"
+licence = "CC BY 4.0 (our compilation; values belong to their sources)"
+real_candidate = "The live GNSS, radar and total-station feed, through the monitoring operator's connector"

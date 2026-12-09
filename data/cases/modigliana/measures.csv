@@ -1,0 +1,8 @@
+measure_id,name,applies_to,cost_eur,hazard_reduction,category,cost_source
+MM1,"Emergency works: clear, drain, provisional protection",any,60000,0.15,drainage,"Town average per emergency intervention, 2023-24 (Il Resto del Carlino)"
+MM2,"Road landslide repair, mid-size: walls and drainage",road_segment bridge,1000000,0.45,structural,"Low end of the EUR 1-3 M road repairs after May 2023 (Il Resto del Carlino)"
+MM3,Road repair: concrete wall on bored piles,road_segment,3000000,0.6,structural,"SP21 at Trebbio, about EUR 3 M over 9 months (Il Resto del Carlino, Sep 2025)"
+MM4,Large slope stabilisation,settlement building,5500000,0.6,structural,"Town average for large stabilisations, 2023-24"
+MM5,Slope sensors and early-warning link,any,40000,0.08,monitoring,Placeholder (example catalogue)
+MM6,Surface drainage and bioengineering on the slope,any,100000,0.15,nature_based,Placeholder (example catalogue)
+MM7,Excavate or blast the unstable slope,any,60000,0.3,excavation,Placeholder: shown only to test guardrail G4

@@ -1,0 +1,481 @@
+scenario_id,label,zone_id,rain_72h_mm,dry_days,antecedent_14d_mm,freeze_thaw_3d,snowmelt
+live_forecast,Live 72 h forecast (2026-12-09),OR-00-00,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-00-00,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-00-00,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-01-00,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-01-00,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-01-00,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-02-00,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-02-00,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-02-00,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-03-00,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-03-00,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-03-00,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-04-00,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-04-00,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-04-00,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-05-00,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-05-00,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-05-00,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-06-00,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-06-00,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-06-00,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-07-00,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-07-00,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-07-00,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-08-00,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-08-00,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-08-00,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-09-00,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-09-00,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-09-00,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-10-00,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-10-00,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-10-00,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-11-00,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-11-00,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-11-00,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-12-00,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-12-00,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-12-00,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-13-00,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-13-00,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-13-00,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-14-00,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-14-00,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-14-00,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-15-00,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-15-00,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-15-00,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-00-01,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-00-01,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-00-01,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-01-01,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-01-01,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-01-01,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-02-01,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-02-01,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-02-01,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-03-01,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-03-01,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-03-01,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-04-01,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-04-01,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-04-01,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-05-01,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-05-01,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-05-01,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-06-01,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-06-01,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-06-01,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-07-01,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-07-01,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-07-01,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-08-01,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-08-01,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-08-01,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-09-01,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-09-01,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-09-01,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-10-01,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-10-01,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-10-01,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-11-01,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-11-01,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-11-01,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-12-01,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-12-01,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-12-01,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-13-01,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-13-01,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-13-01,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-14-01,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-14-01,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-14-01,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-15-01,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-15-01,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-15-01,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-00-02,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-00-02,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-00-02,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-01-02,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-01-02,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-01-02,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-02-02,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-02-02,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-02-02,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-03-02,82.5,0,160.7,0,1
+peak_7d,7-day forecast peak,OR-03-02,82.5,0,160.7,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-03-02,147.0,0,109.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-04-02,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-04-02,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-04-02,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-05-02,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-05-02,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-05-02,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-06-02,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-06-02,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-06-02,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-07-02,21.2,4,63.7,0,0
+peak_7d,7-day forecast peak,OR-07-02,33.3,1,59.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-07-02,125.9,0,103.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-08-02,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-08-02,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-08-02,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-09-02,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-09-02,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-09-02,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-10-02,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-10-02,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-10-02,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-11-02,29.2,0,91.6,0,0
+peak_7d,7-day forecast peak,OR-11-02,31.0,1,91.2,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-11-02,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-12-02,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-12-02,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-12-02,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-13-02,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-13-02,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-13-02,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-14-02,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-14-02,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-14-02,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-15-02,45.1,0,116.9,1,0
+peak_7d,7-day forecast peak,OR-15-02,47.5,0,120.7,2,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-15-02,131.3,0,92.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-00-03,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-00-03,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-00-03,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-01-03,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-01-03,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-01-03,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-02-03,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-02-03,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-02-03,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-03-03,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-03-03,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-03-03,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-04-03,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-04-03,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-04-03,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-05-03,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-05-03,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-05-03,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-06-03,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-06-03,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-06-03,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-07-03,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-07-03,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-07-03,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-08-03,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-08-03,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-08-03,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-09-03,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-09-03,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-09-03,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-10-03,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-10-03,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-10-03,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-11-03,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-11-03,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-11-03,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-12-03,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-12-03,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-12-03,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-13-03,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-13-03,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-13-03,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-14-03,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-14-03,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-14-03,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-15-03,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-15-03,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-15-03,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-00-04,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-00-04,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-00-04,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-01-04,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-01-04,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-01-04,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-02-04,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-02-04,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-02-04,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-03-04,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-03-04,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-03-04,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-04-04,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-04-04,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-04-04,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-05-04,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-05-04,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-05-04,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-06-04,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-06-04,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-06-04,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-07-04,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-07-04,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-07-04,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-08-04,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-08-04,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-08-04,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-09-04,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-09-04,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-09-04,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-10-04,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-10-04,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-10-04,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-11-04,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-11-04,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-11-04,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-12-04,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-12-04,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-12-04,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-13-04,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-13-04,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-13-04,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-14-04,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-14-04,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-14-04,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-15-04,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-15-04,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-15-04,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-00-05,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-00-05,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-00-05,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-01-05,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-01-05,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-01-05,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-02-05,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-02-05,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-02-05,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-03-05,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-03-05,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-03-05,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-04-05,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-04-05,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-04-05,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-05-05,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-05-05,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-05-05,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-06-05,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-06-05,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-06-05,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-07-05,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-07-05,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-07-05,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-08-05,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-08-05,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-08-05,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-09-05,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-09-05,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-09-05,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-10-05,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-10-05,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-10-05,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-11-05,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-11-05,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-11-05,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-12-05,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-12-05,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-12-05,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-13-05,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-13-05,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-13-05,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-14-05,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-14-05,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-14-05,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-15-05,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-15-05,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-15-05,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-00-06,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-00-06,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-00-06,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-01-06,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-01-06,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-01-06,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-02-06,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-02-06,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-02-06,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-03-06,97.8,0,138.6,0,0
+peak_7d,7-day forecast peak,OR-03-06,115.0,3,104.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-03-06,195.6,0,115.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-04-06,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-04-06,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-04-06,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-05-06,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-05-06,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-05-06,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-06-06,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-06-06,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-06-06,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-07-06,39.6,0,122.5,0,0
+peak_7d,7-day forecast peak,OR-07-06,39.6,0,122.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-07-06,163.0,0,93.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-08-06,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-08-06,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-08-06,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-09-06,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-09-06,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-09-06,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-10-06,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-10-06,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-10-06,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-11-06,27.8,0,92.7,0,0
+peak_7d,7-day forecast peak,OR-11-06,27.8,0,92.7,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-11-06,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-12-06,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-12-06,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-12-06,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-13-06,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-13-06,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-13-06,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-14-06,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-14-06,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-14-06,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-15-06,23.1,0,112.1,0,0
+peak_7d,7-day forecast peak,OR-15-06,34.7,0,90.5,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-15-06,136.2,0,96.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-00-07,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-00-07,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-00-07,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-01-07,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-01-07,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-01-07,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-02-07,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-02-07,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-02-07,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-03-07,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-03-07,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-03-07,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-04-07,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-04-07,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-04-07,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-05-07,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-05-07,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-05-07,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-06-07,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-06-07,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-06-07,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-07-07,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-07-07,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-07-07,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-08-07,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-08-07,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-08-07,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-09-07,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-09-07,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-09-07,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-10-07,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-10-07,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-10-07,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-11-07,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-11-07,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-11-07,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-12-07,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-12-07,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-12-07,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-13-07,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-13-07,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-13-07,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-14-07,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-14-07,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-14-07,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-15-07,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-15-07,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-15-07,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-00-08,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-00-08,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-00-08,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-01-08,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-01-08,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-01-08,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-02-08,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-02-08,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-02-08,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-03-08,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-03-08,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-03-08,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-04-08,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-04-08,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-04-08,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-05-08,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-05-08,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-05-08,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-06-08,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-06-08,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-06-08,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-07-08,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-07-08,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-07-08,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-08-08,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-08-08,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-08-08,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-09-08,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-09-08,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-09-08,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-10-08,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-10-08,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-10-08,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-11-08,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-11-08,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-11-08,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-12-08,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-12-08,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-12-08,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-13-08,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-13-08,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-13-08,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-14-08,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-14-08,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-14-08,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-15-08,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-15-08,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-15-08,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-00-09,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-00-09,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-00-09,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-01-09,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-01-09,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-01-09,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-02-09,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-02-09,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-02-09,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-03-09,63.5,0,207.8,0,0
+peak_7d,7-day forecast peak,OR-03-09,109.0,4,144.8,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-03-09,193.0,0,102.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-04-09,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-04-09,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-04-09,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-05-09,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-05-09,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-05-09,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-06-09,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-06-09,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-06-09,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-07-09,30.1,0,84.2,0,0
+peak_7d,7-day forecast peak,OR-07-09,35.3,0,70.6,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-07-09,175.3,0,85.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),OR-08-09,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-08-09,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-08-09,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-09-09,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-09-09,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-09-09,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-10-09,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-10-09,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-10-09,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-11-09,24.5,0,88.8,0,0
+peak_7d,7-day forecast peak,OR-11-09,31.5,0,74.1,0,0
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-11-09,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-12-09,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-12-09,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-12-09,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-13-09,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-13-09,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-13-09,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-14-09,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-14-09,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-14-09,182.8,0,86.1,0,1
+live_forecast,Live 72 h forecast (2026-12-09),OR-15-09,72.9,0,238.9,1,1
+peak_7d,7-day forecast peak,OR-15-09,104.2,4,183.6,0,1
+historical_peak,Dec 2015 atmospheric river (39 catalog slides),OR-15-09,182.8,0,86.1,0,1

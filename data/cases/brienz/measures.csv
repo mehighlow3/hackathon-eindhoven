@@ -1,0 +1,6 @@
+measure_id,name,applies_to,cost_eur,hazard_reduction,category,cost_source
+BM1,Exploration tunnel with drainage boreholes,settlement,11500000,0.3,drainage,"CHF 10.6 M, 2021-22 (Südostschweiz; technical report)"
+BM2,Drainage tunnel under the village slide,settlement,43000000,0.6,drainage,"CHF 39.8 M, approved Aug 2023 (Canton Graubünden)"
+BM3,"Preventive partial resettlement (moves the people, not the slope)",settlement,60000000,0.9,resettlement,"CHF 55.6 M total, Sep 2025 (Canton Graubünden)"
+BM4,Radar-triggered stop signals for trains and cars,railway_segment road_segment bridge,500000,0.2,monitoring,Placeholder: cost not published (in use since end 2024 / Jul 2025)
+BM5,Blast the unstable rock compartment,any,1000000,0.4,excavation,Placeholder: shown only to test guardrail G4

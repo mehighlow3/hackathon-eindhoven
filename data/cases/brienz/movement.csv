@@ -1,0 +1,25 @@
+compartment_id,date,velocity_m_per_day,reported,source,url,note
+INSEL,2023-05-05,0.1,over 10 cm/day,Loew et al. 2023,https://blogs.agu.org/landslideblog/wp-json/wp/v2/posts/44011,From early May 2023 (day approximate); total station
+INSEL,2023-05-28,0.25,0.25 m/day,Manconi et al. 2024,https://nhess.copernicus.org/articles/24/3833/2024/,Satellite and ground-based radar
+INSEL,2023-06-03,0.5,0.5 m/day,Manconi et al. 2024,https://nhess.copernicus.org/articles/24/3833/2024/,Satellite and ground-based radar
+INSEL,2023-06-11,1,about 1 m/day,Manconi et al. 2024,https://nhess.copernicus.org/articles/24/3833/2024/,Satellite and ground-based radar
+INSEL,2023-06-15,4,4 m/day,Manconi et al. 2024,https://nhess.copernicus.org/articles/24/3833/2024/,Day of the collapse (about 23:36); the total station read up to 80 m/day just before
+INSEL,2025-06-13,0.0106849,3.9 m/yr,"Südostschweiz, 13 Jun 2025",https://www.suedostschweiz.ch/graubuenden/wegen-niederschlaegen-vor-dem-pfingstwochenende-berg-ob-brienz-rutscht-wieder-schneller-1342025,"Insel Ost, the part left after the collapse"
+PLATEAU,2024-05-18,0.0164384,nearly 6 m/yr,"SRF, 18 May 2024",https://www.srf.ch/wissen/natur-tiere/keine-ruhe-im-fels-bergsturz-in-brienz-droht-neues-unheil-nach-dem-grossen-glueck,Front and Plateau
+PLATEAU,2025-06-13,0.020274,7.4 m/yr,"Südostschweiz, 13 Jun 2025",https://www.suedostschweiz.ch/graubuenden/wegen-niederschlaegen-vor-dem-pfingstwochenende-berg-ob-brienz-rutscht-wieder-schneller-1342025,"After the Pentecost rains; Front 15.8 m/yr, West 13.2 m/yr"
+PLATEAU,2025-11-25,17,up to 17 m/day,"SRF, 26 Nov 2025",https://www.srf.ch/wissen/natur-tiere/warnung-vor-grossabsturz-brienz-gr-hang-bewegt-sich-bis-zu-17-meter-pro-tag-2,Exponential acceleration; day approximate
+PLATEAU,2025-11-26,120,up to 5 m/hour,"swissinfo, 27 Nov 2025",https://www.swissinfo.ch/eng/various/gr-brienz-geologists-rule-out-major-collapse-of-plateau-ost/90527339,Breaking up onto the debris field; day approximate
+PLATEAU,2026-11-13,0.000821918,about 0.3 m/yr,Municipal bulletin 139,https://www.albula-alvra.ch/_doc/7348000,Slowed by the drought and the drainage
+SCHUTT,2024-11-12,0.35,20-35 cm/day,"swissinfo, Nov 2024",https://www.swissinfo.ch/eng/alpine-environment/the-graub%c3%bcnden-village-of-brienz-has-to-be-evacuated-by-midday-on-sunday/88112083,Upper debris field; upper end of the range
+SCHUTT,2024-12-31,0.18,18 cm/day,"bluewin, 31 Dec 2024",https://www.bluewin.ch/de/news/international/tempo-der-felsbewegungen-beim-buendner-dorf-brienz-nimmt-wieder-zu-li.2504098,"Upper debris field, despite the drainage"
+SCHUTT,2025-06-13,0.13,up to 13 cm/day,"Südostschweiz, 13 Jun 2025",https://www.suedostschweiz.ch/graubuenden/wegen-niederschlaegen-vor-dem-pfingstwochenende-berg-ob-brienz-rutscht-wieder-schneller-1342025,Upper debris field
+SCHUTT,2025-10-17,0.18,about 18 cm/day,"Südostschweiz, 17 Oct 2025",https://www.suedostschweiz.ch/graubuenden/stabilisierung-in-sicht-rutschung-in-brienz-brinzauls-zeigt-kaum-veraenderungen-1423182,Upper debris field
+SCHUTT,2025-11-26,11,10-12 m/day,"SRF, 26 Nov 2025",https://www.srf.ch/wissen/natur-tiere/warnung-vor-grossabsturz-brienz-gr-hang-bewegt-sich-bis-zu-17-meter-pro-tag-2,Debris from Plateau Ost; day approximate
+SCHUTT,2026-11-13,0.00109589,about 0.4 m/yr,Municipal bulletin 139,https://www.albula-alvra.ch/_doc/7348000,Upper debris field
+DORF,2021-04-30,0.00356164,about 1.30 m/yr,"bluewin, Apr 2021",https://www.bluewin.ch/de/news/schweiz/gemeindepraesident-von-brienz-mittlerweile-rutscht-das-dorf-um-130-meter-pro-jahr-651089.html,Mayor's figure; day approximate
+DORF,2024-05-18,0.00547945,about 2 m/yr,"SRF, 18 May 2024",https://www.srf.ch/wissen/natur-tiere/keine-ruhe-im-fels-bergsturz-in-brienz-droht-neues-unheil-nach-dem-grossen-glueck,Record at the time
+DORF,2024-10-31,0.00684932,just under 2.5 m/yr,"Canton Graubünden, 16 Sep 2025",https://www.gr.ch/DE/Medien/Mitteilungen/MMStaka/2025/Seiten/2025091601.aspx,Autumn 2024; day approximate
+DORF,2025-06-13,0.00205479,about 75 cm/yr,"Südostschweiz, 13 Jun 2025",https://www.suedostschweiz.ch/graubuenden/wegen-niederschlaegen-vor-dem-pfingstwochenende-berg-ob-brienz-rutscht-wieder-schneller-1342025,Drainage boreholes taking effect
+DORF,2025-10-17,0.00191781,40-70 cm/yr,"Südostschweiz, 17 Oct 2025",https://www.suedostschweiz.ch/graubuenden/stabilisierung-in-sicht-rutschung-in-brienz-brinzauls-zeigt-kaum-veraenderungen-1423182,Upper end of the range
+DORF,2025-12-31,0.000684932,10-25 cm/yr,"SRF, 6 Feb 2026",https://www.srf.ch/news/schweiz/keine-gefahr-mehr-ausgangslage-fuer-die-brienzer-bevoelkerung-dreht-sich-um-180-grad,"December 2025, the lowest in 15 years; day approximate"
+DORF,2026-11-13,0.000136986,under 5 cm/yr,Municipal bulletin 139,https://www.albula-alvra.ch/_doc/7348000,Goal of 10 cm/yr reached

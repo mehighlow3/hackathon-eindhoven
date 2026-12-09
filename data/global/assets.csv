@@ -1,0 +1,21 @@
+asset_id,name,type,lat,lon,lat2,lon2,criticality,population,owner,terrain,path
+HWY-US101-N,US 101 Coast Highway (Tillamook–Cannon Beach),road_segment,45.8015,-123.9657,45.5047,-123.8654,0.92,0,ODOT,above_road,-123.96570 45.80150;-123.94460 45.77460;-123.92730 45.55910;-123.92440 45.96080;-123.89240 45.55980;-123.86540 45.50470
+HWY-US101-S,US 101 Coast Highway (Pacific City–Tillamook),road_segment,45.2001,-123.8942,45.2771,-123.8289,0.9,0,ODOT,above_coast,-123.89420 45.20010;-123.88640 45.20760;-123.86080 45.24230;-123.84810 45.25080;-123.83550 45.27100;-123.82890 45.27710
+HWY-OR6,OR 6 Wilson River Highway,road_segment,45.4732,-123.7323,45.6372,-123.2668,0.88,0,ODOT,above_road,-123.73230 45.47320;-123.58280 45.56350;-123.58270 45.56350;-123.46050 45.60690;-123.37580 45.62360;-123.26680 45.63720
+HWY-US30,US 30 Lower Columbia River Highway,road_segment,45.9956,-122.8773,45.5558,-122.7346,0.92,0,ODOT,above_road,-122.87730 45.99560;-122.87710 45.99530;-122.86970 45.98160;-122.85160 45.65170;-122.76170 45.57740;-122.73460 45.55580
+HWY-OR22,OR 22 Coast–Valley Highway,road_segment,45.2052,-123.8386,45.108,-122.0692,0.82,0,ODOT,above_road,-123.83860 45.20520;-122.49970 45.39870;-122.47530 45.39740;-122.22820 45.21220;-122.12500 45.16760;-122.06920 45.10800
+HWY-OR47,OR 47 Nehalem Highway (Vernonia–Banks),road_segment,45.7239,-123.2,45.5664,-123.1063,0.78,0,ODOT,above_road,-123.20000 45.72390;-123.19470 45.97670;-123.19130 45.97820;-123.16730 45.96050;-123.14290 45.90230;-123.10630 45.56640
+HWY-US26,US 26 Sunset / Mount Hood Highway,road_segment,45.7744,-123.4034,45.5154,-122.7002,0.9,0,ODOT,above_road,-123.40340 45.77440;-123.40340 45.77440;-122.70720 45.51040;-122.70720 45.51040;-122.70020 45.51540;-122.70020 45.51540
+HWY-OR18,OR 18 Salmon River Highway,road_segment,45.0193,-123.9495,45.0628,-123.4924,0.8,0,ODOT,below_road,-123.94950 45.01930;-123.93850 45.01590;-123.73620 45.06320;-123.73620 45.06320;-123.70900 45.06760;-123.49240 45.06280
+PL-01,Tillamook (23 catalog events),settlement,45.51483,-123.67804,,,0.92,4935,Oregon / Washington local jurisdiction,above_road,
+PL-02,Bay City (23 catalog events),settlement,45.55677,-123.90653,,,0.86,1286,Oregon / Washington local jurisdiction,above_road,
+PL-03,Portland (22 catalog events),settlement,45.5173,-122.6957,,,0.95,25000,Oregon / Washington local jurisdiction,above_road,
+PL-04,Rockaway Beach (21 catalog events),settlement,45.65313,-123.92433,,,0.86,1312,Oregon / Washington local jurisdiction,above_road,
+PL-05,Vernonia (21 catalog events),settlement,45.92085,-123.2863,,,0.88,2151,Oregon / Washington local jurisdiction,above_road,
+PL-06,Pacific City (21 catalog events),settlement,45.23516,-123.85527,,,0.85,1035,Oregon / Washington local jurisdiction,above_road,
+PL-07,Washougal (19 catalog events),settlement,45.5491,-122.20749,,,0.95,14095,Oregon / Washington local jurisdiction,above_road,
+PL-08,Banks (16 catalog events),settlement,45.63694,-123.36928,,,0.87,1777,Oregon / Washington local jurisdiction,above_road,
+PL-09,Kalama (14 catalog events),settlement,45.96784,-122.85807,,,0.89,2344,Oregon / Washington local jurisdiction,above_road,
+PL-10,Estacada (14 catalog events),settlement,45.2278,-122.2415,,,0.89,2695,Oregon / Washington local jurisdiction,above_road,
+PL-11,Troutdale (12 catalog events),settlement,45.51998,-122.36586,,,0.95,15962,Oregon / Washington local jurisdiction,above_road,
+PL-12,West Haven (11 catalog events),settlement,45.56041,-122.75792,,,0.93,6009,Oregon / Washington local jurisdiction,above_road,

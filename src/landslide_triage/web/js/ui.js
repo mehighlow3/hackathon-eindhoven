@@ -5,24 +5,24 @@
   const M = LST.model;
   const D = window.LST_DATA;
 
-  // ---- state ---------------------------------------------------------------
-  // One store for the whole site, so the map, the tables and the charts always
-  // show the same simulation. Results are recomputed once per change.
   const state = {
     P: M.defaults(),
-    level: 'europe',          // europe | pilot
+    level: 'europe',          // europe (Level 1 global/regional) | pilot (Level 2 corridor/valley)
     role: 'authority',        // authority | road_operator | citizen
-    colorBy: 'class',         // Europe: class | hazard | rain | ground | people
-    zoneColorBy: 'hazard',    // pilot zones: hazard | rain | ground
-    selCell: null,            // index into the Europe grid
-    selAsset: null,           // asset_id
-    basemap: 'light',         // light | terrain | satellite
+    colorBy: 'class',         // Level 1: class | hazard | rain | ground | people
+    zoneColorBy: 'hazard',    // Level 2: hazard | rain | ground | move
+    selCell: null,
+    selAsset: null,
+    pinMode: false,           // click anywhere on map to inspect forecast (live or offline fallback)
+    livePoint: null,
+    blackout: (typeof navigator !== 'undefined' && navigator.onLine === false),
+    basemap: (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'light',
     is3d: false,
-    budget: 1000000,
+    budget: (D.case && D.case.default_budget) || 1000000,
     guardrails: true,
-    showAfter: false,         // map and tables show the classes after the budget plan
+    showAfter: false,
   };
-  const R = {};               // results of the current simulation
+  const R = {};
   const subs = [];
   let queued = false;
 
@@ -45,10 +45,10 @@
     const count = c => R.triage.filter(r => r.cls === c).length;
     const people = R.triage.filter(r => r.cls !== 'GREEN').reduce((s, r) => s + r.asset.population, 0);
     R.pilot = { red: count('RED'), amber: count('AMBER'), green: count('GREEN'), people };
-    R.pilotCell = { cls: ['GREEN', 'AMBER', 'RED'][cls[M.PILOT_INDEX]], hazard: R.screen.hazard[M.PILOT_INDEX], risk: R.screen.risk[M.PILOT_INDEX], rain: R.screen.rain[M.PILOT_INDEX] };
+    const pi = M.PILOT_INDEX;
+    R.pilotCell = { cls: ['GREEN', 'AMBER', 'RED'][cls[pi]], hazard: R.screen.hazard[pi], risk: R.screen.risk[pi], rain: R.screen.rain[pi] };
   }
 
-  // Classes shown for an asset: after the plan when that view is on.
   function shownClass(id) {
     return state.showAfter ? R.plan.after[id] : R.byId[id].cls;
   }
@@ -72,13 +72,14 @@
   }
   function on(fn) { subs.push(fn); }
 
-  // Keep the simulation across reloads (this browser only).
-  const KEY = 'lst-site-v1';
+  const KEY = 'lst-site-v3-' + ((D.case && D.case.id) || 'global');
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ P: state.P, role: state.role, colorBy: state.colorBy, zoneColorBy: state.zoneColorBy,
-        basemap: state.basemap, budget: state.budget, level: state.level }));
-    } catch (e) { /* private mode: fine */ }
+      localStorage.setItem(KEY, JSON.stringify({
+        P: state.P, role: state.role, colorBy: state.colorBy, zoneColorBy: state.zoneColorBy,
+        basemap: state.basemap, budget: state.budget, level: state.level,
+      }));
+    } catch (e) { /* private mode */ }
   }
   function load() {
     try {
@@ -86,11 +87,20 @@
       if (!s) return;
       Object.assign(state.P, s.P || {});
       state.P.storm = Object.assign(M.defaults().storm, (s.P || {}).storm || {});
+      if (!Array.isArray(state.P.extraCauses)) state.P.extraCauses = [];
+      if (state.P.gaugeRain === undefined) state.P.gaugeRain = null;
+      if (state.P.gaugeSource === undefined) state.P.gaugeSource = '';
       ['role', 'colorBy', 'zoneColorBy', 'basemap', 'budget', 'level'].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; });
     } catch (e) { /* ignore */ }
+    if (state.blackout) state.basemap = 'offline';
+    if (!SCEN[state.P.scenario]) state.P.scenario = M.defaults().scenario;
+    const steps = M.K.BUDGET_STEPS;
+    if (!(state.budget >= 0 && state.budget <= steps[steps.length - 1])) {
+      state.budget = (D.case && D.case.default_budget) || steps[Math.floor(steps.length / 2)];
+    }
+    if (state.zoneColorBy === 'move' && !(D.compartments || []).length) state.zoneColorBy = 'hazard';
   }
 
-  // ---- formatting ------------------------------------------------------------
   const nf0 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
   const fmt = {
     int: x => nf0.format(Math.round(x)),
@@ -100,11 +110,11 @@
     people: x => x >= 1e6 ? (x / 1e6).toFixed(1).replace(/\.0$/, '') + ' M' : x >= 1e4 ? nf0.format(x / 1e3) + ' k' : nf0.format(x),
     pct: x => Math.round(x * 100) + ' %',
     signedPct: x => (x >= 0 ? '+' : '−') + Math.round(Math.abs(x) * 100) + ' %',
-    date: s => new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+    date: s => s ? new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '',
+    shortDate: s => s ? new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '',
   };
   const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // ---- icons (24 x 24, stroked) ------------------------------------------------
   const P_ = {
     overview: '<path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4v3h6V4zM4 20h6v-3H4z"/>',
     map: '<path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
@@ -156,12 +166,20 @@
     terrain: '<path d="m2.5 19 6-9 3.5 5 2.5-3.5 7 7.5z"/><path d="M15.5 6.5a2 2 0 1 0 0-.01"/>',
     flag: '<path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5"/>',
     code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+    rail: '<path d="M8 3 5 21M16 3l3 18M6.6 8h10.8M6 13h12M5.3 18h13.4"/>',
+    move: '<path d="M3 17c3-1 4-5 7-5s3 3 6 3 3-4 5-6"/><path d="m17 6 4 3-1 4.5"/>',
+    switch: '<path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/>',
+    activity: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    pin: '<path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 1 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/>',
+    wifiOff: '<path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.8a10 10 0 0 1 5.2-2.6M14.2 10.2a10 10 0 0 1 4.8 2.6"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1a15 15 0 0 1 11.3 3.7"/><circle cx="12" cy="19.5" r=".7" fill="currentColor"/>',
+    radio: '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.2 0 14.1M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><circle cx="12" cy="12" r="2"/>',
+    fileText: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
   };
   function icon(name, cls) {
     return '<svg class="i ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (P_[name] || '') + '</svg>';
   }
 
-  // ---- classes: number + word + colour + icon (never colour alone) ---------------
   const CLS = {
     RED: { n: 3, label: 'Act now', icon: 'alert', color: '#dc3c3d', desc: 'Close, evacuate or secure now' },
     AMBER: { n: 2, label: 'Inspect', icon: 'eye', color: '#fbb315', desc: 'Inspect within 48 hours' },
@@ -169,7 +187,7 @@
   };
   const CLS_BY_CODE = ['GREEN', 'AMBER', 'RED'];
   function badge(c, opts) {
-    const k = CLS[c];
+    const k = CLS[c] || CLS.GREEN;
     const small = opts && opts.small ? ' lvl-sm' : '';
     return '<span class="lvl lvl-' + c.toLowerCase() + small + '" title="Level ' + k.n + ': ' + k.desc + '"><b>' + k.n + '</b>' + k.label + '</span>';
   }
@@ -178,28 +196,34 @@
     bridge: { label: 'Bridge', icon: 'bridge' },
     settlement: { label: 'Settlement', icon: 'home' },
     building: { label: 'Building', icon: 'school' },
+    railway_segment: { label: 'Railway', icon: 'rail' },
   };
   function assetIcon(a) {
     if (a.type === 'building') return /health/i.test(a.name) ? 'health' : 'school';
-    return TYPE[a.type].icon;
+    return (TYPE[a.type] || TYPE.road_segment).icon;
   }
 
-  // ---- scenario wording ----------------------------------------------------------
-  const SCEN = {
-    calm: { label: 'Calm week', icon: 'sun', desc: 'Light rain, a normal autumn week.' },
-    storm: { label: 'Storm', icon: 'rain', desc: '72 hours of heavy rain from a low stalling against the Eastern Alps.' },
-    drought_storm: { label: 'Storm after drought', icon: 'sunrain', desc: 'Slightly less rain, but after a 7-week drought: cracked soil lets the water in deeper.' },
-    custom: { label: 'Your own storm', icon: 'target', desc: 'Drag the storm across the map and set its size and strength.' },
+  const SCEN = {};
+  D.scenarios.forEach(s => {
+    SCEN[s.id] = { label: s.label, short: s.short || s.label, sub: s.sub || '', icon: s.icon || 'rain', desc: s.desc || '', date: s.date || '', declared: s.declared || '' };
+  });
+  SCEN.custom = { label: 'Your own storm', short: 'Your storm', sub: 'drag it on the map', icon: 'target', desc: 'Drag a storm anywhere on the map, adjust rainfall and stressors, and watch terrain reactions update.' };
+
+  const NAMES = {
+    region: (D.region && D.region.short) || 'Global',
+    regionLevel: (D.region && D.region.label) || 'Global screening',
+    pilot: (D.pilot && D.pilot.short) || 'Pilot corridor',
   };
   function scenarioLine(P) {
-    const parts = [SCEN[P.scenario].label];
+    const parts = [P.gaugeRain !== null && P.gaugeRain !== undefined ? ('Local input: ' + Math.round(P.gaugeRain) + ' mm') : (SCEN[P.scenario] ? SCEN[P.scenario].label : P.scenario)];
     if (P.rainScale !== 1) parts.push('rain ×' + P.rainScale.toFixed(2));
     if (P.climate) parts.push('+' + P.climate + ' °C');
-    if (P.dryDays !== null) parts.push(P.dryDays + ' dry days');
+    if (P.ant14 !== null) parts.push(P.ant14 + ' mm wet');
+    if (P.dryDays !== null) parts.push(P.dryDays + ' dry d');
+    if (P.extraCauses && P.extraCauses.length) parts.push('+' + P.extraCauses.length + ' cause' + (P.extraCauses.length > 1 ? 's' : ''));
     return parts.join(' · ');
   }
 
-  // ---- small DOM helpers ---------------------------------------------------------------
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   function bar(v, cls) {
@@ -213,16 +237,17 @@
     return !types || types.indexOf(a.type) >= 0;
   }
 
-  // ---- toasts ---------------------------------------------------------------------------
   function toast(msg) {
     let t = $('#toast');
     if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(t._h);
-    t._h = setTimeout(() => t.classList.remove('show'), 2600);
+    t._h = setTimeout(() => t.classList.remove('show'), 2800);
   }
 
-  LST.ui = { state, R, set, on, compute, load, fmt, esc, icon, CLS, CLS_BY_CODE, badge, TYPE, assetIcon, SCEN, scenarioLine, $, $$, bar,
-    isCitizen, canSeeInspections, visibleAsset, toast, shownClass };
+  LST.ui = {
+    state, R, set, on, compute, load, fmt, esc, icon, CLS, CLS_BY_CODE, badge, TYPE, assetIcon,
+    SCEN, NAMES, scenarioLine, $, $$, bar, isCitizen, canSeeInspections, visibleAsset, toast, shownClass,
+  };
 })();

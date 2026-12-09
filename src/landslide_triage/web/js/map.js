@@ -1,6 +1,5 @@
-/* The map: MapLibre GL JS on OpenFreeMap vector tiles, with terrain and
- * Sentinel-2 imagery. No API key needed. Results reach the map as feature
- * state, so moving a slider recolours 3,000 cells without rebuilding them.
+/* The map: MapLibre GL JS (vendored locally) with seamless online + zero-network
+ * Offline / Internet-Blackout basemap using bundled Natural Earth coastlines.
  */
 (function () {
   'use strict';
@@ -11,14 +10,14 @@
   const TERRARIUM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
   const S2 = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg';
   const DEM_ATTR = 'Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Tilezen / AWS Open Data</a>';
-  const S2_ATTR = '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020)';
+  const S2_ATTR = '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX IT Services GmbH';
 
   const b = D.region.bbox, pb = D.pilot.bbox;
   const EU_BOUNDS = [[b[1], b[0]], [b[3], b[2]]];
   const PILOT_BOUNDS = [[pb[1], pb[0]], [pb[3], pb[2]]];
+  const IS_GLOBAL = (b[3] - b[1]) > 140;
   const STEP = M.STEP;
 
-  // Sequential ramps: one hue each, light to dark (validated with the dataviz checks).
   const RAMP = {
     hazard: ['#ffedea', '#fed2c9', '#fdb2a2', '#fd8771', '#f4543a', '#d33318', '#ac1d02', '#811402', '#5c0e03'],
     rain: ['#eef5fe', '#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e', '#0a2a5a'],
@@ -33,9 +32,45 @@
   };
   const CLASS_COLOR = ['match', ['coalesce', ['feature-state', 'c'], 0], 2, U.CLS.RED.color, 1, U.CLS.AMBER.color, U.CLS.GREEN.color];
 
-  let map = null, ready = false, stormMarker = null, pilotPin = null, tip = null;
+  // Zero-network MapLibre style using locally bundled Natural Earth land polygons + graticule
+  function graticuleGeo() {
+    const feats = [];
+    for (let lon = -180; lon <= 180; lon += 15) {
+      const pts = [];
+      for (let lat = -75; lat <= 75; lat += 5) pts.push([lon, lat]);
+      feats.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: pts } });
+    }
+    for (let lat = -60; lat <= 75; lat += 15) {
+      const pts = [];
+      for (let lon = -180; lon <= 180; lon += 5) pts.push([lon, lat]);
+      feats.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: pts } });
+    }
+    return { type: 'FeatureCollection', features: feats };
+  }
+  function offlineStyle() {
+    return {
+      version: 8,
+      sources: {
+        'ne-land': { type: 'geojson', data: window.LST_LAND || { type: 'FeatureCollection', features: [] } },
+        'ne-grat': { type: 'geojson', data: graticuleGeo() },
+      },
+      layers: [
+        { id: 'background', type: 'background', paint: { 'background-color': '#dce7f2' } },
+        { id: 'ne-grat-line', type: 'line', source: 'ne-grat', paint: { 'line-color': '#c7d7e8', 'line-width': 0.7 } },
+        { id: 'ne-land-fill', type: 'fill', source: 'ne-land', paint: { 'fill-color': '#f5f6f8' } },
+        { id: 'ne-land-line', type: 'line', source: 'ne-land', paint: { 'line-color': '#9eb1c4', 'line-width': 1.0 } },
+      ],
+    };
+  }
+
+  let map = null, ready = false, booted = false, usingOffline = false, eventsBound = false;
+  let stormMarker = null, pilotPin = null, liveMarker = null, tip = null;
   let hoverCell = null, hoverAsset = null, hoverZone = null, dragging = false;
   const prev = { h: null, c: null, r: null };
+
+  function wantOfflineStyle() {
+    return !!(state.blackout || state.basemap === 'offline' || (typeof navigator !== 'undefined' && navigator.onLine === false));
+  }
 
   function interp(input, key) {
     const e = ['interpolate', ['linear'], input];
@@ -43,7 +78,6 @@
     return e;
   }
 
-  // ---- GeoJSON from the bundle --------------------------------------------------
   function rect(lat, lon, dlat, dlon) {
     return [[[lon, lat], [lon + dlon, lat], [lon + dlon, lat + dlat], [lon, lat + dlat], [lon, lat]]];
   }
@@ -75,10 +109,30 @@
       geometry: { type: 'Polygon', coordinates: rect(z.lat_min, z.lon_min, z.lat_max - z.lat_min, z.lon_max - z.lon_min) } })) };
   }
   const isLine = a => a.lat2 !== '' && a.lat2 !== null && a.lat2 !== undefined;
+  const linePath = a => a.path ? a.path.split(';').map(p => p.trim().split(/\s+/).map(Number)) : [[a.lon, a.lat], [a.lon2, a.lat2]];
   function assetsGeo() {
     return { type: 'FeatureCollection', features: D.assets.map((a, i) => ({ type: 'Feature', id: i + 1,
       properties: { aid: a.asset_id, name: a.name, kind: isLine(a) ? 'line' : 'point', type: a.type },
-      geometry: isLine(a) ? { type: 'LineString', coordinates: [[a.lon, a.lat], [a.lon2, a.lat2]] } : { type: 'Point', coordinates: [a.lon, a.lat] } })) };
+      geometry: isLine(a) ? { type: 'LineString', coordinates: linePath(a) } : { type: 'Point', coordinates: [a.lon, a.lat] } })) };
+  }
+  function compGeo() {
+    const f = [];
+    (D.compartments || []).forEach((c, i) => {
+      if (!c.outline.length) return;
+      f.push({ type: 'Feature', id: i + 1, properties: { name: c.name, cid: c.compartment_id }, geometry: { type: 'MultiLineString', coordinates: c.outline } });
+    });
+    return { type: 'FeatureCollection', features: f };
+  }
+  function compLabelGeo() {
+    const f = [];
+    (D.compartments || []).forEach(c => {
+      if (!c.outline.length) return;
+      const pts = c.outline.flat();
+      const top = pts.reduce((m, p) => (p[1] > m[1] ? p : m), pts[0]);
+      const lon = pts.filter(p => p[1] === top[1]).reduce((s, p) => s + p[0], 0) / pts.filter(p => p[1] === top[1]).length;
+      f.push({ type: 'Feature', properties: { name: c.name }, geometry: { type: 'Point', coordinates: [lon, top[1]] } });
+    });
+    return { type: 'FeatureCollection', features: f };
   }
   function assetLabelsGeo() {
     return { type: 'FeatureCollection', features: D.assets.map((a, i) => {
@@ -86,7 +140,7 @@
       return { type: 'Feature', id: i + 1, properties: { name: shortName(a.name), kind: isLine(a) ? 'line' : 'point' }, geometry: { type: 'Point', coordinates: [lon, lat] } };
     }) };
   }
-  const shortName = n => n.replace(/, segment (\d)/, ' $1');
+  const shortName = n => n.replace(/, segment (\d)/, ' $1').replace(/\s*\(\d+ catalog events\)/, '');
   const pointsGeo = (rows, idKey) => ({ type: 'FeatureCollection', features: rows.map((r, i) => ({ type: 'Feature', id: i + 1,
     properties: { rid: r[idKey], label: r[idKey] }, geometry: { type: 'Point', coordinates: [r.lon, r.lat] } })) });
   const ASSET_INDEX = Object.fromEntries(D.assets.map((a, i) => [a.asset_id, i + 1]));
@@ -102,7 +156,6 @@
     return { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [pts] } }] };
   }
 
-  // Small symbol images drawn on a canvas: past landslides (triangle), boreholes (square).
   function glyph(kind, fill) {
     const s = 44, c = document.createElement('canvas');
     c.width = c.height = s;
@@ -116,13 +169,23 @@
     return g.getImageData(0, 0, s, s);
   }
 
-  // ---- set-up ---------------------------------------------------------------------------
+  function switchToOffline(reason) {
+    if (!map || usingOffline) return;
+    usingOffline = true;
+    ready = false;
+    prev.h = prev.c = prev.r = null;
+    if (reason) U.toast(reason);
+    map.setStyle(offlineStyle());
+  }
+
   function init(container) {
     if (!window.maplibregl) { offline(container); return null; }
-    map = new maplibregl.Map({
-      container, style: STYLE, bounds: EU_BOUNDS, fitBoundsOptions: { padding: 24 },
-      attributionControl: false, maxPitch: 72, dragRotate: true, touchPitch: true,
-    });
+    usingOffline = wantOfflineStyle();
+    const style = usingOffline ? offlineStyle() : STYLE;
+    const initOpts = IS_GLOBAL
+      ? { container, style, center: [8, 30], zoom: 1.75, attributionControl: false, maxPitch: 72, dragRotate: true, touchPitch: true }
+      : { container, style, bounds: EU_BOUNDS, fitBoundsOptions: { padding: 24 }, attributionControl: false, maxPitch: 72, dragRotate: true, touchPitch: true };
+    map = new maplibregl.Map(initOpts);
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 110 }), 'bottom-right');
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
@@ -130,21 +193,44 @@
     tip.className = 'map-tip';
     tip.setAttribute('role', 'tooltip');
     container.appendChild(tip);
+
+    // If online style fails to load within 4.5 s (e.g. air-gapped network), fall back automatically to offline style
+    let bootTimer = !usingOffline ? setTimeout(() => {
+      if (!ready && !usingOffline) {
+        U.set({ blackout: true, basemap: 'offline' }, { recompute: false });
+        switchToOffline('No internet detected — switched to bundled offline map');
+      }
+    }, 4500) : null;
+
     map.on('style.load', () => {
-      try { map.setProjection({ type: 'globe' }); } catch (e) { /* older engine: mercator */ }
+      if (bootTimer) { clearTimeout(bootTimer); bootTimer = null; }
+      prev.h = prev.c = prev.r = null;
+      try { map.setProjection({ type: 'globe' }); } catch (e) { /* mercator fallback */ }
       addLayers();
-      if (state.level === 'europe') goEurope(false);
+      if (!eventsBound) { bindEvents(); eventsBound = true; }
       ready = true;
+      if (!booted) {
+        booted = true;
+        if (state.level === 'europe') goEurope(false);
+      }
       refresh(true);
       document.dispatchEvent(new CustomEvent('lst:map-ready'));
     });
-    map.on('error', e => { if (e && e.error) console.warn('[map]', e.error.message || e.error); });
+    map.on('error', e => {
+      const msg = e && e.error ? (e.error.message || String(e.error)) : '';
+      if (!ready && !usingOffline && /Failed to fetch|NetworkError|ERR_INTERNET|openfreemap/i.test(msg)) {
+        U.set({ blackout: true, basemap: 'offline' }, { recompute: false });
+        switchToOffline('Offline detected — using bundled zero-network map');
+      } else if (msg && !/AbortError|aborted/i.test(msg)) {
+        console.warn('[map]', msg);
+      }
+    });
     return map;
   }
 
   function offline(container) {
     container.classList.add('map-offline');
-    container.innerHTML = '<div class="offline-card">' + U.icon('globe') + '<h3>The map needs an internet connection</h3><p>It loads MapLibre and the map tiles from the web. The simulation, alerts and tables still work.</p></div>';
+    container.innerHTML = '<div class="offline-card">' + U.icon('globe') + '<h3>Map renderer unavailable</h3><p>Simulation, alerts, guardrails and tables continue locally.</p></div>';
   }
 
   function firstSymbolId() {
@@ -153,11 +239,16 @@
   }
 
   function addLayers() {
+    const styleObj = map.getStyle() || {};
+    const hasGlyphs = !!styleObj.glyphs;
     const before = map.getLayer('waterway') ? 'waterway' : firstSymbolId();
     const labels = firstSymbolId();
-    map.addSource('sat', { type: 'raster', tiles: [S2], tileSize: 256, maxzoom: 15, attribution: S2_ATTR });
-    map.addSource('dem', { type: 'raster-dem', tiles: [TERRARIUM], encoding: 'terrarium', tileSize: 256, maxzoom: 14, attribution: DEM_ATTR });
-    map.addSource('dem3d', { type: 'raster-dem', tiles: [TERRARIUM], encoding: 'terrarium', tileSize: 256, maxzoom: 14 });
+
+    if (!usingOffline) {
+      map.addSource('sat', { type: 'raster', tiles: [S2], tileSize: 256, maxzoom: 15, attribution: S2_ATTR });
+      map.addSource('dem', { type: 'raster-dem', tiles: [TERRARIUM], encoding: 'terrarium', tileSize: 256, maxzoom: 14, attribution: DEM_ATTR });
+      map.addSource('dem3d', { type: 'raster-dem', tiles: [TERRARIUM], encoding: 'terrarium', tileSize: 256, maxzoom: 14 });
+    }
     map.addSource('cells', { type: 'geojson', data: cellsGeo() });
     map.addSource('centers', { type: 'geojson', data: centersGeo() });
     map.addSource('pilot-frame', { type: 'geojson', data: pilotFrameGeo() });
@@ -167,66 +258,77 @@
     map.addSource('boreholes', { type: 'geojson', data: pointsGeo(D.boreholes, 'borehole_id') });
     map.addSource('landslides', { type: 'geojson', data: pointsGeo(D.landslides, 'event_id') });
     map.addSource('storm', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-    map.addImage('g-slide', glyph('triangle', '#8a3b12'), { pixelRatio: 2 });
-    map.addImage('g-bh', glyph('square', '#1d4e5f'), { pixelRatio: 2 });
+    map.addSource('comp', { type: 'geojson', data: compGeo() });
+    map.addSource('comp-labels', { type: 'geojson', data: compLabelGeo() });
+    if (!map.hasImage('g-slide')) map.addImage('g-slide', glyph('triangle', '#8a3b12'), { pixelRatio: 2 });
+    if (!map.hasImage('g-bh')) map.addImage('g-bh', glyph('square', '#1d4e5f'), { pixelRatio: 2 });
 
-    const firstFill = map.getStyle().layers.find(x => x.type === 'fill');
-    map.addLayer({ id: 'sat', type: 'raster', source: 'sat', layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 150 } }, firstFill ? firstFill.id : before);
-    map.addLayer({ id: 'hillshade', type: 'hillshade', source: 'dem', layout: { visibility: 'none' },
-      paint: { 'hillshade-exaggeration': 0.45, 'hillshade-shadow-color': '#3b4a5c', 'hillshade-highlight-color': '#ffffff', 'hillshade-accent-color': '#55667a' } }, before);
+    if (!usingOffline) {
+      const firstFill = map.getStyle().layers.find(x => x.type === 'fill');
+      map.addLayer({ id: 'sat', type: 'raster', source: 'sat', layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 150 } }, firstFill ? firstFill.id : before);
+      map.addLayer({ id: 'hillshade', type: 'hillshade', source: 'dem', layout: { visibility: 'none' },
+        paint: { 'hillshade-exaggeration': 0.45, 'hillshade-shadow-color': '#3b4a5c', 'hillshade-highlight-color': '#ffffff', 'hillshade-accent-color': '#55667a' } }, before);
+    }
 
-    // data fills sit under the water, so the sea masks the edge of the grid
-    map.addLayer({ id: 'cells-fill', type: 'fill', source: 'cells', paint: { 'fill-color': CLASS_COLOR, 'fill-opacity': 0.7, 'fill-antialias': false } }, before);
+    map.addLayer({ id: 'cells-fill', type: 'fill', source: 'cells', paint: { 'fill-color': CLASS_COLOR, 'fill-opacity': 0.72, 'fill-antialias': false } }, before);
     map.addLayer({ id: 'zones-fill', type: 'fill', source: 'zones', layout: { visibility: 'none' }, paint: { 'fill-color': '#fff', 'fill-opacity': 0.5, 'fill-antialias': false } }, before);
-    if (map.getLayer('water') && map.getLayer('waterway')) map.moveLayer('water', 'waterway');
+    if (!usingOffline && map.getLayer('water') && map.getLayer('waterway')) map.moveLayer('water', 'waterway');
 
-    map.addLayer({ id: 'zones-line', type: 'line', source: 'zones', layout: { visibility: 'none' }, minzoom: 10.5,
+    map.addLayer({ id: 'zones-line', type: 'line', source: 'zones', layout: { visibility: 'none' }, minzoom: 9,
       paint: { 'line-color': '#ffffff', 'line-width': 0.6, 'line-opacity': 0.55 } }, labels);
     map.addLayer({ id: 'cells-hover', type: 'line', source: 'cells', filter: ['==', ['id'], -1], paint: { 'line-color': '#142033', 'line-width': 1.2 } }, labels);
     map.addLayer({ id: 'cells-sel', type: 'line', source: 'cells', filter: ['==', ['id'], -1], paint: { 'line-color': '#142033', 'line-width': 2.6 } }, labels);
     map.addLayer({ id: 'hot', type: 'circle', source: 'centers', layout: { visibility: 'none' },
       paint: {
         'circle-color': CLASS_COLOR,
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 3.6, 1, 2.6, 0], 7, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 8, 1, 6, 0]],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 1.5, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 4.5, 1, 3, 0], 7, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 8.5, 1, 6, 0]],
         'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['match', ['coalesce', ['feature-state', 'c'], 0], 0, 0, 1.2],
       } }, labels);
     map.addLayer({ id: 'pilot-cell', type: 'line', source: 'pilot-frame', filter: ['==', ['get', 'k'], 'cell'],
-      paint: { 'line-color': '#12355b', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 1.6, 8, 3], 'line-dasharray': [2, 1.2] } }, labels);
-    map.addLayer({ id: 'pilot-valley', type: 'line', source: 'pilot-frame', filter: ['==', ['get', 'k'], 'valley'], minzoom: 7,
+      paint: { 'line-color': '#12355b', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.6, 8, 3], 'line-dasharray': [2, 1.2] } }, labels);
+    map.addLayer({ id: 'pilot-valley', type: 'line', source: 'pilot-frame', filter: ['==', ['get', 'k'], 'valley'], minzoom: 6,
       paint: { 'line-color': '#12355b', 'line-width': 1.4, 'line-opacity': 0.7, 'line-dasharray': [3, 2] } }, labels);
-    map.addLayer({ id: 'storm-fill', type: 'fill', source: 'storm', paint: { 'fill-color': '#1f6feb', 'fill-opacity': 0.07 } }, labels);
+    map.addLayer({ id: 'storm-fill', type: 'fill', source: 'storm', paint: { 'fill-color': '#1f6feb', 'fill-opacity': 0.08 } }, labels);
     map.addLayer({ id: 'storm-line', type: 'line', source: 'storm', paint: { 'line-color': '#1f6feb', 'line-width': 1.6, 'line-dasharray': [2, 2] } }, labels);
 
-    // level 2: the valley
     const vis = { visibility: 'none' };
     map.addLayer({ id: 'asset-sel-line', type: 'line', source: 'assets', filter: ['all', ['==', ['get', 'kind'], 'line'], ['==', ['id'], -1]],
-      layout: Object.assign({ 'line-cap': 'round' }, vis), paint: { 'line-color': '#142033', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 11, 15, 20], 'line-opacity': 0.9 } });
+      layout: Object.assign({ 'line-cap': 'round' }, vis), paint: { 'line-color': '#142033', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 10, 14, 18], 'line-opacity': 0.9 } });
     map.addLayer({ id: 'asset-casing', type: 'line', source: 'assets', filter: ['==', ['get', 'kind'], 'line'],
-      layout: Object.assign({ 'line-cap': 'round', 'line-join': 'round' }, vis), paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 7, 15, 14] } });
+      layout: Object.assign({ 'line-cap': 'round', 'line-join': 'round' }, vis), paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 6.5, 14, 13] } });
+    map.addLayer({ id: 'comp-line', type: 'line', source: 'comp', layout: Object.assign({ 'line-join': 'round' }, vis),
+      paint: { 'line-color': '#5b2a86', 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 1.6, 15, 3], 'line-dasharray': [2.2, 1.4], 'line-opacity': 0.9 } });
     map.addLayer({ id: 'asset-line', type: 'line', source: 'assets', filter: ['==', ['get', 'kind'], 'line'],
       layout: Object.assign({ 'line-cap': 'round', 'line-join': 'round' }, vis),
-      paint: { 'line-color': CLASS_COLOR, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 4, 15, 8.5] } });
+      paint: { 'line-color': CLASS_COLOR, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 3.8, 14, 8] } });
+    map.addLayer({ id: 'asset-rail', type: 'line', source: 'assets', filter: ['==', ['get', 'type'], 'railway_segment'],
+      layout: Object.assign({ 'line-join': 'round' }, vis),
+      paint: { 'line-color': '#142033', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.2, 15, 2.2], 'line-dasharray': [1, 1.6] } });
+    if (hasGlyphs) {
+      map.addLayer({ id: 'comp-label', type: 'symbol', source: 'comp-labels', minzoom: 12, layout: Object.assign({
+        'text-field': ['get', 'name'], 'text-font': ['Noto Sans Italic'], 'text-size': 11.5, 'text-anchor': 'bottom', 'text-offset': [0, -0.3], 'text-max-width': 12,
+      }, vis), paint: { 'text-color': '#5b2a86', 'text-halo-color': 'rgba(255,255,255,0.95)', 'text-halo-width': 1.6 } });
+    }
     map.addLayer({ id: 'landslides', type: 'symbol', source: 'landslides',
-      layout: Object.assign({ 'icon-image': 'g-slide', 'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.7, 14, 1.1], 'icon-allow-overlap': true }, vis) });
+      layout: Object.assign({ 'icon-image': 'g-slide', 'icon-size': ['interpolate', ['linear'], ['zoom'], 8, 0.45, 12, 0.85, 14, 1.1], 'icon-allow-overlap': false }, vis) });
     map.addLayer({ id: 'boreholes', type: 'symbol', source: 'boreholes',
       layout: Object.assign({ 'icon-image': 'g-bh', 'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.7, 14, 1.1], 'icon-allow-overlap': true }, vis) });
     map.addLayer({ id: 'asset-point', type: 'circle', source: 'assets', filter: ['==', ['get', 'kind'], 'point'], layout: vis,
       paint: {
         'circle-color': CLASS_COLOR,
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 6.5, 15, 13],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 5.5, 13, 11],
         'circle-stroke-color': ['case', ['boolean', ['feature-state', 'sel'], false], '#142033', '#ffffff'],
-        'circle-stroke-width': ['case', ['boolean', ['feature-state', 'sel'], false], 4, 2.5],
+        'circle-stroke-width': ['case', ['boolean', ['feature-state', 'sel'], false], 4, 2.2],
       } });
-    map.addLayer({ id: 'asset-label', type: 'symbol', source: 'asset-labels', minzoom: 11, layout: Object.assign({
-      'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 11, 11, 15, 14],
-      'text-offset': ['case', ['==', ['get', 'kind'], 'point'], ['literal', [0, 1.35]], ['literal', [0, 1.1]]], 'text-anchor': 'top',
-      'text-max-width': 9, 'text-padding': 4, 'symbol-sort-key': ['case', ['==', ['get', 'kind'], 'point'], 0, 1],
-    }, vis), paint: { 'text-color': '#142033', 'text-halo-color': 'rgba(255,255,255,0.96)', 'text-halo-width': 1.8 } });
-
-    bindEvents();
+    if (hasGlyphs) {
+      map.addLayer({ id: 'asset-label', type: 'symbol', source: 'asset-labels', minzoom: 8.5, layout: Object.assign({
+        'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 9, 10.5, 14, 13.5],
+        'text-offset': ['case', ['==', ['get', 'kind'], 'point'], ['literal', [0, 1.35]], ['literal', [0, 1.1]]], 'text-anchor': 'top',
+        'text-max-width': 10, 'text-padding': 4, 'symbol-sort-key': ['case', ['==', ['get', 'kind'], 'point'], 0, 1],
+      }, vis), paint: { 'text-color': '#142033', 'text-halo-color': 'rgba(255,255,255,0.96)', 'text-halo-width': 1.8 } });
+    }
   }
 
-  // ---- interaction -----------------------------------------------------------------------------
   function showTip(e, html) {
     tip.innerHTML = html;
     tip.style.display = 'block';
@@ -241,45 +343,58 @@
   function cellTip(i) {
     const C = D.cells, sc = R.screen, c = U.CLS_BY_CODE[sc.cls[i]];
     if (U.isCitizen()) return '<b>' + U.esc(C.near[i]) + '</b><div>' + U.badge(c, { small: true }) + '</div>';
+    const terrain = (C.terrain && C.terrain[i]) || 'natural_slope';
+    const pred = M.predictOutcome(terrain, sc.rain[i], sc.ant14[i], sc.dry[i], sc.ft[i], sc.melt[i], state.P.extraCauses, state.P, C.lat[i]);
+    const evN = (C.events && C.events[i]) || 0;
     return '<b>' + U.esc(C.near[i]) + '</b><span class="tip-id">' + C.id[i] + '</span>' +
-      '<div class="tip-row">' + U.badge(c, { small: true }) + '</div>' +
-      '<dl><dt>Hazard</dt><dd>' + sc.hazard[i].toFixed(2) + '</dd><dt>Risk</dt><dd>' + sc.risk[i].toFixed(2) + '</dd>' +
-      '<dt>Rain 72 h</dt><dd>' + U.fmt.mm(sc.rain[i]) + '</dd><dt>Dry days</dt><dd>' + Math.round(sc.dry[i]) + '</dd>' +
-      '<dt>Ground</dt><dd>' + C.susc[i].toFixed(1) + ' / 5</dd><dt>People</dt><dd>' + U.fmt.people(C.pop[i]) + '</dd></dl>' +
-      (i === M.PILOT_INDEX ? '<div class="tip-hint">Pilot valley inside: click to open it</div>' : '');
+      '<div class="tip-row">' + U.badge(c, { small: true }) + (pred ? ' <span class="tag">' + U.esc(pred.top_category_label) + '</span>' : '') + '</div>' +
+      '<dl><dt>Hazard / Risk</dt><dd>' + sc.hazard[i].toFixed(2) + ' / ' + sc.risk[i].toFixed(2) + '</dd>' +
+      '<dt>Rain 72 h / 14 d</dt><dd>' + U.fmt.mm(sc.rain[i]) + ' / ' + U.fmt.mm(sc.ant14[i]) + '</dd>' +
+      '<dt>Terrain</dt><dd>' + U.esc(pred ? pred.terrain_label : terrain.replace(/_/g, ' ')) + '</dd>' +
+      (pred ? '<dt>Rate vs baseline</dt><dd>' + pred.relative_risk.toFixed(1) + '×</dd>' : '') +
+      '<dt>Catalog history</dt><dd>' + evN + ' event' + (evN === 1 ? '' : 's') + '</dd></dl>' +
+      (i === M.PILOT_INDEX ? '<div class="tip-hint">' + U.esc(U.NAMES.pilot) + ' inside: click to open</div>' : '');
   }
 
   function bindEvents() {
+    map.on('click', e => {
+      if (state.pinMode) {
+        if (LST.pages.map && LST.pages.map.inspectPoint) {
+          LST.pages.map.inspectPoint(e.lngLat.lat, e.lngLat.lng);
+        }
+      }
+    });
     map.on('mousemove', 'cells-fill', e => {
       if (state.level !== 'europe' || dragging || !e.features.length) return;
       const id = e.features[0].id;
-      map.getCanvas().style.cursor = 'pointer';
+      map.getCanvas().style.cursor = state.pinMode ? 'crosshair' : 'pointer';
       if (hoverCell !== id) { hoverCell = id; map.setFilter('cells-hover', ['==', ['id'], id]); }
       showTip(e, cellTip(id - 1));
     });
     map.on('mouseleave', 'cells-fill', () => {
-      hoverCell = null; map.setFilter('cells-hover', ['==', ['id'], -1]);
-      map.getCanvas().style.cursor = ''; hideTip();
+      hoverCell = null; if (map.getLayer('cells-hover')) map.setFilter('cells-hover', ['==', ['id'], -1]);
+      map.getCanvas().style.cursor = state.pinMode ? 'crosshair' : ''; hideTip();
     });
     map.on('click', 'cells-fill', e => {
-      if (state.level !== 'europe' || !e.features.length) return;
+      if (state.pinMode || state.level !== 'europe' || !e.features.length) return;
       const i = e.features[0].id - 1;
       if (i === M.PILOT_INDEX && state.selCell === i) { LST.app.goPilot(); return; }
-      U.set({ selCell: i }, { recompute: false });
+      U.set({ selCell: i, livePoint: null }, { recompute: false });
     });
 
     const assetMove = e => {
       if (state.level !== 'pilot' || !e.features.length) return;
       const f = e.features[0];
-      map.getCanvas().style.cursor = 'pointer';
+      map.getCanvas().style.cursor = state.pinMode ? 'crosshair' : 'pointer';
       hoverAsset = f.properties.aid;
       const r = R.byId[hoverAsset], a = r.asset, c = U.shownClass(a.asset_id);
+      const pred = r.prediction ? '<dt>Predicted</dt><dd>' + U.esc(r.prediction.top_category_label) + ' (' + U.esc(r.prediction.top_size_label) + ')</dd>' : '';
       showTip(e, '<b>' + U.esc(a.name) + '</b><div class="tip-row">' + U.badge(c, { small: true }) + '</div>' +
         (U.isCitizen() ? '<div class="tip-msg">' + U.esc(M.citizenMessage(a.type, c)) + '</div>'
-          : '<dl><dt>Hazard</dt><dd>' + r.hazard.toFixed(2) + '</dd><dt>Risk</dt><dd>' + r.risk.toFixed(2) + '</dd><dt>Confidence</dt><dd>' + U.fmt.pct(r.confidence) + '</dd></dl>'));
+          : '<dl><dt>Hazard</dt><dd>' + r.hazard.toFixed(2) + '</dd><dt>Risk</dt><dd>' + r.risk.toFixed(2) + '</dd>' + pred + '<dt>Confidence</dt><dd>' + U.fmt.pct(r.confidence) + '</dd></dl>'));
     };
-    const assetLeave = () => { hoverAsset = null; map.getCanvas().style.cursor = ''; hideTip(); };
-    const assetClick = e => { if (state.level === 'pilot' && e.features.length) U.set({ selAsset: e.features[0].properties.aid }, { recompute: false }); };
+    const assetLeave = () => { hoverAsset = null; map.getCanvas().style.cursor = state.pinMode ? 'crosshair' : ''; hideTip(); };
+    const assetClick = e => { if (!state.pinMode && state.level === 'pilot' && e.features.length) U.set({ selAsset: e.features[0].properties.aid, livePoint: null }, { recompute: false }); };
     ['asset-line', 'asset-point'].forEach(id => {
       map.on('mousemove', id, assetMove); map.on('mouseleave', id, assetLeave); map.on('click', id, assetClick);
     });
@@ -288,7 +403,9 @@
       if (state.level !== 'pilot' || hoverAsset || !e.features.length || U.isCitizen()) return;
       const p = e.features[0].properties, z = R.zh[p.zid];
       hoverZone = p.zid;
-      showTip(e, '<b>Zone ' + p.zid + '</b><dl><dt>Ground</dt><dd>class ' + p.s + ' / 5</dd><dt>Hazard</dt><dd>' + z.hazard.toFixed(2) + '</dd><dt>Rain 72 h</dt><dd>' + U.fmt.mm(z.rain) + '</dd><dt>Dry days</dt><dd>' + Math.round(z.dry) + '</dd></dl>');
+      const mv = z.movement;
+      showTip(e, '<b>Zone ' + p.zid + '</b><dl><dt>Ground</dt><dd>class ' + p.s + ' / 5</dd><dt>Hazard</dt><dd>' + z.hazard.toFixed(2) + '</dd><dt>Rain 72 h / 14 d</dt><dd>' + U.fmt.mm(z.rain) + ' / ' + U.fmt.mm(z.ant14 || 0) + '</dd><dt>Dry days</dt><dd>' + Math.round(z.dry) + '</dd>' +
+        (mv ? '<dt>Movement</dt><dd>' + U.esc(mv.class_name) + ' (' + mv.hazard.toFixed(2) + ')</dd>' : '') + '</dl>' + (mv ? '<div class="tip-hint">' + U.esc(mv.name) + ': ' + U.esc(mv.reported) + ' on ' + mv.date + '</div>' : ''));
     });
     map.on('mouseleave', 'zones-fill', () => { hoverZone = null; if (!hoverAsset) hideTip(); });
     ['landslides', 'boreholes'].forEach(id => {
@@ -298,10 +415,13 @@
         const rid = e.features[0].properties.rid;
         if (id === 'landslides') {
           const ev = D.landslides.find(x => x.event_id === rid);
-          showTip(e, '<b>Past landslide ' + rid + '</b><div>' + U.esc(ev.kind) + ', ' + U.fmt.date(ev.date) + '</div><div class="tip-hint">From the landslide inventory (example)</div>');
+          if (!ev) return;
+          showTip(e, '<b>Past landslide ' + U.esc(rid) + '</b><div>' + U.esc(ev.kind) + (ev.date ? ', ' + U.fmt.date(ev.date) : '') + '</div>' +
+            (ev.trigger ? '<div class="tip-hint">Cause: ' + U.esc(ev.trigger.replace(/_/g, ' ')) + (ev.setting ? ' · ' + U.esc(ev.setting.replace(/_/g, ' ')) : '') + '</div>' : ''));
         } else {
           const bh = D.boreholes.find(x => x.borehole_id === rid);
-          showTip(e, '<b>Borehole ' + rid + '</b><div>' + U.esc(bh.soil.replace(/_/g, ' ')) + ', bedrock at ' + bh.depth_to_bedrock_m + ' m</div><div class="tip-hint">Linked by URL, not copied</div>');
+          if (!bh) return;
+          showTip(e, '<b>Borehole ' + U.esc(rid) + '</b><div>' + U.esc(bh.soil.replace(/_/g, ' ')) + ', bedrock at ' + bh.depth_to_bedrock_m + ' m</div>');
         }
       });
       map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; hideTip(); });
@@ -309,19 +429,19 @@
     map.on('movestart', hideTip);
   }
 
-  // ---- paint by mode ------------------------------------------------------------------------
   function cellPaint() {
     const m = state.colorBy;
-    if (m === 'class') return [CLASS_COLOR, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 0.74, 1, 0.66, 0.08]];
-    if (m === 'hazard') return [interp(['coalesce', ['feature-state', 'h'], 0], 'hazard'), 0.78];
-    if (m === 'rain') return [interp(['coalesce', ['feature-state', 'r'], 0], 'rain'), 0.78];
-    if (m === 'ground') return [interp(['get', 's'], 'ground'), 0.74];
-    return [interp(['get', 'lp'], 'people'), 0.74];
+    if (m === 'class') return [CLASS_COLOR, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 0.82, 1, 0.72, 0.30]];
+    if (m === 'hazard') return [interp(['coalesce', ['feature-state', 'h'], 0], 'hazard'), 0.82];
+    if (m === 'rain') return [interp(['coalesce', ['feature-state', 'r'], 0], 'rain'), 0.82];
+    if (m === 'ground') return [interp(['get', 's'], 'ground'), 0.78];
+    return [interp(['get', 'lp'], 'people'), 0.78];
   }
   function zonePaint() {
     const m = state.zoneColorBy;
     if (m === 'rain') return interp(['coalesce', ['feature-state', 'r'], 0], 'rain');
     if (m === 'ground') return interp(['get', 's'], 'ground');
+    if (m === 'move') return interp(['coalesce', ['feature-state', 'm'], 0], 'hazard');
     return interp(['coalesce', ['feature-state', 'h'], 0], 'hazard');
   }
 
@@ -331,15 +451,15 @@
 
   const BASE_FILLS = ['park', 'water', 'landcover_ice_shelf', 'landcover_glacier', 'landuse_residential', 'landcover_wood', 'building', 'aeroway-area', 'road_area_pier'];
   function applyBasemap() {
+    if (usingOffline) return;
     const sat = state.basemap === 'satellite';
     setVis('sat', sat);
     setVis('hillshade', state.basemap === 'terrain' || (state.level === 'pilot' && !sat));
     BASE_FILLS.forEach(id => setVis(id, !sat));
     if (map.getLayer('background')) map.setPaintProperty('background', 'background-opacity', sat ? 0 : 1);
-    map.setPaintProperty('hillshade', 'hillshade-exaggeration', state.level === 'pilot' ? 0.6 : 0.42);
+    if (map.getLayer('hillshade')) map.setPaintProperty('hillshade', 'hillshade-exaggeration', state.level === 'pilot' ? 0.6 : 0.42);
   }
 
-  // ---- results -> map -----------------------------------------------------------------------
   function applyCells() {
     const sc = R.screen, n = M.NC;
     const first = !prev.h;
@@ -355,37 +475,55 @@
   function applyPilot() {
     D.zones.forEach((z, i) => {
       const v = R.zh[z.zone_id];
-      map.setFeatureState({ source: 'zones', id: i + 1 }, { h: v.hazard, r: v.rain });
+      map.setFeatureState({ source: 'zones', id: i + 1 }, { h: v.hazard, r: v.rain, m: v.movement ? v.movement.hazard : 0 });
     });
     D.assets.forEach((a, i) => {
       map.setFeatureState({ source: 'assets', id: i + 1 }, { c: M.CODE[U.shownClass(a.asset_id)], sel: state.selAsset === a.asset_id });
     });
     const sel = state.selAsset ? ASSET_INDEX[state.selAsset] : -1;
-    map.setFilter('asset-sel-line', ['all', ['==', ['get', 'kind'], 'line'], ['==', ['id'], sel]]);
+    if (map.getLayer('asset-sel-line')) map.setFilter('asset-sel-line', ['all', ['==', ['get', 'kind'], 'line'], ['==', ['id'], sel]]);
   }
 
   function applyLevel() {
     const eu = state.level === 'europe';
     setVis('cells-fill', true);
     map.setPaintProperty('cells-fill', 'fill-opacity-transition', { duration: 400 });
-    setVis('hot', eu && state.colorBy !== 'class');
+    setVis('hot', eu && (state.colorBy !== 'class' || IS_GLOBAL));
     setVis('cells-hover', eu); setVis('cells-sel', eu);
-    ['zones-fill', 'zones-line', 'asset-sel-line', 'asset-casing', 'asset-line', 'asset-point', 'asset-label', 'landslides', 'boreholes']
+    ['zones-fill', 'zones-line', 'asset-sel-line', 'asset-casing', 'asset-line', 'asset-rail', 'asset-point', 'asset-label', 'landslides', 'boreholes', 'comp-line', 'comp-label']
       .forEach(id => setVis(id, !eu));
     setVis('pilot-valley', true);
     if (!eu) {
       map.setPaintProperty('cells-fill', 'fill-opacity', 0);
       map.setPaintProperty('zones-fill', 'fill-color', zonePaint());
-      const k = state.basemap === 'satellite' ? 0.85 : 1;
-      map.setPaintProperty('zones-fill', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 10, 0.5 * k, 13, 0.36 * k, 15, 0.28 * k]);
+      const k = (!usingOffline && state.basemap === 'satellite') ? 0.85 : 1;
+      map.setPaintProperty('zones-fill', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 8, 0.55 * k, 13, 0.38 * k, 15, 0.30 * k]);
     } else {
       const [color, opacity] = cellPaint();
       map.setPaintProperty('cells-fill', 'fill-color', color);
-      map.setPaintProperty('cells-fill', 'fill-opacity', state.basemap === 'satellite' && typeof opacity === 'number' ? opacity * 0.85 : opacity);
+      map.setPaintProperty('cells-fill', 'fill-opacity', (!usingOffline && state.basemap === 'satellite' && typeof opacity === 'number') ? opacity * 0.85 : opacity);
     }
-    map.setFilter('cells-sel', ['==', ['id'], state.selCell === null ? -1 : state.selCell + 1]);
+    if (map.getLayer('cells-sel')) map.setFilter('cells-sel', ['==', ['id'], state.selCell === null ? -1 : state.selCell + 1]);
+    map.getCanvas().style.cursor = state.pinMode ? 'crosshair' : '';
     pin(eu);
     storm();
+    syncLiveMarker();
+  }
+
+  function syncLiveMarker() {
+    const lp = state.livePoint;
+    if (!lp) {
+      if (liveMarker) { liveMarker.remove(); liveMarker = null; }
+      return;
+    }
+    if (!liveMarker) {
+      const el = document.createElement('div');
+      el.className = 'live-pin';
+      el.innerHTML = U.icon('pin');
+      liveMarker = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([lp.lon, lp.lat]).addTo(map);
+    } else {
+      liveMarker.setLngLat([lp.lon, lp.lat]);
+    }
   }
 
   function pin(show) {
@@ -394,8 +532,8 @@
     const i = M.PILOT_INDEX, el = document.createElement('button');
     el.type = 'button';
     el.className = 'pilot-pin';
-    el.innerHTML = '<span class="pin-dot"></span>Pilot valley' + U.icon('chevron');
-    el.title = 'Open the asset triage for the pilot valley';
+    el.innerHTML = '<span class="pin-dot"></span>' + U.esc(U.NAMES.pilot) + U.icon('chevron');
+    el.title = 'Open corridor triage for ' + U.NAMES.pilot;
     el.addEventListener('click', ev => { ev.stopPropagation(); LST.app.goPilot(); });
     pilotPin = new maplibregl.Marker({ element: el, anchor: 'right', offset: [-6, 0] })
       .setLngLat([D.cells.lon[i], D.cells.lat[i] + STEP / 2]).addTo(map);
@@ -406,7 +544,7 @@
     const show = P.scenario === 'custom' && state.level === 'europe';
     if (!show) {
       if (stormMarker) { stormMarker.remove(); stormMarker = null; }
-      map.getSource('storm').setData({ type: 'FeatureCollection', features: [] });
+      if (map.getSource('storm')) map.getSource('storm').setData({ type: 'FeatureCollection', features: [] });
       return;
     }
     if (!stormMarker) {
@@ -430,8 +568,18 @@
     map.getSource('storm').setData(circleGeo(P.storm.lat, P.storm.lon, P.storm.radius));
   }
 
-  // Called after every change of the store.
-  function refresh(full) {
+  function refresh() {
+    if (!map) return;
+    // Dynamically swap between zero-network offline style and online vector tiles
+    const wantOff = wantOfflineStyle();
+    if (wantOff !== usingOffline) {
+      usingOffline = wantOff;
+      ready = false;
+      prev.h = prev.c = prev.r = null;
+      if (usingOffline && state.is3d) state.is3d = false;
+      map.setStyle(usingOffline ? offlineStyle() : STYLE);
+      return;
+    }
     if (!ready) return;
     applyCells();
     applyPilot();
@@ -439,14 +587,10 @@
     applyLevel();
   }
 
-  // ---- navigation ---------------------------------------------------------------------------
   function goPilot(animate) {
     if (!map) return;
-    map.fitBounds(PILOT_BOUNDS, { padding: 48, duration: animate === false ? 0 : 2400, pitch: state.is3d ? 58 : 0, bearing: state.is3d ? -18 : 0, essential: true });
+    map.fitBounds(PILOT_BOUNDS, { padding: 48, duration: animate === false ? 0 : 2000, pitch: (state.is3d && !usingOffline) ? 58 : 0, bearing: (state.is3d && !usingOffline) ? -18 : 0, essential: true });
   }
-  // fitBounds aims at the Mercator middle of the box (58 deg N for Europe), which on the
-  // globe cuts off the Mediterranean. Aim at the geographic middle instead and find the
-  // largest zoom that keeps the edges of the box inside the padded map.
   function fitView(bounds, pad) {
     const [[w, s], [e, n]] = bounds, c = map.getContainer(), W = c.clientWidth, H = c.clientHeight;
     const center = [(w + e) / 2, (s + n) / 2], edge = [];
@@ -472,21 +616,42 @@
   function goEurope(animate) {
     if (!map) return;
     if (state.is3d) set3d(false, true);
+    if (IS_GLOBAL) {
+      const opts = { center: [8, 28], zoom: 1.75, pitch: 0, bearing: 0 };
+      if (animate === false) map.jumpTo(opts); else map.flyTo(Object.assign(opts, { duration: 1500, essential: true }));
+      return;
+    }
     const v = fitView(EU_BOUNDS, euPad());
     if (animate === false) map.jumpTo({ center: v.center, zoom: v.zoom, pitch: 0, bearing: 0 });
-    else map.flyTo({ center: v.center, zoom: v.zoom, pitch: 0, bearing: 0, duration: 1800, essential: true });
+    else map.flyTo({ center: v.center, zoom: v.zoom, pitch: 0, bearing: 0, duration: 1600, essential: true });
+  }
+  const REGIONS = {
+    world: { center: [8, 28], zoom: 1.75 },
+    europe: { center: [10, 48], zoom: 3.8 },
+    americas: { center: [-98, 36], zoom: 2.8 },
+    asia: { center: [102, 22], zoom: 3.0 },
+  };
+  function flyToRegion(name) {
+    if (!map || !REGIONS[name]) return;
+    if (state.level !== 'europe') U.set({ level: 'europe', selAsset: null }, { recompute: false });
+    map.flyTo(Object.assign({}, REGIONS[name], { pitch: 0, bearing: 0, duration: 1400, essential: true }));
   }
   function flyToCell(i) {
     if (!map) return;
     const C = D.cells;
-    map.flyTo({ center: [C.lon[i] + STEP / 2, C.lat[i] + STEP / 2], zoom: Math.max(map.getZoom(), 5.2), duration: 1200, essential: true });
+    map.flyTo({ center: [C.lon[i] + STEP / 2, C.lat[i] + STEP / 2], zoom: Math.max(map.getZoom(), 5.0), duration: 1100, essential: true });
   }
   function flyToAsset(id) {
     if (!map) return;
     const a = M.ASSET[id], [lat, lon] = M.midpoint(a);
-    map.easeTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 12.6), duration: 800 });
+    map.easeTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 11.2), duration: 800 });
   }
   function set3d(on, silent) {
+    if (on && usingOffline) {
+      U.toast('3D terrain tiles require online tiles — using flat offline map');
+      state.is3d = false;
+      return;
+    }
     state.is3d = on;
     if (!map) return;
     if (on) {
@@ -499,5 +664,8 @@
   }
   function resize() { if (map) map.resize(); }
 
-  LST.map = { init, refresh, goPilot, goEurope, flyToCell, flyToAsset, set3d, resize, RAMP, STOPS, get: () => map, isReady: () => ready };
+  LST.map = {
+    init, refresh, goPilot, goEurope, flyToRegion, flyToCell, flyToAsset, set3d, resize,
+    RAMP, STOPS, IS_GLOBAL, isOffline: () => usingOffline, get: () => map, isReady: () => ready,
+  };
 })();

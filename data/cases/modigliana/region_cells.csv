@@ -1,0 +1,37 @@
+cell_id,lat_min,lat_max,lon_min,lon_max,susceptibility,population,near,country,terrain,event_count,fatalities,top_cause,top_category,elevation_m
+E011.0N42.5,42.5,43.0,11.0,11.5,1.79,185300,110 km from Florence,Italy,natural_slope,0,0,downpour,landslide,68.0
+E011.5N42.5,42.5,43.0,11.5,12.0,2.38,224800,110 km from Rome,Italy,natural_slope,0,0,downpour,landslide,444.0
+E012.0N42.5,42.5,43.0,12.0,12.5,1.9,237200,100 km from Rome,Italy,natural_slope,0,0,downpour,landslide,342.0
+E012.5N42.5,42.5,43.0,12.5,13.0,3.25,118700,70 km from L'Aquila,Italy,natural_slope,0,0,downpour,landslide,300.0
+E013.0N42.5,42.5,43.0,13.0,13.5,4.05,119000,near L'Aquila,Italy,deforested_slope,0,0,snowfall_snowmelt,landslide,1415.0
+E010.5N43.0,43.0,43.5,10.5,11.0,2.2,266600,70 km from Florence,Italy,natural_slope,0,0,downpour,landslide,475.0
+E011.0N43.0,43.0,43.5,11.0,11.5,2.18,42867,"Tuscany, Italy",Italy,natural_slope,1,0,downpour,landslide,185.0
+E011.5N43.0,43.0,43.5,11.5,12.0,2.59,268600,70 km from Florence,Italy,retaining_wall,0,0,rain,landslide,296.0
+E012.0N43.0,43.0,43.5,12.0,12.5,2.87,4410,"Umbria, Italy",Italy,retaining_wall,1,0,rain,landslide,654.0
+E012.5N43.0,43.0,43.5,12.5,13.0,4.2,23230,"The Marches, Italy",Italy,natural_slope,1,0,downpour,landslide,436.0
+E013.0N43.0,43.0,43.5,13.0,13.5,3.78,135600,100 km from L'Aquila,Italy,natural_slope,0,0,downpour,landslide,294.0
+E010.0N43.5,43.5,44.0,10.0,10.5,3.93,137200,80 km from Florence,Italy,natural_slope,0,0,downpour,landslide,0.0
+E010.5N43.5,43.5,44.0,10.5,11.0,3.99,209500,near Florence,Italy,natural_slope,0,0,downpour,mudslide,89.0
+E011.0N43.5,43.5,44.0,11.0,11.5,2.55,1194300,near Florence,Italy,natural_slope,0,0,downpour,landslide,122.0
+E011.5N43.5,43.5,44.0,11.5,12.0,2.77,173200,near Florence,Italy,natural_slope,0,0,downpour,landslide,405.0
+E012.0N43.5,43.5,44.0,12.0,12.5,3.07,139100,80 km from Florence,Italy,retaining_wall,0,0,rain,landslide,824.0
+E012.5N43.5,43.5,44.0,12.5,13.0,2.66,211200,120 km from Florence,Italy,natural_slope,0,0,downpour,landslide,225.0
+E013.0N43.5,43.5,44.0,13.0,13.5,1.79,169900,160 km from L'Aquila,Italy,natural_slope,0,0,downpour,landslide,0.0
+E009.5N44.0,44.0,44.5,9.5,10.0,4.85,22983,"Liguria, Italy",Italy,natural_slope,4,0,downpour,landslide,279.0
+E010.0N44.0,44.0,44.5,10.0,10.5,5.0,74806,"Tuscany, Italy",Italy,natural_slope,2,4,downpour,mudslide,1611.0
+E010.5N44.0,44.0,44.5,10.5,11.0,4.57,81600,near Bologna,Italy,natural_slope,0,0,downpour,mudslide,895.0
+E011.0N44.0,44.0,44.5,11.0,11.5,3.49,2001,"Emilia-Romagna, Italy",Italy,natural_slope,1,0,downpour,landslide,778.0
+E011.5N44.0,44.0,44.5,11.5,12.0,4.27,196700,near Bologna,Italy,natural_slope,0,0,downpour,landslide,147.0
+E012.0N44.0,44.0,44.5,12.0,12.5,2.51,201300,80 km from Bologna,Italy,natural_slope,0,0,downpour,landslide,10.0
+E009.5N44.5,44.5,45.0,9.5,10.0,4.23,224700,70 km from Genoa,Italy,natural_slope,0,0,downpour,landslide,536.0
+E010.0N44.5,44.5,45.0,10.0,10.5,3.95,117300,90 km from Bologna,Italy,natural_slope,0,0,downpour,landslide,113.0
+E010.5N44.5,44.5,45.0,10.5,11.0,3.93,122600,near Bologna,Italy,natural_slope,0,0,downpour,landslide,33.0
+E011.0N44.5,44.5,45.0,11.0,11.5,2.63,133000,near Bologna,Italy,natural_slope,0,0,downpour,landslide,15.0
+E011.5N44.5,44.5,45.0,11.5,12.0,2.42,144200,near Bologna,Italy,natural_slope,0,0,downpour,landslide,3.0
+E012.0N44.5,44.5,45.0,12.0,12.5,1.27,153100,80 km from Bologna,Italy,natural_slope,0,0,downpour,landslide,0.0
+E009.5N45.0,45.0,45.5,9.5,10.0,1.93,216200,near Milan,Italy,natural_slope,0,0,downpour,landslide,54.0
+E010.0N45.0,45.0,45.5,10.0,10.5,1.95,241000,90 km from Milan,Italy,natural_slope,0,0,downpour,landslide,45.0
+E010.5N45.0,45.0,45.5,10.5,11.0,1.21,144500,100 km from Trento,Italy,natural_slope,0,0,downpour,landslide,38.0
+E011.0N45.0,45.0,45.5,11.0,11.5,1.08,169400,80 km from Bologna,Italy,natural_slope,0,0,downpour,landslide,16.0
+E011.5N45.0,45.0,45.5,11.5,12.0,1.05,194100,90 km from Bologna,Italy,natural_slope,0,0,downpour,landslide,18.0
+E012.0N45.0,45.0,45.5,12.0,12.5,1.03,218100,100 km from Belluno,Italy,natural_slope,0,0,downpour,landslide,0.0

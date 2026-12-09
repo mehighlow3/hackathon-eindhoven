@@ -11,4 +11,5 @@ Team 1 (element Earth, domain Linked Data & Data Spaces) builds an **autonomous 
 - [[Data sources]]: example data in use today, and the candidate real sources to check.
 - Deliverable draft: `src/landslide_triage/` builds the website in `build/site/` from example data (`python -m landslide_triage serve`); how to run it is in the README.
 - [[Design benchmark]]: the hazard and climate-risk sites the website learns from, and what it takes from each.
+- [[Case studies]]: the two pitch cases, Brienz/Brinzauls (improve on a monitored slope) and Modigliana (apply where nothing exists): facts, data in hand and missing, model changes they need.
 - Sources: transcripts of the keynotes, the tutorial and the brainstorm are in `raw/transcripts/`; event material is in `raw/event/`.

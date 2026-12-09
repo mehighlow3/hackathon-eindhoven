@@ -1,4 +1,4 @@
-/* Assets & actions page: the triage table and the budget planner. */
+/* Assets & actions page: triage table with predicted failure types and budget planner. */
 (function () {
   'use strict';
   const LST = window.LST, M = LST.model, U = LST.ui, D = window.LST_DATA;
@@ -6,21 +6,22 @@
   const $ = U.$;
   let built = false;
   const view = { cls: 'all', type: 'all', q: '', sort: 'level', dir: 1, open: new Set() };
-  const TYPES = [['all', 'All types'], ['road_segment', 'Roads'], ['bridge', 'Bridge'], ['settlement', 'Settlements'], ['building', 'Buildings']];
+  const TYPES = [['all', 'All types'], ['road_segment', 'Roads'], ['bridge', 'Bridges'], ['railway_segment', 'Railway'], ['settlement', 'Settlements'], ['building', 'Buildings']];
+  const isBlast = p => p.category === 'excavation';
   const LEVEL_ORDER = { RED: 0, AMBER: 1, GREEN: 2 };
 
   const full = a => LST.pages.map.fullAccess(a);
 
   function drivers(r) {
     const tags = [];
-    const z = D.zones.find(x => x.zone_id === r.zone);
-    if (z) tags.push('ground ' + z.susceptibility + '/5');
-    tags.push(Math.round(r.rain) + ' mm');
-    if (r.drought) tags.push(Math.round(r.dry) + ' dry days');
-    r.evidence.forEach(ev => {
-      if (ev.kind === 'borehole') tags.push(ev.value.split(',')[0].replace(/_/g, ' '));
-      if (ev.kind === 'inspection' && U.canSeeInspections() && /crack|block/i.test(r.reasons.find(x => /^Operator inspection/.test(x)) || '')) tags.push('inspection: defects');
-    });
+    if (r.prediction) {
+      tags.push(r.prediction.top_category_label + ' (' + Math.round(r.prediction.category_probs[r.prediction.top_category] * 100) + '%)');
+      tags.push(r.prediction.active_cause_label);
+    }
+    if (r.movement) tags.push(r.movement.name + ': ' + (r.movement.stage || r.movement.class_name));
+    tags.push(Math.round(r.rain) + ' mm/72 h');
+    if (r.ant14 >= 60) tags.push(Math.round(r.ant14) + ' mm wet');
+    if (r.drought) tags.push(Math.round(r.dry) + ' dry d');
     const n = r.evidence.filter(ev => ev.kind === 'landslide').length;
     if (n) tags.push(n + ' past slide' + (n > 1 ? 's' : ''));
     return tags;
@@ -66,14 +67,16 @@
   function th(key, label, cls) {
     const on = view.sort === key;
     return '<th class="' + (cls || '') + '"><button type="button" data-sort="' + key + '" aria-sort="' + (on ? (view.dir > 0 ? 'ascending' : 'descending') : 'none') + '">' + label +
-      (on ? icon(view.dir > 0 ? 'chevronDown' : 'chevronDown', '') : '') + '</button></th>';
+      (on ? icon('chevronDown', '') : '') + '</button></th>';
   }
 
   function drawer(r) {
     const a = r.asset;
-    if (!full(a)) return '<tr class="drawer"><td colspan="8"><div class="citizen-msg c-' + U.shownClass(r.id).toLowerCase() + '" style="margin-top:12px">' + esc(M.citizenMessage(a.type, U.shownClass(r.id))) + '</div><p class="p-note">The road operator sees settlements and buildings by level only.</p></td></tr>';
+    if (!full(a)) return '<tr class="drawer"><td colspan="8"><div class="citizen-msg c-' + U.shownClass(r.id).toLowerCase() + '" style="margin-top:12px">' + esc(M.citizenMessage(a.type, U.shownClass(r.id))) + '</div><p class="p-note">The transport operator sees settlements and buildings by level only.</p></td></tr>';
     const mp = LST.pages.map;
-    return '<tr class="drawer"><td colspan="8"><div class="drawer-grid">' +
+    return '<tr class="drawer"><td colspan="8">' +
+      (r.prediction ? mp.predictionBlock(r.prediction, null) : '') +
+      '<div class="drawer-grid">' +
       '<div><h4>Why</h4><ul class="reasons">' + r.reasons.filter(x => U.canSeeInspections() || !/^Operator inspection/.test(x)).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
       '<p class="p-note" style="margin-top:10px">Exposure ' + r.exposure.toFixed(2) + ' · confidence ' + fmt.pct(r.confidence) + ' · zone ' + r.zone + '</p></div>' +
       '<div>' + mp.actionsHtml(r) + '</div>' +
@@ -92,7 +95,7 @@
       return;
     }
     let h = '<table class="tbl"><thead><tr>' + th('level', 'Level') + th('name', 'Asset') + th('hazard', 'Hazard', 'num') + th('risk', 'Risk', 'num') + th('confidence', 'Confidence', 'num') +
-      '<th>Main drivers</th><th>Next step</th><th><span class="sr-only">Open</span></th></tr></thead><tbody>';
+      '<th>Predicted outcome &amp; drivers</th><th>Next step</th><th><span class="sr-only">Open</span></th></tr></thead><tbody>';
     list.forEach(r => {
       const a = r.asset, c = U.shownClass(r.id), open = view.open.has(r.id), f = full(a);
       const next = (M.immediateActions(a, { cls: c }, R.stormRain).find(x => x.allowed) || {}).name || '';
@@ -111,31 +114,38 @@
     $('#as-table').innerHTML = h;
   }
 
+  function budgetMax() {
+    const steps = M.K.BUDGET_STEPS;
+    return steps[steps.length - 1] || 3000000;
+  }
+
   function planner() {
     const box = $('#planner');
     if (U.isCitizen()) {
-      box.innerHTML = '<h2 id="pl-title">' + icon('euro') + 'Budget planner</h2><p>The planner is for civil protection staff and the road operator. Switch "View as" in the header to see it.</p>';
+      box.innerHTML = '<h2 id="pl-title">' + icon('euro') + 'Budget planner</h2><p>The planner is for civil protection staff and transport operators. Switch "View as" in the header to see it.</p>';
       return;
     }
     const pl = R.plan, ug = R.unguarded, b = state.budget;
     const removed = pl.risk_before ? (pl.risk_before - pl.risk_after) / pl.risk_before : 0;
     const assets = M.ASSET;
-    const blasts = ug.picks.filter(x => x.measure_id === 'M7');
-    let h = '<div class="pl-head"><div><h2 id="pl-title">' + icon('euro') + 'Budget planner</h2><p>Which measures remove the most risk for the money? Per asset, one main measure plus one monitoring measure, from the ones the guardrails allow.</p></div>' +
+    const blasts = ug.picks.filter(isBlast);
+    const bmax = budgetMax(), bstep = Math.max(M.K.UNIT, Math.round(bmax / 300 / M.K.UNIT) * M.K.UNIT);
+    let h = '<div class="pl-head"><div><h2 id="pl-title">' + icon('euro') + 'Budget planner</h2><p>Exact multiple-choice knapsack across guardrail-compliant measures (one main measure + one monitoring measure per asset).</p></div>' +
       '<a class="link-arrow" href="#/method/me-plan">How the planner decides' + icon('arrow') + '</a></div>' +
       '<div class="pl-grid"><div class="pl-controls">' +
       '<div class="ctl-top"><label for="pl-budget">Budget</label><span class="budget-val" id="pl-val">' + fmt.eur(b) + '</span></div>' +
-      '<input type="range" id="pl-budget" min="0" max="3000000" step="50000" value="' + b + '" style="--fill:' + (b / 3e6 * 100) + '%" aria-label="Budget">' +
-      '<div class="ctl-scale"><span>€0</span><span>€1.5 M</span><span>€3 M</span></div>' +
+      '<input type="range" id="pl-budget" min="0" max="' + bmax + '" step="' + bstep + '" value="' + b + '" style="--fill:' + (b / bmax * 100) + '%" aria-label="Budget">' +
+      '<div class="ctl-scale"><span>€0</span><span>' + fmt.eur(bmax / 2) + '</span><span>' + fmt.eur(bmax) + '</span></div>' +
+      (D.case && D.case.budget_note ? '<p class="p-note">' + esc(D.case.budget_note) + '</p>' : '') +
       '<div class="ba"><div class="box"><span>Act now, before</span><b>' + pl.red_before + '</b></div><span class="arrow">' + icon('arrow') + '</span><div class="box"><span>after the plan</span><b>' + pl.red_after + '</b></div></div>' +
       '<div class="risk-bar" title="Total risk kept and removed"><div class="kept" style="width:' + (100 - removed * 100).toFixed(1) + '%"></div><div class="removed" style="width:' + (removed * 100).toFixed(1) + '%"></div></div>' +
       '<div class="risk-cap"><span>Total risk ' + pl.risk_before.toFixed(2) + ' → ' + pl.risk_after.toFixed(2) + '</span><b>' + fmt.pct(removed) + ' removed</b></div>' +
       '<div style="display:grid;gap:10px;margin-top:14px">' +
       '<label class="switch"><input type="checkbox" id="pl-after"' + (state.showAfter ? ' checked' : '') + '><span></span>Show the map and table after the plan</label>' +
       '<label class="switch"><input type="checkbox" id="pl-guard"' + (state.guardrails ? ' checked' : '') + '><span></span>' + (state.guardrails ? 'Guardrails on: rules G1–G5 check every measure' : 'Guardrails off') + '</label></div>';
-    if (!state.guardrails) {
-      h += '<div class="warn">' + icon('alert') + '<div><b>Guardrails are off.</b> The optimiser now picks <b>controlled blasting</b> on ' + blasts.length + ' unstable slope' + (blasts.length === 1 ? '' : 's') +
-        ' because it is cheap. Rule G4 exists because blasting can trigger the very slide it is meant to prevent.</div></div>';
+    if (!state.guardrails && blasts.length) {
+      h += '<div class="warn">' + icon('alert') + '<div><b>Guardrails are off.</b> The optimiser now picks <b>controlled blasting / toe excavation</b> on ' + blasts.length + ' unstable slope' + (blasts.length === 1 ? '' : 's') +
+        ' because it is cheap. Rule G4 blocks it everywhere.</div></div>';
     } else if (blasts.length) {
       h += '<div class="good">' + icon('shield') + '<div>Without rule G4, the optimiser would blast ' + blasts.length + ' unstable slope' + (blasts.length === 1 ? '' : 's') + ' to save money. Guardrails keep that off the list.</div></div>';
     }
@@ -147,9 +157,9 @@
     const before = id => (R.byId[id] || {}).cls, after = id => pl.after[id] || before(id);
     h += ids.length ? '<ul class="pick-list">' + ids.map(id => {
       const a = assets[id], sum = byAsset[id].reduce((s, p) => s + p.cost, 0), b0 = before(id), b1 = after(id);
-      return '<li class="pick' + (byAsset[id].some(p => p.measure_id === 'M7') ? ' bad' : '') + '"><div class="pick-head"><span class="li-ic c-' + String(b1).toLowerCase() + '">' + icon(U.assetIcon(a)) + '</span>' +
+      return '<li class="pick' + (byAsset[id].some(isBlast) ? ' bad' : '') + '"><div class="pick-head"><span class="li-ic c-' + String(b1).toLowerCase() + '">' + icon(U.assetIcon(a)) + '</span>' +
         '<div class="pick-name"><b>' + esc(a.name) + '</b><span class="pick-lv">' + U.badge(b0, { small: true }) + (b1 !== b0 ? icon('arrow') + U.badge(b1, { small: true }) : '<small>stays</small>') + '</span></div><b class="pick-sum">' + fmt.eur(sum) + '</b></div>' +
-        '<ul>' + byAsset[id].map(p => '<li' + (p.measure_id === 'M7' ? ' class="bad"' : '') + '><span>' + esc(p.name) + '</span><span>' + fmt.eur(p.cost) + '</span></li>').join('') + '</ul></li>';
+        '<ul>' + byAsset[id].map(p => '<li' + (isBlast(p) ? ' class="bad"' : '') + '><span>' + esc(p.name) + '</span><span>' + fmt.eur(p.cost) + '</span></li>').join('') + '</ul></li>';
     }).join('') + '</ul>'
       : '<p class="muted" style="font-size:13px">No measures: ' + (b ? 'nothing at level 2 or 3 to fix.' : 'move the slider to set a budget.') + '</p>';
     h += '</div></div>';
@@ -184,8 +194,8 @@
     });
     $('#planner').addEventListener('input', e => {
       if (e.target.id === 'pl-budget') {
-        const v = Number(e.target.value);
-        e.target.style.setProperty('--fill', (v / 3e6 * 100) + '%');
+        const v = Number(e.target.value), bmax = budgetMax();
+        e.target.style.setProperty('--fill', (v / bmax * 100) + '%');
         $('#pl-val').textContent = fmt.eur(v);
         U.set({ budget: v });
       }
@@ -206,7 +216,6 @@
     const active = document.activeElement && document.activeElement.id === 'pl-budget';
     if (!active) planner();
     else {
-      // keep the slider under the pointer: update everything but the input itself
       const keep = $('#pl-budget');
       planner();
       const fresh = $('#pl-budget');
