@@ -60,8 +60,7 @@
       '<div class="chips" role="group" aria-label="Filter by level">' + cls.map(c => '<button type="button" class="chip' + (view.cls === c[0] ? ' on' : '') + '" data-cls="' + c[0] + '">' +
         (c[0] !== 'all' ? '<span class="cdot" style="background:' + U.CLS[c[0]].color + '"></span>' : '') + c[1] + ' <span class="n">' + cnt(c[0]) + '</span></button>').join('') + '</div>' +
       '<select id="as-type" aria-label="Filter by type">' + types.map(x => '<option value="' + x[0] + '"' + (view.type === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select>' +
-      '<div class="search">' + icon('search') + '<input type="search" id="as-q" placeholder="Search assets" value="' + esc(view.q) + '" aria-label="Search assets"></div>' +
-      (U.isCitizen() ? '' : '<label class="switch" style="margin-left:auto"><input type="checkbox" id="as-after"' + (state.showAfter ? ' checked' : '') + '><span></span>After the plan</label>');
+      '<div class="search">' + icon('search') + '<input type="search" id="as-q" placeholder="Search assets" value="' + esc(view.q) + '" aria-label="Search assets"></div>';
   }
 
   function th(key, label, cls) {
@@ -205,9 +204,20 @@
       if (e.target.id === 'pl-guard') U.set({ guardrails: e.target.checked });
     });
     $('#as-to-map').addEventListener('click', e => { e.preventDefault(); LST.app.goPilot(); });
+    const ab = $('#as-bulletin');
+    if (ab) ab.addEventListener('click', () => {
+      if (LST.pages.map && LST.pages.map.showBulletin) LST.pages.map.showBulletin();
+    });
   }
 
   function render() {
+    const ab = $('#as-bulletin');
+    if (ab) ab.hidden = !state.blackout;
+    const eb = $('#as-eyebrow');
+    if (eb) {
+      const mb = U.modeBadge(state.P);
+      eb.innerHTML = '<span class="mode-tag ' + mb.cls + '">' + mb.tag + '</span> · Level 2 · ' + esc(D.pilot.name) + ' · ' + esc(U.scenarioLine(state.P));
+    }
     kpis();
     const q = document.activeElement && document.activeElement.id === 'as-q';
     toolbar();

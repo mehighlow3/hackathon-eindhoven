@@ -75,14 +75,14 @@
 
   function renderHeader() {
     const P = state.P, R = U.R;
-    const worst = R.europe.red ? U.CLS.RED.color : R.europe.amber ? U.CLS.AMBER.color : U.CLS.GREEN.color;
-    const sc = U.SCEN[P.scenario] || U.SCEN.custom;
-    $('#scen-pill').innerHTML = '<span class="dot" style="background:' + worst + '"></span>' + icon(sc.icon) + '<span>' + U.esc(U.scenarioLine(P)) + '</span>';
+    const mb = U.modeBadge(P);
+    const pill = $('#scen-pill');
+    if (pill) {
+      pill.className = 'scen-pill ' + mb.cls;
+      pill.innerHTML = '<span class="mode-tag">' + mb.tag + '</span><span>' + U.esc(U.scenarioLine(P)) + '</span>';
+    }
     const fm = (D.meta && D.meta.forecastMeta) || {};
-    const statusBadge = fm.forecast_start
-      ? '<a class="live-pill" style="display:inline-block;margin-left:auto" href="#/data">Live · ' + U.esc(fm.forecast_start) + '</a>'
-      : '';
-    $('#nav-status').innerHTML = '<span class="dot" style="background:' + worst + '"></span>Forecast: <b>' + U.esc(U.scenarioLine(P)) + '</b>' + statusBadge;
+    $('#nav-status').innerHTML = '<span class="mode-tag ' + mb.cls + '">' + mb.tag + '</span> <b>' + U.esc(U.scenarioLine(P)) + '</b>';
     $('#role').value = state.role;
     const bBtn = $('#blackout-btn');
     if (bBtn) {
@@ -95,7 +95,7 @@
       bar.hidden = !state.blackout;
       if (state.blackout) {
         const fcWin = fm.forecast_start ? (fm.forecast_start + ' → ' + (fm.forecast_end || '')) : 'cached scenarios';
-        const gTxt = P.gaugeRain !== null && P.gaugeRain !== undefined ? (' · Local input: <b>' + Math.round(P.gaugeRain) + ' mm/72 h</b>') : '';
+        const gTxt = M.hasCorridorGauge(P) ? (' · ' + U.esc(U.NAMES.pilot) + ' gauge: <b>' + Math.round(P.gaugeRain) + ' mm/72 h</b>') : '';
         bar.innerHTML = '<span class="bb-msg">' + icon('wifiOff') + '<b>BLACKOUT MODE</b> · 0 external APIs/tiles · Local cache (' +
           U.esc(fcWin) + ')' + gTxt + '</span>' +
           '<span class="bb-acts"><button type="button" class="btn btn-sm" id="bb-bulletin">' + icon('fileText') + 'Radio / SMS bulletin</button>' +
@@ -162,20 +162,21 @@
     const bBtn = $('#blackout-btn');
     if (bBtn) bBtn.addEventListener('click', () => {
       const next = !state.blackout;
-      U.set({ blackout: next, basemap: next ? 'offline' : (state.basemap === 'offline' ? 'light' : state.basemap) }, { recompute: false });
-      U.toast(next ? 'Internet Blackout Mode ON — 0 external requests, bundled map & local inputs active' : 'Online mode restored');
+      U.setBlackout(next);
+      U.toast(next ? 'Internet Blackout Mode ON — 0 external requests, bundled map & local corridor sensors active' : 'Online mode restored — local sensor overrides cleared');
     });
     const bar = $('#blackout-bar');
     if (bar) bar.addEventListener('click', e => {
       if (e.target.closest('#bb-exit')) {
-        U.set({ blackout: false, basemap: state.basemap === 'offline' ? 'light' : state.basemap }, { recompute: false });
+        U.setBlackout(false);
+        U.toast('Online mode restored — local sensor overrides cleared');
       } else if (e.target.closest('#bb-bulletin')) {
         if (LST.pages.map && LST.pages.map.showBulletin) LST.pages.map.showBulletin();
         else { location.hash = '#/map'; setTimeout(() => { if (LST.pages.map && LST.pages.map.showBulletin) LST.pages.map.showBulletin(); }, 150); }
       }
     });
     window.addEventListener('offline', () => {
-      U.set({ blackout: true, basemap: 'offline' }, { recompute: false });
+      U.setBlackout(true);
       U.toast('Connection lost — switched automatically to local Blackout Mode');
     });
     window.addEventListener('online', () => {

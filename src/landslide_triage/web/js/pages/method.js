@@ -142,10 +142,58 @@
         '<td>' + m.applies_to.map(t => t === 'any' ? 'any asset' : U.TYPE[t].label.toLowerCase()).join(', ') + '</td><td>' + cat[m.category] + '</td><td class="num">' + fmt.eur(m.cost_eur) + (m.cost_source ? '<br><small class="muted">' + esc(m.cost_source) + '</small>' : '') + '</td><td class="num">' + Math.round(m.hazard_reduction * 100) + ' %</td></tr>').join('') + '</tbody>';
   }
 
+  const THR_SLIDERS = [
+    { id: 'mt-thr', key: 'rainThreshold', label: 'Full trigger at', min: 70, max: 240, step: 5, out: v => v + ' mm / 72 h' },
+    { id: 'mt-dd', key: 'droughtDays', label: 'Drought counts from', min: 10, max: 50, step: 1, out: v => v + ' dry days' },
+    { id: 'mt-amp', key: 'droughtAmp', label: 'Drought amplifier', min: 1, max: 2.2, step: 0.05, out: v => '×' + Number(v).toFixed(2) },
+    { id: 'mt-rh', key: 'redHazard', label: 'Act now: hazard ≥', min: 0.3, max: 0.95, step: 0.01, out: v => Number(v).toFixed(2) },
+    { id: 'mt-rr', key: 'redRisk', label: 'Act now: risk ≥', min: 0.2, max: 0.9, step: 0.01, out: v => Number(v).toFixed(2) },
+    { id: 'mt-ah', key: 'amberHazard', label: 'Inspect: hazard ≥', min: 0.2, max: 0.9, step: 0.01, out: v => Number(v).toFixed(2) },
+    { id: 'mt-ar', key: 'amberRisk', label: 'Inspect: risk ≥', min: 0.1, max: 0.8, step: 0.01, out: v => Number(v).toFixed(2) },
+  ];
+
+  function buildThresholds() {
+    const box = $('#me-thresholds');
+    if (!box) return;
+    box.innerHTML =
+      '<div class="chart-head"><div><h3>Calibrated model thresholds</h3>' +
+      '<p class="muted" style="font-size:13px;margin:2px 0 0">Defaults are inferred from 3,901 NASA GLC × NASA POWER events. Adjusting these updates the curves, matrix, and map live.</p></div>' +
+      '<button type="button" class="btn btn-sm" id="mt-reset">' + icon('reset') + 'Restore inferred defaults</button></div>' +
+      '<div class="thr-panel">' +
+      THR_SLIDERS.map(o =>
+        '<div class="ctl"><div class="ctl-top"><label for="' + o.id + '">' + o.label + '</label><output id="' + o.id + '-out"></output></div>' +
+        '<input type="range" id="' + o.id + '" min="' + o.min + '" max="' + o.max + '" step="' + o.step + '"></div>'
+      ).join('') + '</div>';
+    THR_SLIDERS.forEach(o => {
+      const el = $('#' + o.id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        U.set({ P: { [o.key]: Number(el.value) } });
+      });
+    });
+    $('#mt-reset').addEventListener('click', () => {
+      const d = M.defaults();
+      U.set({ P: { rainThreshold: d.rainThreshold, droughtDays: d.droughtDays, droughtAmp: d.droughtAmp, redHazard: d.redHazard, redRisk: d.redRisk, amberHazard: d.amberHazard, amberRisk: d.amberRisk } });
+      U.toast('Restored inferred NASA GLC thresholds');
+    });
+  }
+
+  function syncThresholds() {
+    THR_SLIDERS.forEach(o => {
+      const el = $('#' + o.id), out = $('#' + o.id + '-out');
+      if (!el) return;
+      const v = state.P[o.key];
+      if (document.activeElement !== el) el.value = v;
+      el.style.setProperty('--fill', Math.max(0, Math.min(100, (Number(el.value) - o.min) / (o.max - o.min) * 100)) + '%');
+      if (out) out.textContent = o.out(v);
+    });
+  }
+
   function values() {
     const P = state.P, set = (cls, v) => U.$$('.' + cls).forEach(e => { e.textContent = v; });
     set('v-thr', P.rainThreshold); set('v-dd', P.droughtDays); set('v-amp', P.droughtAmp.toFixed(2));
     set('v-rh', P.redHazard.toFixed(2)); set('v-rr', P.redRisk.toFixed(2)); set('v-ah', P.amberHazard.toFixed(2)); set('v-ar', P.amberRisk.toFixed(2));
+    syncThresholds();
   }
 
   function modelCheck() {
@@ -174,6 +222,7 @@
     built = true;
     patternTables();
     buildSandbox();
+    buildThresholds();
     factors();
     rules();
     measures();

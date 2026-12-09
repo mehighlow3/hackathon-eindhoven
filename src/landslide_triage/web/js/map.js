@@ -541,7 +541,7 @@
 
   function storm() {
     const P = state.P;
-    const show = P.scenario === 'custom' && state.level === 'europe';
+    const show = P.mode === 'whatif' && P.scenario === 'custom' && state.level === 'europe';
     if (!show) {
       if (stormMarker) { stormMarker.remove(); stormMarker = null; }
       if (map.getSource('storm')) map.getSource('storm').setData({ type: 'FeatureCollection', features: [] });

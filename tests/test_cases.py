@@ -104,6 +104,10 @@ def test_brienz_without_movement_would_stay_green(brienz):
 def test_modigliana_storm_turns_the_bridges_red():
     data = load_all(ROOT, MODIGLIANA)
     assert not data.compartments and not data.movement
+    assert len(data.assets) >= 18
+    assert len(data.landslides) >= 20
+    assert "drought_storm" not in data.scenario_ids()
+    assert {"storm1", "calm", "storm", "live_forecast", "peak_7d"}.issubset(set(data.scenario_ids()))
     assert {r.triage_class for r in triage(data, "calm")} == {"GREEN"}
     storm = {r.asset_id: r.triage_class for r in triage(data, "storm")}
     assert storm["OSM-310768062"] == "RED" and storm["OSM-515316854"] == "RED"

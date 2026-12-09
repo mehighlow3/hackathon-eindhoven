@@ -27,8 +27,7 @@
   </nav>
   <div class="top-tools">
     <button class="blackout-btn" id="blackout-btn" type="button" title="Toggle Internet Blackout / Air-Gapped Offline Mode (0 external APIs or tile servers)"></button>
-    <a class="live-pill" href="#/data" title="Powered by real NASA Global Landslide Catalog, NASA POWER history, and Open-Meteo forecasts (cached locally).">Real data</a>
-    <button class="scen-pill" id="scen-pill" type="button" title="The forecast or scenario shown on every page. Change it on the live map."></button>
+    <button class="scen-pill" id="scen-pill" type="button" title="Active mode and forecast/scenario. Click to switch on the live map."></button>
     <label class="role-select"><span>View as</span>
       <select id="role" aria-label="View as">
         <option value="authority">Civil protection</option>
@@ -62,7 +61,7 @@
     </div>
     <div class="hero-card card" aria-live="polite">
       <div class="hero-card-head">
-        <div><p class="eyebrow">Live forecast status</p><h2 id="ov-scen-title">Live 72 h forecast</h2></div>
+        <div><p class="eyebrow" id="ov-mode-eyebrow">Live forecast status</p><h2 id="ov-scen-title">Live 72 h forecast</h2></div>
         <a class="btn btn-sm" href="#/map">Inspect on map<i data-icon="arrow"></i></a>
       </div>
       <div class="dotmap-wrap"><canvas id="ov-dots" aria-label="Screening cells coloured by forecast triage level" role="img"></canvas>
@@ -153,10 +152,10 @@
       <p class="lead">Every road, bridge, railway and settlement in <span class="name-pilot">the corridor</span>, ranked with its predicted landslide mechanism, scale, guardrail-checked actions, and traceable real evidence.</p>
     </div>
     <div class="page-head-side">
+      <button class="btn" type="button" id="as-bulletin" hidden><i data-icon="fileText"></i>Radio / SMS bulletin</button>
       <a class="btn" href="#/map" id="as-to-map"><i data-icon="map"></i>Show on the map</a>
     </div>
   </header>
-<div class="blackout-bar" id="blackout-bar" hidden role="status"></div>
   <div class="kpis kpis-4" id="as-kpis"></div>
   <div class="as-grid">
     <div class="card card-flush">
@@ -176,7 +175,6 @@
       <p class="lead">100% real data: NASA Global Landslide Catalog, NASA POWER MERRA-2 archive, Open-Meteo Forecast &amp; DEM APIs, OpenStreetMap, and regional hazard maps — linked in an RDF knowledge graph you can query and download.</p>
     </div>
   </header>
-<div class="blackout-bar" id="blackout-bar" hidden role="status"></div>
   <div class="with-toc">
     <nav class="toc" aria-label="On this page">
       <p class="toc-title">On this page</p>
@@ -224,7 +222,6 @@
       <p class="lead">Transparent empirical inference, not a black box. Every threshold, relative-risk curve, terrain reaction, and consequence probability below is learned from real historical landslides and meteorology — and runs identically in Python and your browser.</p>
     </div>
   </header>
-<div class="blackout-bar" id="blackout-bar" hidden role="status"></div>
   <div class="with-toc">
     <nav class="toc" aria-label="On this page">
       <p class="toc-title">On this page</p>
@@ -296,6 +293,7 @@
           <div class="chart-head"><h3>Corridor / valley assets by hazard and risk</h3></div>
           <div id="ch-matrix" class="chart"></div>
         </div>
+        <div class="card thr-card" id="me-thresholds"></div>
       </section>
 
       <section id="me-evidence" class="doc-sec">

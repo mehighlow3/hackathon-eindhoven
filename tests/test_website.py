@@ -100,3 +100,70 @@ def test_browser_model_matches_python(site, tmp_path):
     result = json.loads(done.stdout)
     assert result["total"] >= 50
     assert result["passed"] == result["total"], result["fails"]
+
+
+@pytest.mark.skipif(NODE is None, reason="needs Node.js to run the browser model")
+def test_mode_isolation_and_corridor_scoped_blackout_gauge(site, tmp_path):
+    script = r"""
+const fs = require('fs'), vm = require('vm');
+const [bundle, model] = process.argv.slice(2);
+const ctx = { console, Math, JSON, Date };
+ctx.window = ctx;
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(bundle, 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(model, 'utf8'), ctx);
+const M = ctx.LST.model;
+
+// 1. Forecast & history modes must be strictly read-only (ignore rainScale & extraCauses)
+const fClean = M.screen(Object.assign(M.defaults(), { mode: 'forecast', scenario: 'live_forecast' }));
+const fDirty = M.screen(Object.assign(M.defaults(), { mode: 'forecast', scenario: 'live_forecast', rainScale: 2.0, climate: 3, extraCauses: ['earthquake'] }));
+const hClean = M.screen(Object.assign(M.defaults(), { mode: 'history', scenario: 'historical_peak' }));
+const hDirty = M.screen(Object.assign(M.defaults(), { mode: 'history', scenario: 'historical_peak', rainScale: 0.5, extraCauses: ['earthquake'] }));
+
+// 2. What-If mode DOES apply rainScale & extraCauses
+const wClean = M.screen(Object.assign(M.defaults(), { mode: 'whatif', scenario: 'live_forecast', rainScale: 1.0 }));
+const wBoost = M.screen(Object.assign(M.defaults(), { mode: 'whatif', scenario: 'live_forecast', rainScale: 2.0, extraCauses: ['earthquake'] }));
+
+// 3. Corridor-scoped blackout gauge ONLY changes PILOT_INDEX on Level 1 (0 other cells touched!)
+const gOff = M.screen(Object.assign(M.defaults(), { mode: 'forecast', scenario: 'live_forecast', gaugeRain: null }));
+const gOn = M.screen(Object.assign(M.defaults(), { mode: 'forecast', scenario: 'live_forecast', gaugeRain: 180, gaugeSource: 'VHF' }));
+let nonPilotChanged = 0;
+for (let i = 0; i < M.NC; i++) {
+  if (i !== M.PILOT_INDEX && gOn.rain[i] !== gOff.rain[i]) nonPilotChanged++;
+}
+const tOff = M.triage(Object.assign(M.defaults(), { mode: 'forecast', scenario: 'live_forecast', gaugeRain: null }));
+const tOn = M.triage(Object.assign(M.defaults(), { mode: 'forecast', scenario: 'live_forecast', gaugeRain: 180, gaugeSource: 'VHF' }));
+const byIdOff = Object.fromEntries(tOff.map(r => [r.id, r]));
+const byIdOn = Object.fromEntries(tOn.map(r => [r.id, r]));
+const sampleId = tOff[0].id;
+
+// 4. 7-day forecast scrubber (forecastDay=0..6) works cleanly
+const dates = M.forecastDayDates();
+const day3 = M.screen(Object.assign(M.defaults(), { mode: 'forecast', scenario: 'live_forecast', forecastDay: 3 }));
+
+process.stdout.write(JSON.stringify({
+  forecastReadOnly: JSON.stringify(Array.from(fClean.hazard)) === JSON.stringify(Array.from(fDirty.hazard)),
+  historyReadOnly: JSON.stringify(Array.from(hClean.hazard)) === JSON.stringify(Array.from(hDirty.hazard)),
+  whatIfResponds: wBoost.hazard[0] > wClean.hazard[0],
+  nonPilotChanged,
+  pilotRainSet: gOn.rain[M.PILOT_INDEX] === 180,
+  confidenceLowered: byIdOn[sampleId].confidence < byIdOff[sampleId].confidence,
+  forecastDaysCount: dates.length,
+  day3HasRain: day3.rain.length === M.NC,
+}));
+"""
+    runner = tmp_path / "modes.cjs"
+    runner.write_text(script, encoding="utf-8")
+    done = subprocess.run(
+        [NODE, str(runner), str(site / "data" / "bundle.js"), str(site / "js" / "model.js")],
+        capture_output=True, text=True, timeout=60, check=True,
+    )
+    res = json.loads(done.stdout)
+    assert res["forecastReadOnly"] is True
+    assert res["historyReadOnly"] is True
+    assert res["whatIfResponds"] is True
+    assert res["nonPilotChanged"] == 0
+    assert res["pilotRainSet"] is True
+    assert res["confidenceLowered"] is True
+    assert res["forecastDaysCount"] == 7
+    assert res["day3HasRain"] is True
