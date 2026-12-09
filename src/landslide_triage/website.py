@@ -128,6 +128,7 @@ def scenario_meta(data: DataBundle) -> list[dict]:
         m = listed.get(sid, {})
         out.append({
             "id": sid,
+            "kind": m.get("kind", "forecast" if sid in ("live_forecast", "peak_7d") else "history"),
             "label": m.get("label", labels.get(sid, sid)),
             "short": m.get("short", labels.get(sid, sid)),
             "sub": m.get("sub", ""),

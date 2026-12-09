@@ -55,6 +55,7 @@ sources = [
 
 [[case.scenario]]
 id = "live_forecast"
+kind = "forecast"
 label = "Live 72 h forecast"
 short = "Live 72 h"
 sub = "Open-Meteo next 3 days"
@@ -63,6 +64,7 @@ desc = "Real Open-Meteo rainfall, snowmelt and freeze-thaw forecast for the next
 
 [[case.scenario]]
 id = "peak_7d"
+kind = "forecast"
 label = "7-day forecast peak"
 short = "7-day peak"
 sub = "worst 72 h in next 7 days"
@@ -71,8 +73,9 @@ desc = "Highest rolling 72-hour rainfall window and antecedent saturation across
 
 [[case.scenario]]
 id = "historical_peak"
+kind = "history"
 label = "Historical storm replay"
-short = "Storm replay"
+short = "Dec 2015 replay"
 sub = "Dec 2015 / MERRA-2 peaks"
 icon = "sunrain"
 date = "2015-12-08"

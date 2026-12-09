@@ -66,7 +66,7 @@
     h += '<div class="card effect"><h3>Data-space sharing status</h3><p class="muted" style="font-size:13px">Scenario: ' + esc(U.scenarioLine(state.P)) + '. Compares triage with and without restricted operator inspection reports.</p>';
     h += '<div class="effect-sum"><div><span>Open data only</span>' + tally(off) + '</div><div><span>With data space</span>' + tally(on) + '</div></div>';
     if (!D.inspections.length) {
-      h += '<p class="p-note">No restricted road-operator inspections are published for this real dataset (synthetic mock inspections were removed). When an operator connects their EDC connector under <code>' + esc(p.uid) + '</code>, crack and drainage records automatically lift hazard and confidence here.</p>';
+      h += '<p class="p-note">Policy <code>' + esc(p.uid) + '</code> is active and ready for a road-operator EDC connector — zero mock inspections are bundled in this real-data build. Once an operator shares crack/drainage logs under this policy, hazard and confidence lift automatically.</p>';
     } else if (!diffs.length) {
       h += '<p class="empty">No difference in this simulation.</p>';
     } else {

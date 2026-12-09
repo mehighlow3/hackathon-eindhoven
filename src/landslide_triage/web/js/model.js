@@ -68,13 +68,18 @@
   // ---- parameters ---------------------------------------------------------
 
   function defaults() {
+    const defScen = CASE.default_scenario || D.scenarios[0].id;
+    const scObj = D.scenarios.find(s => s.id === defScen) || D.scenarios[0];
+    const defKind = (scObj && scObj.kind) || (defScen === 'live_forecast' || defScen === 'peak_7d' ? 'forecast' : 'history');
     return {
-      scenario: CASE.default_scenario || D.scenarios[0].id,
+      mode: defKind,          // 'forecast' | 'history' | 'whatif'
+      scenario: defScen,
+      forecastDay: null,      // null (scenario default) | 0..6 (day index in D.forecastDaily)
       rainScale: 1,
       climate: 0,
       dryDays: null,
       ant14: null,
-      gaugeRain: null,
+      gaugeRain: null,        // Blackout local rain gauge / VHF override (scoped to active corridor!)
       gaugeSource: '',
       extraCauses: [],
       terrainOverride: '',
@@ -88,10 +93,17 @@
     };
   }
   const CLIMATE_PER_DEGREE = 0.07;
-  function rainFactor(P) { return P.rainScale * (1 + CLIMATE_PER_DEGREE * P.climate); }
+  function isWhatIf(P) { return P && P.mode === 'whatif'; }
+  function effScale(P) { return isWhatIf(P) ? P.rainScale * (1 + CLIMATE_PER_DEGREE * P.climate) : 1; }
+  function effExtras(P) { return isWhatIf(P) ? (P.extraCauses || []) : []; }
+  function effTerrainOverride(P) { return isWhatIf(P) ? (P.terrainOverride || '') : ''; }
+  function effAnt14(P) { return isWhatIf(P) ? P.ant14 : null; }
+  function effDryDays(P) { return isWhatIf(P) ? P.dryDays : null; }
+  function hasCorridorGauge(P) { return P && P.mode !== 'history' && P.gaugeRain !== null && P.gaugeRain !== undefined; }
+  function rainFactor(P) { return effScale(P); }
   function isDefault(P) {
     const d = defaults();
-    return ['rainScale', 'climate', 'dryDays', 'ant14', 'gaugeRain', 'terrainOverride', 'rainThreshold', 'droughtDays', 'droughtAmp',
+    return ['rainScale', 'climate', 'dryDays', 'ant14', 'gaugeRain', 'forecastDay', 'terrainOverride', 'rainThreshold', 'droughtDays', 'droughtAmp',
       'redHazard', 'redRisk', 'amberHazard', 'amberRisk'].every(k => P[k] === d[k])
       && !(P.extraCauses && P.extraCauses.length) && P.scenario !== 'custom';
   }
@@ -155,7 +167,7 @@
     if (!PAT || !PAT.calibration) return null;
     const cal = PAT.calibration;
     const extras = extraCauses || [];
-    const baseTerrain = (P && P.terrainOverride) ? P.terrainOverride : terrain;
+    const baseTerrain = (P && effTerrainOverride(P)) ? effTerrainOverride(P) : terrain;
     const effTerrain = extras.indexOf('wildfire_burn') >= 0
       ? 'burned_area'
       : (baseTerrain && PAT.terrains[baseTerrain] ? baseTerrain : 'default');
@@ -261,7 +273,7 @@
     const terrain = e.terrain || 'natural_slope';
     const lat = e.lat === undefined ? 45.0 : e.lat;
     if (PAT && PAT.calibration) {
-      const pred = predictOutcome(terrain, rain, ant14, dry, ft, melt, P.extraCauses || [], P, lat);
+      const pred = predictOutcome(terrain, rain, ant14, dry, ft, melt, effExtras(P), P, lat);
       const h = s * pred.trigger + pred.extra_boost * (0.45 + 0.55 * s);
       return pyRound(Math.min(1.0, h), 3);
     }
@@ -300,29 +312,60 @@
     return s.peak * Math.exp(-0.5 * (d / sig) * (d / sig));
   }
 
+  function forecastDayDates() {
+    const fc = D.forecastDaily || {};
+    const rows = fc.pilot || (fc.cells && fc.cells[D.region.pilot_cell]) || [];
+    return rows.map(r => r.date);
+  }
+
   function cellWeather(P) {
     const rain = new Float64Array(NC), dry = new Float64Array(NC), ant14 = new Float64Array(NC);
     const ft = new Uint8Array(NC), melt = new Uint8Array(NC);
-    const f = rainFactor(P);
-    const hasGauge = P.gaugeRain !== null && P.gaugeRain !== undefined;
-    if (P.scenario === 'custom') {
+    const f = effScale(P);
+    const pDry = effDryDays(P), pAnt = effAnt14(P);
+    const useDay = P.mode === 'forecast' && P.forecastDay !== null && P.forecastDay !== undefined && D.forecastDaily && D.forecastDaily.cells;
+    if (useDay) {
+      const cellsFc = D.forecastDaily.cells;
+      const base = D.cellRain[P.scenario] || D.cellRain[BASE];
+      for (let i = 0; i < NC; i++) {
+        const rows = cellsFc[C.id[i]];
+        const row = rows && rows[P.forecastDay];
+        if (row) {
+          rain[i] = row.rain_72h_mm;
+          dry[i] = row.dry_days || 0;
+          ant14[i] = row.ant_14d_mm || 0;
+          ft[i] = row.ft || 0;
+          melt[i] = row.snowmelt || 0;
+        } else {
+          rain[i] = base.rain[i];
+          dry[i] = base.dry[i];
+          ant14[i] = base.ant14 ? base.ant14[i] : 0;
+          ft[i] = base.ft ? base.ft[i] : 0;
+          melt[i] = base.melt ? base.melt[i] : 0;
+        }
+      }
+    } else if (isWhatIf(P) && P.scenario === 'custom') {
       const base = D.cellRain[BASE];
       for (let i = 0; i < NC; i++) {
-        rain[i] = hasGauge ? P.gaugeRain * f : (base.rain[i] + stormBump(C.lat[i] + STEP / 2, C.lon[i] + STEP / 2, P)) * f;
-        dry[i] = P.dryDays === null ? 4 : P.dryDays;
-        ant14[i] = P.ant14 === null ? (base.ant14 ? base.ant14[i] : 0) : P.ant14;
+        rain[i] = (base.rain[i] + stormBump(C.lat[i] + STEP / 2, C.lon[i] + STEP / 2, P)) * f;
+        dry[i] = pDry === null ? 4 : pDry;
+        ant14[i] = pAnt === null ? (base.ant14 ? base.ant14[i] : 0) : pAnt;
         ft[i] = base.ft ? base.ft[i] : 0;
         melt[i] = base.melt ? base.melt[i] : 0;
       }
     } else {
-      const w = D.cellRain[P.scenario];
+      const w = D.cellRain[P.scenario] || D.cellRain[BASE];
       for (let i = 0; i < NC; i++) {
-        rain[i] = hasGauge ? P.gaugeRain * f : (f === 1 ? w.rain[i] : w.rain[i] * f);
-        dry[i] = P.dryDays === null ? w.dry[i] : P.dryDays;
-        ant14[i] = P.ant14 === null ? (w.ant14 ? w.ant14[i] : 0) : P.ant14;
+        rain[i] = f === 1 ? w.rain[i] : w.rain[i] * f;
+        dry[i] = pDry === null ? w.dry[i] : pDry;
+        ant14[i] = pAnt === null ? (w.ant14 ? w.ant14[i] : 0) : pAnt;
         ft[i] = w.ft ? w.ft[i] : 0;
         melt[i] = w.melt ? w.melt[i] : 0;
       }
+    }
+    // Blackout local rain gauge / VHF radio override is scoped ONLY to the active corridor cell (PILOT_INDEX), never globally!
+    if (hasCorridorGauge(P) && PILOT_INDEX >= 0 && PILOT_INDEX < NC) {
+      rain[PILOT_INDEX] = P.gaugeRain;
     }
     return { rain, dry, ant14, ft, melt };
   }
@@ -360,24 +403,35 @@
   function zoneWeather(P) {
     const rain = new Float64Array(NZ), dry = new Float64Array(NZ), ant14 = new Float64Array(NZ);
     const ft = new Uint8Array(NZ), melt = new Uint8Array(NZ);
-    const f = rainFactor(P);
-    const hasGauge = P.gaugeRain !== null && P.gaugeRain !== undefined;
-    if (P.scenario === 'custom') {
+    const f = effScale(P);
+    const pDry = effDryDays(P), pAnt = effAnt14(P);
+    const hasGauge = hasCorridorGauge(P);
+    const useDay = P.mode === 'forecast' && P.forecastDay !== null && P.forecastDay !== undefined && D.forecastDaily;
+    const dayRow = useDay ? ((D.forecastDaily.pilot || (D.forecastDaily.cells && D.forecastDaily.cells[D.region.pilot_cell]) || [])[P.forecastDay] || null) : null;
+    if (dayRow) {
+      for (let i = 0; i < NZ; i++) {
+        rain[i] = hasGauge ? P.gaugeRain : dayRow.rain_72h_mm;
+        dry[i] = dayRow.dry_days || 0;
+        ant14[i] = dayRow.ant_14d_mm || 0;
+        ft[i] = dayRow.ft || 0;
+        melt[i] = dayRow.snowmelt || 0;
+      }
+    } else if (isWhatIf(P) && P.scenario === 'custom') {
       const base = D.zoneRain[BASE];
       for (let i = 0; i < NZ; i++) {
         const z = Z[i];
-        rain[i] = hasGauge ? P.gaugeRain * f : (base.rain[i] + stormBump((z.lat_min + z.lat_max) / 2, (z.lon_min + z.lon_max) / 2, P)) * f;
-        dry[i] = P.dryDays === null ? 4 : P.dryDays;
-        ant14[i] = P.ant14 === null ? (base.ant14 ? base.ant14[i] : 0) : P.ant14;
+        rain[i] = hasGauge ? P.gaugeRain : (base.rain[i] + stormBump((z.lat_min + z.lat_max) / 2, (z.lon_min + z.lon_max) / 2, P)) * f;
+        dry[i] = pDry === null ? 4 : pDry;
+        ant14[i] = pAnt === null ? (base.ant14 ? base.ant14[i] : 0) : pAnt;
         ft[i] = base.ft ? base.ft[i] : 0;
         melt[i] = base.melt ? base.melt[i] : 0;
       }
     } else {
-      const w = D.zoneRain[P.scenario];
+      const w = D.zoneRain[P.scenario] || D.zoneRain[BASE];
       for (let i = 0; i < NZ; i++) {
-        rain[i] = hasGauge ? P.gaugeRain * f : (f === 1 ? w.rain[i] : w.rain[i] * f);
-        dry[i] = P.dryDays === null ? w.dry[i] : P.dryDays;
-        ant14[i] = P.ant14 === null ? (w.ant14 ? w.ant14[i] : 0) : P.ant14;
+        rain[i] = hasGauge ? P.gaugeRain : (f === 1 ? w.rain[i] : w.rain[i] * f);
+        dry[i] = pDry === null ? w.dry[i] : pDry;
+        ant14[i] = pAnt === null ? (w.ant14 ? w.ant14[i] : 0) : pAnt;
         ft[i] = w.ft ? w.ft[i] : 0;
         melt[i] = w.melt ? w.melt[i] : 0;
       }
@@ -453,7 +507,7 @@
       let hazard = best;
       const zi = zh[bz.zone_id];
       const terrain = a.terrain || bz.terrain || 'natural_slope';
-      const pred = predictOutcome(terrain, zi.rain, zi.ant14, zi.dry, zi.ft, zi.melt, P.extraCauses || [], P, lat);
+      const pred = predictOutcome(terrain, zi.rain, zi.ant14, zi.dry, zi.ft, zi.melt, effExtras(P), P, lat);
 
       const reasons = ['Susceptibility class ' + bz.susceptibility + ' at zone ' + bz.zone_id + (bz === home ? '' : ' (upslope neighbour)')];
       const ev = [
@@ -479,7 +533,7 @@
       }
 
       let confidence = pred ? 0.65 : 0.60;
-      if (P.gaugeRain !== null && P.gaugeRain !== undefined) {
+      if (hasCorridorGauge(P)) {
         confidence -= 0.10;
         const gsrc = P.gaugeSource || 'manual gauge / VHF radio';
         reasons.push('Offline local input (' + gsrc + '): ' + f0(P.gaugeRain) + ' mm/72 h; confidence lowered without live cloud forecast');
@@ -558,15 +612,16 @@
 
   function predictDailyForecast(terrain, dailyRows, susc, expo, P, lat) {
     if (!dailyRows || !dailyRows.length) return [];
-    const f = rainFactor(P);
+    const f = effScale(P);
+    const pAnt = effAnt14(P), pDry = effDryDays(P), ex = effExtras(P);
     return dailyRows.map(d => {
       const r72 = d.rain_72h_mm * f;
-      const ant = P.ant14 === null ? (d.ant_14d_mm || 0) : P.ant14;
-      const dry = P.dryDays === null ? (d.dry_days || 0) : P.dryDays;
+      const ant = pAnt === null ? (d.ant_14d_mm || 0) : pAnt;
+      const dry = pDry === null ? (d.dry_days || 0) : pDry;
       const h = zoneHazard(susc, r72, dry, P, { ant14: ant, ft: d.ft || 0, melt: d.snowmelt || 0, terrain, lat });
       const risk = pyRound(h * expo, 3);
       const cls = classify(h, risk, P);
-      const pred = predictOutcome(terrain, r72, ant, dry, d.ft || 0, d.snowmelt || 0, P.extraCauses || [], P, lat);
+      const pred = predictOutcome(terrain, r72, ant, dry, d.ft || 0, d.snowmelt || 0, ex, P, lat);
       return {
         date: d.date, rain_mm: pyRound(d.rain_mm * f, 1), rain_72h_mm: pyRound(r72, 1),
         ant_14d_mm: pyRound(ant, 1), dry_days: dry, ft: d.ft || 0, snowmelt: d.snowmelt || 0,
@@ -645,9 +700,10 @@
     const red = results.filter(r => r.cls === 'RED');
     const amber = results.filter(r => r.cls === 'AMBER');
     const green = results.filter(r => r.cls === 'GREEN');
-    const hasGauge = P.gaugeRain !== null && P.gaugeRain !== undefined;
+    const hasGauge = hasCorridorGauge(P);
+    const extras = effExtras(P);
     const weatherSrc = hasGauge
-      ? ('LOCAL OFFLINE INPUT (' + (P.gaugeSource || 'rain gauge / VHF radio') + '): ' + f0(P.gaugeRain) + ' mm / 72 h')
+      ? ('LOCAL CORRIDOR INPUT (' + (P.gaugeSource || 'rain gauge / VHF radio') + '): ' + f0(P.gaugeRain) + ' mm / 72 h')
       : ('Cached local forecast (' + P.scenario + (fm.forecast_start ? ', window ' + fm.forecast_start + ' to ' + (fm.forecast_end || '') : '') + ')');
     const lines = [
       '================================================================',
@@ -655,7 +711,7 @@
       'Corridor: ' + (pilotName || D.pilot.name) + ' | Cell: ' + D.region.pilot_cell,
       'Generated locally: ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC (0 cloud calls)',
       'Weather input: ' + weatherSrc,
-      (P.extraCauses && P.extraCauses.length ? 'Active non-weather causes: ' + P.extraCauses.join(', ') : 'Active non-weather causes: none'),
+      (extras.length ? 'Active non-weather causes: ' + extras.join(', ') : 'Active non-weather causes: none'),
       'Summary: ' + red.length + ' ACT NOW (RED) | ' + amber.length + ' INSPECT (AMBER) | ' + green.length + ' MONITOR (GREEN)',
       '================================================================',
       '',
@@ -846,7 +902,7 @@
   window.LST.model = {
     K, PAT, CLASSES, CODE, STEP, NC, PILOT_INDEX, CELL_INDEX, ASSET, INSPECTION, CLIMATE_PER_DEGREE, BASE,
     TRACKED_CATEGORIES, TRACKED_SIZES,
-    defaults, isDefault, rainFactor, pyRound, pySum, km,
+    defaults, isDefault, isWhatIf, effExtras, hasCorridorGauge, forecastDayDates, rainFactor, pyRound, pySum, km,
     predictOutcome, detectActiveCause, predictDailyForecast, fetchLivePointForecast, offlinePointFallback, buildOfflineBulletin,
     zoneHazard, triggerOf, classify, cellExposure, assetExposure,
     cellWeather, screen, hotspots, zoneWeather, zoneHazards, triage, stormRain, midpoint,

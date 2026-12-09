@@ -72,7 +72,7 @@
   }
   function on(fn) { subs.push(fn); }
 
-  const KEY = 'lst-site-v3-' + ((D.case && D.case.id) || 'global');
+  const KEY = 'lst-site-v4-' + ((D.case && D.case.id) || 'global');
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
@@ -88,11 +88,13 @@
       Object.assign(state.P, s.P || {});
       state.P.storm = Object.assign(M.defaults().storm, (s.P || {}).storm || {});
       if (!Array.isArray(state.P.extraCauses)) state.P.extraCauses = [];
-      if (state.P.gaugeRain === undefined) state.P.gaugeRain = null;
-      if (state.P.gaugeSource === undefined) state.P.gaugeSource = '';
+      if (state.P.forecastDay === undefined) state.P.forecastDay = null;
+      if (!state.blackout) { state.P.gaugeRain = null; state.P.gaugeSource = ''; }
+      if (!['forecast', 'history', 'whatif'].includes(state.P.mode)) state.P.mode = M.defaults().mode;
       ['role', 'colorBy', 'zoneColorBy', 'basemap', 'budget', 'level'].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; });
     } catch (e) { /* ignore */ }
     if (state.blackout) state.basemap = 'offline';
+    else if (state.basemap === 'offline') state.basemap = 'light';
     if (!SCEN[state.P.scenario]) state.P.scenario = M.defaults().scenario;
     const steps = M.K.BUDGET_STEPS;
     if (!(state.budget >= 0 && state.budget <= steps[steps.length - 1])) {
@@ -205,9 +207,67 @@
 
   const SCEN = {};
   D.scenarios.forEach(s => {
-    SCEN[s.id] = { label: s.label, short: s.short || s.label, sub: s.sub || '', icon: s.icon || 'rain', desc: s.desc || '', date: s.date || '', declared: s.declared || '' };
+    const kind = s.kind || (s.id === 'live_forecast' || s.id === 'peak_7d' ? 'forecast' : 'history');
+    SCEN[s.id] = { kind, label: s.label, short: s.short || s.label, sub: s.sub || '', icon: s.icon || 'rain', desc: s.desc || '', date: s.date || '', declared: s.declared || '' };
   });
-  SCEN.custom = { label: 'Your own storm', short: 'Your storm', sub: 'drag it on the map', icon: 'target', desc: 'Drag a storm anywhere on the map, adjust rainfall and stressors, and watch terrain reactions update.' };
+  SCEN.custom = { kind: 'whatif', label: 'Custom storm', short: 'Custom storm', sub: 'drag on the map', icon: 'target', desc: 'Drag a hypothetical storm anywhere on the map and combine climate, soil wetness, terrain and non-weather stressors.' };
+
+  const FORECAST_SCENS = D.scenarios.filter(s => SCEN[s.id].kind === 'forecast');
+  const HISTORY_SCENS = D.scenarios.filter(s => SCEN[s.id].kind === 'history');
+
+  function setMode(mode, scenId) {
+    const P = state.P;
+    const patch = { mode };
+    if (mode === 'forecast') {
+      const target = (scenId && SCEN[scenId] && SCEN[scenId].kind === 'forecast')
+        ? scenId
+        : (SCEN[P.scenario] && SCEN[P.scenario].kind === 'forecast' ? P.scenario : ((FORECAST_SCENS[0] && FORECAST_SCENS[0].id) || D.scenarios[0].id));
+      Object.assign(patch, {
+        scenario: target, forecastDay: null,
+        rainScale: 1, climate: 0, dryDays: null, ant14: null, terrainOverride: '', extraCauses: [],
+      });
+    } else if (mode === 'history') {
+      const defHist = (D.case && D.case.default_scenario && SCEN[D.case.default_scenario] && SCEN[D.case.default_scenario].kind === 'history')
+        ? D.case.default_scenario
+        : ((HISTORY_SCENS[0] && HISTORY_SCENS[0].id) || D.scenarios[0].id);
+      const target = (scenId && SCEN[scenId] && SCEN[scenId].kind === 'history')
+        ? scenId
+        : (SCEN[P.scenario] && SCEN[P.scenario].kind === 'history' ? P.scenario : defHist);
+      Object.assign(patch, {
+        scenario: target, forecastDay: null, gaugeRain: null, gaugeSource: '',
+        rainScale: 1, climate: 0, dryDays: null, ant14: null, terrainOverride: '', extraCauses: [],
+      });
+    } else {
+      const target = scenId || (P.scenario === 'custom' ? 'custom' : P.scenario);
+      Object.assign(patch, { scenario: target, forecastDay: null });
+    }
+    set({ P: patch, livePoint: null });
+  }
+
+  function setBlackout(on) {
+    const patchP = on
+      ? (state.P.mode === 'history'
+        ? {
+            mode: 'forecast',
+            scenario: (FORECAST_SCENS[0] && FORECAST_SCENS[0].id) || state.P.scenario,
+            forecastDay: null,
+          }
+        : {})
+      : { gaugeRain: null, gaugeSource: '' };
+    set({
+      blackout: !!on,
+      basemap: on ? 'offline' : (state.basemap === 'offline' ? 'light' : state.basemap),
+      P: patchP,
+    });
+  }
+
+  function modeBadge(P) {
+    if (state.blackout && M.hasCorridorGauge(P)) return { cls: 'mb-blackout', tag: 'BLACKOUT · LOCAL', icon: 'wifiOff' };
+    if (state.blackout) return { cls: 'mb-blackout', tag: 'BLACKOUT · CACHED', icon: 'wifiOff' };
+    if (P.mode === 'history') return { cls: 'mb-history', tag: 'HISTORY', icon: 'flag' };
+    if (P.mode === 'whatif') return { cls: 'mb-whatif', tag: 'WHAT-IF SIM', icon: 'sliders' };
+    return { cls: 'mb-forecast', tag: 'LIVE FORECAST', icon: 'rain' };
+  }
 
   const NAMES = {
     region: (D.region && D.region.short) || 'Global',
@@ -215,12 +275,24 @@
     pilot: (D.pilot && D.pilot.short) || 'Pilot corridor',
   };
   function scenarioLine(P) {
-    const parts = [P.gaugeRain !== null && P.gaugeRain !== undefined ? ('Local input: ' + Math.round(P.gaugeRain) + ' mm') : (SCEN[P.scenario] ? SCEN[P.scenario].label : P.scenario)];
-    if (P.rainScale !== 1) parts.push('rain ×' + P.rainScale.toFixed(2));
-    if (P.climate) parts.push('+' + P.climate + ' °C');
-    if (P.ant14 !== null) parts.push(P.ant14 + ' mm wet');
-    if (P.dryDays !== null) parts.push(P.dryDays + ' dry d');
-    if (P.extraCauses && P.extraCauses.length) parts.push('+' + P.extraCauses.length + ' cause' + (P.extraCauses.length > 1 ? 's' : ''));
+    if (M.hasCorridorGauge(P)) {
+      return 'Local gauge: ' + Math.round(P.gaugeRain) + ' mm (' + NAMES.pilot + ')';
+    }
+    if (P.mode === 'forecast' && P.forecastDay !== null && P.forecastDay !== undefined) {
+      const dates = M.forecastDayDates();
+      const dt = dates[P.forecastDay];
+      return 'Forecast Day ' + (P.forecastDay + 1) + (dt ? ' · ' + fmt.shortDate(dt) : '');
+    }
+    const sc = SCEN[P.scenario];
+    const parts = [sc ? sc.label : P.scenario];
+    if (P.mode === 'whatif') {
+      if (P.rainScale !== 1) parts.push('rain ×' + P.rainScale.toFixed(2));
+      if (P.climate) parts.push('+' + P.climate + ' °C');
+      if (P.ant14 !== null) parts.push(P.ant14 + ' mm wet');
+      if (P.dryDays !== null) parts.push(P.dryDays + ' dry d');
+      if (P.terrainOverride) parts.push(P.terrainOverride.replace(/_/g, ' '));
+      if (P.extraCauses && P.extraCauses.length) parts.push('+' + P.extraCauses.length + ' cause' + (P.extraCauses.length > 1 ? 's' : ''));
+    }
     return parts.join(' · ');
   }
 
@@ -247,7 +319,7 @@
   }
 
   LST.ui = {
-    state, R, set, on, compute, load, fmt, esc, icon, CLS, CLS_BY_CODE, badge, TYPE, assetIcon,
-    SCEN, NAMES, scenarioLine, $, $$, bar, isCitizen, canSeeInspections, visibleAsset, toast, shownClass,
+    state, R, set, setMode, setBlackout, modeBadge, on, compute, load, fmt, esc, icon, CLS, CLS_BY_CODE, badge, TYPE, assetIcon,
+    SCEN, FORECAST_SCENS, HISTORY_SCENS, NAMES, scenarioLine, $, $$, bar, isCitizen, canSeeInspections, visibleAsset, toast, shownClass,
   };
 })();
