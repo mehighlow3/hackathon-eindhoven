@@ -1,0 +1,586 @@
+scenario_id,label,cell_id,rain_72h_mm,dry_days,antecedent_14d_mm,freeze_thaw_3d,snowmelt
+live_forecast,Live 72 h forecast (2026-12-09),W006N36,0.0,2,5.1,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W006N36,0.4,0,4.7,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W006N36,77.5,1,38.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W005N36,0.4,1,35.9,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W005N36,19.1,0,17.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W005N36,72.3,1,35.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W004N36,0.0,2,6.9,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W004N36,0.8,0,6.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W004N36,72.5,1,35.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E029N36,47.9,2,29.3,1,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E029N36,68.8,4,29.9,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E029N36,117.2,0,66.5,1,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N37,0.0,14,0.3,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N37,0.0,12,0.3,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N37,90.8,1,45.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E015N37,0.0,0,27.9,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E015N37,10.0,4,27.7,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E015N37,90.6,0,51.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E021N37,8.8,9,7.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E021N37,20.2,10,7.6,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E021N37,91.3,0,52.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W010N38,0.0,9,4.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W010N38,0.0,7,4.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W010N38,58.4,1,26.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E014N38,11.9,6,37.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E014N38,15.5,7,37.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E014N38,90.4,0,51.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E015N38,15.2,7,39.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E015N38,22.1,8,39.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E015N38,90.6,0,51.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E016N38,0.9,8,34.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E016N38,2.0,9,34.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E016N38,94.7,0,53.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E020N38,4.0,9,55.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E020N38,12.3,0,56.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E020N38,91.4,0,52.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W009N39,0.0,14,0.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W009N39,0.0,12,0.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W009N39,58.5,1,26.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E002N39,0.0,14,0.1,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E002N39,0.0,12,0.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E002N39,70.1,0,37.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E016N39,1.8,1,28.9,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E016N39,1.8,1,28.9,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E016N39,108.8,0,62.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E019N39,27.8,9,104.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E019N39,45.8,10,103.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E019N39,91.4,0,52.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E020N39,16.5,9,133.3,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E020N39,21.1,10,133.3,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E020N39,102.5,0,58.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E022N39,0.9,8,46.7,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E022N39,3.3,9,46.7,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E022N39,93.4,0,53.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E013N40,5.6,10,47.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E013N40,5.6,10,47.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E013N40,90.0,0,51.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E014N40,13.0,11,77.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E014N40,13.0,11,77.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E014N40,90.1,0,51.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E016N40,0.8,11,11.1,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E016N40,0.8,11,11.1,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E016N40,90.6,0,51.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E021N40,0.4,8,80.0,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E021N40,4.8,9,80.0,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E021N40,112.3,0,64.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E030N40,10.8,0,139.6,1,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E030N40,47.9,0,98.3,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E030N40,113.7,0,64.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W009N41,0.0,9,18.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W009N41,0.6,13,4.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W009N41,59.6,1,27.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W002N41,0.1,2,2.8,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W002N41,0.1,2,2.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W002N41,73.7,0,39.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E012N41,7.3,11,38.1,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E012N41,7.3,11,38.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E012N41,89.7,0,50.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E014N41,3.1,12,51.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E014N41,6.9,0,4.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E014N41,98.0,0,56.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E020N41,6.5,9,61.6,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E020N41,10.6,10,60.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E020N41,102.7,0,58.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E021N41,0.4,9,64.9,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E021N41,5.6,10,64.9,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E021N41,111.5,0,63.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E023N41,0.8,9,42.1,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E023N41,3.6,10,42.1,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E023N41,96.7,0,55.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E024N41,0.0,9,58.8,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E024N41,3.5,10,58.8,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E024N41,118.3,0,67.6,1,0
+live_forecast,Live 72 h forecast (2026-12-09),E025N41,0.0,9,52.8,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E025N41,4.9,10,52.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E025N41,98.7,0,56.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E026N41,0.0,6,43.3,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E026N41,4.0,7,43.3,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E026N41,92.0,0,52.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E028N41,0.2,1,92.9,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E028N41,12.1,2,93.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E028N41,91.8,0,52.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E031N41,15.5,0,109.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E031N41,31.4,0,87.6,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E031N41,91.6,0,52.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W009N42,0.0,9,22.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W009N42,0.0,7,22.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W009N42,64.2,1,29.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E000N42,0.0,13,3.3,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E000N42,0.0,11,3.3,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E000N42,85.8,0,45.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E001N42,0.0,3,1.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E001N42,0.0,1,1.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E001N42,86.3,0,45.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E008N42,0.2,10,29.5,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E008N42,2.0,12,3.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E008N42,89.4,0,49.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E013N42,3.0,10,32.7,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E013N42,3.1,11,16.9,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E013N42,114.6,0,65.3,1,1
+live_forecast,Live 72 h forecast (2026-12-09),E018N42,23.7,10,320.1,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E018N42,23.7,10,320.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E018N42,100.1,0,57.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E019N42,26.8,10,175.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E019N42,26.8,10,175.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E019N42,119.3,0,68.7,1,1
+live_forecast,Live 72 h forecast (2026-12-09),E020N42,2.4,9,44.0,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E020N42,3.3,10,43.3,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E020N42,100.8,0,57.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E021N42,8.8,9,19.4,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E021N42,9.6,10,18.9,2,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E021N42,102.7,0,58.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E022N42,3.0,9,36.4,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E022N42,3.6,10,36.3,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E022N42,108.8,0,62.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E023N42,2.0,9,45.6,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E023N42,3.4,10,45.6,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E023N42,111.0,0,63.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E024N42,0.7,9,50.8,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E024N42,2.1,10,50.8,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E024N42,102.0,0,58.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E025N42,0.1,9,55.1,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E025N42,1.9,10,55.1,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E025N42,99.0,0,56.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E026N42,0.2,9,41.7,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E026N42,1.5,10,41.8,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E026N42,92.7,0,52.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E027N42,0.2,9,30.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E027N42,2.5,10,30.7,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E027N42,92.0,0,52.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W005N43,1.5,2,68.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W005N43,1.5,2,68.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W005N43,58.4,1,26.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N43,10.5,9,64.5,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N43,11.2,10,18.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N43,58.3,1,26.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E000N43,2.4,9,13.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E000N43,5.2,11,6.9,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E000N43,70.9,0,37.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E006N43,0.0,13,70.7,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E006N43,0.0,11,70.7,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E006N43,90.5,0,49.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E007N43,0.0,12,17.3,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E007N43,0.0,10,17.3,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E007N43,89.2,0,48.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E008N43,0.1,13,13.1,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E008N43,0.1,11,13.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E008N43,89.2,0,48.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E011N43,2.4,12,16.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E011N43,2.4,12,16.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E011N43,93.8,0,52.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E012N43,0.4,11,32.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E012N43,0.4,11,32.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E012N43,98.0,0,55.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E013N43,1.2,10,35.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E013N43,1.2,10,35.6,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E013N43,89.0,0,50.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E016N43,4.3,12,14.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E016N43,4.3,12,14.6,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E016N43,87.6,0,51.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E020N43,17.7,9,34.2,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E020N43,17.7,9,34.2,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E020N43,109.7,0,63.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E022N43,10.7,8,29.8,1,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E022N43,10.7,8,29.8,1,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E022N43,112.3,0,64.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E023N43,4.6,9,42.9,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E023N43,4.6,9,42.9,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E023N43,93.4,0,53.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E024N43,1.8,9,47.9,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E024N43,1.8,9,47.9,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E024N43,92.7,0,53.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E025N43,0.8,2,46.9,3,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E025N43,0.9,0,46.1,2,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E025N43,92.5,0,52.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E027N43,0.3,10,39.0,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E027N43,1.4,14,2.4,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E027N43,95.3,0,54.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E028N43,0.0,2,77.3,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E028N43,3.6,3,77.3,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E028N43,92.0,0,52.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E006N44,0.0,13,22.1,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E006N44,0.0,11,22.1,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E006N44,98.7,0,49.6,1,1
+live_forecast,Live 72 h forecast (2026-12-09),E007N44,0.0,12,11.9,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E007N44,0.0,10,11.9,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E007N44,96.4,0,51.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E008N44,0.0,12,31.9,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E008N44,0.0,10,31.9,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E008N44,94.9,0,51.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E009N44,0.0,12,71.7,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E009N44,0.0,10,71.7,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E009N44,112.3,0,61.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E010N44,0.0,12,18.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E010N44,0.0,10,18.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E010N44,99.1,0,54.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E011N44,0.0,11,29.7,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E011N44,0.0,9,29.7,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E011N44,89.1,0,49.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E017N44,26.9,10,17.6,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E017N44,26.9,10,17.6,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E017N44,73.1,0,46.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E018N44,7.0,10,21.3,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E018N44,9.3,1,7.3,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E018N44,126.5,0,70.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E022N44,1.9,9,52.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E022N44,1.9,9,52.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E022N44,93.7,0,53.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E004N45,16.6,13,3.4,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E004N45,16.6,13,3.4,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E004N45,77.2,0,35.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E006N45,18.8,13,12.0,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E006N45,21.9,1,18.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E006N45,84.3,0,40.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E007N45,0.2,13,11.5,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E007N45,0.2,12,11.5,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E007N45,100.3,0,50.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E008N45,0.0,12,28.0,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E008N45,0.0,10,28.0,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E008N45,90.0,0,47.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E009N45,0.0,12,26.6,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E009N45,0.0,10,26.6,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E009N45,89.0,0,47.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E013N45,5.1,11,76.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E013N45,5.1,11,76.6,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E013N45,89.0,0,50.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E026N45,0.1,10,9.2,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E026N45,0.5,14,0.8,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E026N45,108.7,0,62.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E006N46,18.4,13,11.9,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E006N46,23.1,1,20.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E006N46,85.3,0,41.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E007N46,67.6,12,10.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E007N46,67.6,12,10.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E007N46,95.6,0,48.5,0,1
+live_forecast,Live 72 h forecast (2026-12-09),E008N46,25.0,13,7.9,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E008N46,25.0,13,7.9,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E008N46,106.1,0,53.7,1,0
+live_forecast,Live 72 h forecast (2026-12-09),E009N46,14.6,12,21.8,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E009N46,14.6,12,21.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E009N46,113.8,0,60.6,1,1
+live_forecast,Live 72 h forecast (2026-12-09),E011N46,0.0,12,11.9,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E011N46,0.0,10,11.9,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E011N46,105.5,0,58.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E012N46,0.1,12,10.2,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E012N46,0.1,12,10.2,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E012N46,114.4,0,63.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E013N46,0.2,12,26.4,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E013N46,0.2,12,26.4,3,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E013N46,102.6,0,57.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E015N46,0.5,11,27.8,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E015N46,0.5,11,27.8,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E015N46,111.1,0,63.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E030N46,0.4,11,10.9,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E030N46,2.8,12,11.1,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E030N46,91.7,0,52.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E008N47,34.1,8,2.0,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E008N47,34.1,8,2.0,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E008N47,85.0,0,42.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E011N47,45.1,0,22.8,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E011N47,47.1,0,50.7,1,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E011N47,114.5,0,62.9,1,1
+live_forecast,Live 72 h forecast (2026-12-09),E012N47,53.8,12,10.5,2,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E012N47,53.8,12,10.5,2,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E012N47,102.1,0,56.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E013N47,99.8,12,8.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E013N47,99.8,12,8.6,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E013N47,114.9,0,64.5,1,1
+live_forecast,Live 72 h forecast (2026-12-09),E015N47,13.6,12,11.3,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E015N47,19.2,0,13.4,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E015N47,108.5,0,61.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E016N47,2.0,12,20.3,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E016N47,4.8,3,2.4,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E016N47,94.1,0,53.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E005N48,22.9,5,10.0,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E005N48,26.9,1,29.9,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E005N48,69.8,1,29.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E020N48,9.0,11,15.7,1,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E020N48,9.0,11,15.7,1,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E020N48,98.9,0,56.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E021N48,6.2,11,17.7,3,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E021N48,8.9,13,9.1,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E021N48,94.2,0,53.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E023N48,27.6,0,10.1,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E023N48,44.2,0,9.9,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E023N48,98.2,0,55.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E024N48,7.9,3,25.2,1,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E024N48,7.9,3,25.2,1,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E024N48,106.4,0,60.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N49,2.5,4,23.1,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N49,5.8,0,22.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N49,58.9,1,27.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E000N49,8.1,5,10.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E000N49,19.9,0,16.6,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E000N49,46.4,1,20.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E005N49,16.5,5,15.1,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E005N49,16.5,5,15.1,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E005N49,65.0,1,25.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E006N49,16.1,5,10.5,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E006N49,16.1,5,10.5,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E006N49,67.6,1,27.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E013N49,17.3,0,2.9,2,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E013N49,17.3,0,2.9,2,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E013N49,97.1,0,54.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E017N49,18.9,12,5.2,0,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E017N49,20.9,0,20.1,1,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E017N49,93.2,0,52.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E019N49,17.7,0,17.8,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E019N49,21.9,0,18.0,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E019N49,102.6,0,58.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W006N50,1.7,4,52.1,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W006N50,13.2,1,47.5,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W006N50,62.1,1,36.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W005N50,8.2,3,86.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W005N50,25.5,1,84.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W005N50,65.8,2,17.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W004N50,1.0,4,50.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W004N50,6.6,7,45.9,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W004N50,65.8,2,17.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N50,0.2,6,52.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N50,14.4,9,48.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N50,73.5,0,50.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W002N50,1.1,6,28.8,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W002N50,19.8,9,28.4,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W002N50,50.9,1,19.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E000N50,4.7,5,16.7,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E000N50,16.5,1,21.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E000N50,46.3,1,20.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E007N50,32.9,0,13.8,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E007N50,32.9,0,13.8,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E007N50,64.1,1,25.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E011N50,17.0,0,4.6,2,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E011N50,17.0,0,4.6,2,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E011N50,77.2,0,38.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E014N50,19.0,14,1.2,2,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E014N50,21.8,0,21.1,2,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E014N50,95.3,0,53.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W010N51,6.8,2,65.9,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W010N51,35.7,1,52.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W010N51,57.8,1,35.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W005N51,3.6,6,64.9,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W005N51,26.1,1,56.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W005N51,64.7,0,57.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W004N51,8.6,6,85.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W004N51,47.1,1,79.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W004N51,64.7,0,57.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N51,1.9,6,51.5,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N51,13.8,1,48.3,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N51,57.2,0,41.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W002N51,3.0,6,36.9,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W002N51,14.1,1,37.3,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W002N51,57.2,0,41.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W001N51,5.1,5,34.5,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W001N51,17.1,1,38.5,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W001N51,51.5,3,13.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E000N51,3.9,5,24.8,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E000N51,10.2,1,28.7,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E000N51,49.0,0,12.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E001N51,3.2,5,17.7,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E001N51,9.0,1,20.9,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E001N51,49.0,0,12.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E017N51,12.8,14,0.4,1,1
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E017N51,12.8,14,0.4,1,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E017N51,90.9,0,51.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W011N52,8.1,2,56.7,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W011N52,30.7,0,52.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W011N52,63.0,1,36.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W010N52,11.5,7,47.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W010N52,30.3,0,48.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W010N52,62.9,1,36.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W009N52,6.5,3,29.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W009N52,23.4,1,22.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W009N52,62.9,1,37.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W008N52,2.8,2,48.5,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W008N52,14.5,2,24.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W008N52,62.9,1,37.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W007N52,1.4,4,54.7,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W007N52,15.9,2,34.7,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W007N52,60.5,0,44.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W005N52,6.1,6,53.8,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W005N52,28.4,1,52.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W005N52,60.4,0,44.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W004N52,9.2,6,49.3,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W004N52,24.6,1,51.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W004N52,60.9,0,44.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N52,6.3,0,42.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N52,13.2,0,42.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N52,62.1,0,30.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W002N52,2.9,6,31.1,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W002N52,15.9,0,30.6,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W002N52,60.4,0,28.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W001N52,2.5,6,27.1,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W001N52,9.3,1,27.5,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W001N52,50.4,1,20.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E000N52,3.6,6,28.2,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E000N52,13.5,1,31.7,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E000N52,49.5,1,20.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E001N52,2.9,0,29.5,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E001N52,12.6,1,32.4,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E001N52,49.3,1,20.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W010N53,7.2,0,113.7,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W010N53,45.4,0,101.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W010N53,62.8,0,49.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W009N53,2.4,3,67.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W009N53,27.1,2,54.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W009N53,62.7,0,49.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W008N53,3.2,3,48.5,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W008N53,27.9,2,31.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W008N53,63.2,0,49.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W007N53,1.5,3,29.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W007N53,23.4,2,18.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W007N53,63.1,0,34.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W005N53,2.3,0,44.1,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W005N53,21.3,1,36.6,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W005N53,63.8,0,34.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W004N53,7.1,0,28.9,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W004N53,21.8,1,24.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W004N53,75.3,1,43.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N53,12.4,6,27.7,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N53,35.7,1,28.1,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N53,75.3,1,43.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W002N53,4.3,2,26.4,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W002N53,7.7,3,27.2,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W002N53,64.5,0,9.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W001N53,2.5,6,21.3,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W001N53,11.6,1,22.2,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W001N53,64.5,0,9.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W009N54,5.3,3,45.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W009N54,27.2,1,43.7,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W009N54,62.5,0,37.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W008N54,9.9,3,37.5,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W008N54,21.0,1,37.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W008N54,62.8,0,37.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W007N54,6.0,3,36.7,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W007N54,16.2,1,28.5,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W007N54,62.6,0,37.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W006N54,3.4,2,53.5,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W006N54,21.9,1,25.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W006N54,62.8,0,36.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W005N54,6.2,0,56.1,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W005N54,28.8,1,45.3,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W005N54,63.2,0,35.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W004N54,6.1,1,76.5,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W004N54,48.6,1,72.4,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W004N54,65.3,0,34.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N54,6.9,7,80.6,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N54,20.0,1,84.5,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N54,65.2,0,32.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W002N54,2.2,7,13.6,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W002N54,16.2,1,13.3,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W002N54,63.1,0,28.7,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W001N54,4.1,10,15.1,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W001N54,16.1,0,16.2,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W001N54,60.7,1,20.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E013N54,7.8,14,1.1,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E013N54,9.8,2,8.2,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E013N54,63.8,0,21.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E025N54,15.9,0,16.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E025N54,18.1,0,18.5,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E025N54,93.9,0,53.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W007N55,10.1,0,60.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W007N55,27.8,1,45.9,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W007N55,61.7,0,41.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W005N55,7.3,0,81.2,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W005N55,29.6,1,66.3,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W005N55,61.7,0,42.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W004N55,12.7,0,55.3,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W004N55,17.4,1,62.7,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W004N55,66.6,0,43.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N55,5.7,7,20.0,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N55,11.8,0,23.5,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N55,62.2,0,37.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W002N55,6.3,10,28.9,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W002N55,15.6,1,24.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W002N55,62.4,0,34.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W007N56,5.6,0,99.3,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W007N56,25.4,1,85.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W007N56,61.0,0,44.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W006N56,15.4,0,125.5,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W006N56,49.9,1,114.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W006N56,64.2,0,60.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W005N56,16.9,0,119.9,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W005N56,27.3,0,115.7,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W005N56,64.2,0,60.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W004N56,5.4,7,48.7,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W004N56,12.3,1,39.2,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W004N56,64.2,0,60.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N56,8.0,1,37.8,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N56,13.8,1,26.6,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N56,61.3,0,42.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W007N57,16.1,0,129.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W007N57,38.4,0,124.7,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W007N57,62.0,0,44.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W006N57,13.3,0,188.8,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W006N57,44.6,0,197.9,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W006N57,65.6,0,48.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W005N57,18.4,1,37.4,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W005N57,23.7,0,32.0,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W005N57,61.7,0,46.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W004N57,12.8,1,36.7,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W004N57,15.6,0,35.0,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W004N57,63.7,0,46.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N57,17.6,1,30.9,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N57,20.6,0,30.6,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N57,61.6,0,42.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W004N58,16.4,0,39.1,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W004N58,18.3,0,36.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W004N58,61.4,0,41.5,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E006N58,16.8,0,143.0,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E006N58,23.1,0,136.7,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E006N58,62.4,0,35.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E006N59,17.7,0,91.5,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E006N59,46.9,2,109.2,1,1
+historical_peak,Historical ERA5 storm peak (2008-2017),E006N59,68.4,0,39.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E010N59,7.0,6,30.3,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E010N59,7.0,4,30.3,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E010N59,62.4,0,35.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W003N60,0.7,0,90.2,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W003N60,34.3,4,42.4,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W003N60,61.9,0,38.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),W002N60,2.3,0,47.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),W002N60,23.2,0,34.9,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),W002N60,62.3,0,38.6,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E005N60,30.7,0,93.7,2,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E005N60,40.6,0,83.8,2,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E005N60,62.3,0,36.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E006N60,14.7,0,111.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E006N60,34.9,2,126.3,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E006N60,73.0,0,42.0,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E007N60,15.9,0,82.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E007N60,16.4,0,80.6,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E007N60,76.7,0,43.9,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E008N60,3.3,9,2.4,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E008N60,3.9,3,5.7,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E008N60,73.9,0,42.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E009N60,2.1,9,3.5,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E009N60,2.1,3,5.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E009N60,74.2,0,42.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E011N60,3.3,6,26.8,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E011N60,3.6,3,30.1,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E011N60,64.6,0,36.4,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E006N61,68.7,0,145.8,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E006N61,68.7,0,145.8,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E006N61,79.9,0,46.2,1,1
+live_forecast,Live 72 h forecast (2026-12-09),E008N61,10.7,1,41.0,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E008N61,10.7,1,41.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E008N61,79.9,0,45.8,1,1
+live_forecast,Live 72 h forecast (2026-12-09),E009N61,1.8,6,6.5,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E009N61,1.8,6,6.5,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E009N61,74.1,0,42.3,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E010N61,0.8,6,13.6,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E010N61,1.1,5,13.3,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E010N61,74.2,0,42.2,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E006N62,52.4,0,47.8,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E006N62,52.4,0,47.8,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E006N62,62.3,0,36.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E007N62,55.4,1,55.4,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E007N62,55.4,1,55.4,1,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E007N62,68.9,0,39.8,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E010N62,5.6,0,25.7,0,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E010N62,19.0,3,9.0,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E010N62,73.7,0,42.1,0,0
+live_forecast,Live 72 h forecast (2026-12-09),E010N63,21.5,0,54.6,1,0
+peak_7d,7-day forecast peak (2026-12-09 to 2026-12-15),E010N63,22.9,0,53.2,0,0
+historical_peak,Historical ERA5 storm peak (2008-2017),E010N63,62.3,0,35.7,0,0

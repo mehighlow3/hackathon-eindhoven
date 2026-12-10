@@ -7,7 +7,7 @@
 
   const state = {
     P: M.defaults(),
-    level: 'europe',          // europe (Level 1 global/regional) | pilot (Level 2 corridor/valley)
+    level: 'europe',          // europe (Level 1 Europe/regional) | pilot (Level 2 corridor/valley)
     role: 'authority',        // authority | road_operator | citizen
     colorBy: 'class',         // Level 1: class | hazard | rain | ground | people
     zoneColorBy: 'hazard',    // Level 2: hazard | rain | ground | move
@@ -18,9 +18,6 @@
     blackout: (typeof navigator !== 'undefined' && navigator.onLine === false),
     basemap: (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'light',
     is3d: false,
-    budget: (D.case && D.case.default_budget) || 1000000,
-    guardrails: true,
-    showAfter: false,
   };
   const R = {};
   const subs = [];
@@ -34,8 +31,6 @@
     R.triage = M.triage(P, { zh: R.zh });
     R.byId = Object.fromEntries(R.triage.map(r => [r.id, r]));
     R.stormRain = M.stormRain(R.zh);
-    R.plan = M.plan(P, state.budget, { guardrails: state.guardrails });
-    R.unguarded = state.guardrails ? M.plan(P, state.budget, { guardrails: false }) : R.plan;
     let red = 0, amber = 0, pRed = 0, pAmber = 0;
     const cls = R.screen.cls, pop = D.cells.pop;
     for (let i = 0; i < cls.length; i++) {
@@ -50,7 +45,7 @@
   }
 
   function shownClass(id) {
-    return state.showAfter ? R.plan.after[id] : R.byId[id].cls;
+    return R.byId[id].cls;
   }
 
   function set(patch, opts) {
@@ -72,12 +67,12 @@
   }
   function on(fn) { subs.push(fn); }
 
-  const KEY = 'lst-site-v4-' + ((D.case && D.case.id) || 'global');
+  const KEY = 'lst-site-v5-' + ((D.case && D.case.id) || 'europe');
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
         P: state.P, role: state.role, colorBy: state.colorBy, zoneColorBy: state.zoneColorBy,
-        basemap: state.basemap, budget: state.budget, level: state.level,
+        basemap: state.basemap, level: state.level,
       }));
     } catch (e) { /* private mode */ }
   }
@@ -86,20 +81,20 @@
       const s = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!s) return;
       Object.assign(state.P, s.P || {});
-      state.P.storm = Object.assign(M.defaults().storm, (s.P || {}).storm || {});
-      if (!Array.isArray(state.P.extraCauses)) state.P.extraCauses = [];
+      state.P.extraCauses = [];
+      state.P.rainScale = 1;
+      state.P.climate = 0;
+      state.P.dryDays = null;
+      state.P.ant14 = null;
+      state.P.terrainOverride = '';
       if (state.P.forecastDay === undefined) state.P.forecastDay = null;
       if (!state.blackout) { state.P.gaugeRain = null; state.P.gaugeSource = ''; }
-      if (!['forecast', 'history', 'whatif'].includes(state.P.mode)) state.P.mode = M.defaults().mode;
-      ['role', 'colorBy', 'zoneColorBy', 'basemap', 'budget', 'level'].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; });
+      if (!['forecast', 'history'].includes(state.P.mode)) state.P.mode = M.defaults().mode;
+      ['role', 'colorBy', 'zoneColorBy', 'basemap', 'level'].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; });
     } catch (e) { /* ignore */ }
     if (state.blackout) state.basemap = 'offline';
     else if (state.basemap === 'offline') state.basemap = 'light';
     if (!SCEN[state.P.scenario]) state.P.scenario = M.defaults().scenario;
-    const steps = M.K.BUDGET_STEPS;
-    if (!(state.budget >= 0 && state.budget <= steps[steps.length - 1])) {
-      state.budget = (D.case && D.case.default_budget) || steps[Math.floor(steps.length / 2)];
-    }
     if (state.zoneColorBy === 'move' && !(D.compartments || []).length) state.zoneColorBy = 'hazard';
   }
 
@@ -210,15 +205,15 @@
     const kind = s.kind || (s.id === 'live_forecast' || s.id === 'peak_7d' ? 'forecast' : 'history');
     SCEN[s.id] = { kind, label: s.label, short: s.short || s.label, sub: s.sub || '', icon: s.icon || 'rain', desc: s.desc || '', date: s.date || '', declared: s.declared || '', eval: s.eval || null };
   });
-  SCEN.custom = { kind: 'whatif', label: 'Custom storm', short: 'Custom storm', sub: 'drag on the map', icon: 'target', desc: 'Drag a hypothetical storm anywhere on the map and combine climate, soil wetness, terrain and non-weather stressors.' };
 
   const FORECAST_SCENS = D.scenarios.filter(s => SCEN[s.id].kind === 'forecast');
   const HISTORY_SCENS = D.scenarios.filter(s => SCEN[s.id].kind === 'history');
 
   function setMode(mode, scenId) {
     const P = state.P;
-    const patch = { mode };
-    if (mode === 'forecast') {
+    const cleanMode = mode === 'history' ? 'history' : 'forecast';
+    const patch = { mode: cleanMode };
+    if (cleanMode === 'forecast') {
       const target = (scenId && SCEN[scenId] && SCEN[scenId].kind === 'forecast')
         ? scenId
         : (SCEN[P.scenario] && SCEN[P.scenario].kind === 'forecast' ? P.scenario : ((FORECAST_SCENS[0] && FORECAST_SCENS[0].id) || D.scenarios[0].id));
@@ -226,7 +221,7 @@
         scenario: target, forecastDay: null,
         rainScale: 1, climate: 0, dryDays: null, ant14: null, terrainOverride: '', extraCauses: [],
       });
-    } else if (mode === 'history') {
+    } else {
       const defHist = (D.case && D.case.default_scenario && SCEN[D.case.default_scenario] && SCEN[D.case.default_scenario].kind === 'history')
         ? D.case.default_scenario
         : ((HISTORY_SCENS[0] && HISTORY_SCENS[0].id) || D.scenarios[0].id);
@@ -237,9 +232,6 @@
         scenario: target, forecastDay: null, gaugeRain: null, gaugeSource: '',
         rainScale: 1, climate: 0, dryDays: null, ant14: null, terrainOverride: '', extraCauses: [],
       });
-    } else {
-      const target = scenId || (P.scenario === 'custom' ? 'custom' : P.scenario);
-      Object.assign(patch, { scenario: target, forecastDay: null });
     }
     set({ P: patch, livePoint: null });
   }
@@ -265,14 +257,13 @@
     if (state.blackout && M.hasCorridorGauge(P)) return { cls: 'mb-blackout', tag: 'BLACKOUT · LOCAL', icon: 'wifiOff' };
     if (state.blackout) return { cls: 'mb-blackout', tag: 'BLACKOUT · CACHED', icon: 'wifiOff' };
     if (P.mode === 'history') return { cls: 'mb-history', tag: 'HISTORY', icon: 'flag' };
-    if (P.mode === 'whatif') return { cls: 'mb-whatif', tag: 'WHAT-IF SIM', icon: 'sliders' };
     return { cls: 'mb-forecast', tag: 'LIVE FORECAST', icon: 'rain' };
   }
 
   const NAMES = {
-    region: (D.region && D.region.short) || 'Global',
-    regionLevel: (D.region && D.region.label) || 'Global screening',
-    pilot: (D.pilot && D.pilot.short) || 'Pilot corridor',
+    region: (D.region && D.region.short) || 'Europe',
+    regionLevel: (D.region && D.region.label) || 'Europe screening',
+    pilot: (D.pilot && D.pilot.short) || 'Modigliana',
   };
   function scenarioLine(P) {
     if (M.hasCorridorGauge(P)) {
@@ -284,16 +275,7 @@
       return 'Forecast Day ' + (P.forecastDay + 1) + (dt ? ' · ' + fmt.shortDate(dt) : '');
     }
     const sc = SCEN[P.scenario];
-    const parts = [sc ? sc.label : P.scenario];
-    if (P.mode === 'whatif') {
-      if (P.rainScale !== 1) parts.push('rain ×' + P.rainScale.toFixed(2));
-      if (P.climate) parts.push('+' + P.climate + ' °C');
-      if (P.ant14 !== null) parts.push(P.ant14 + ' mm wet');
-      if (P.dryDays !== null) parts.push(P.dryDays + ' dry d');
-      if (P.terrainOverride) parts.push(P.terrainOverride.replace(/_/g, ' '));
-      if (P.extraCauses && P.extraCauses.length) parts.push('+' + P.extraCauses.length + ' cause' + (P.extraCauses.length > 1 ? 's' : ''));
-    }
-    return parts.join(' · ');
+    return sc ? sc.label : P.scenario;
   }
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -318,8 +300,46 @@
     t._h = setTimeout(() => t.classList.remove('show'), 2800);
   }
 
+  const ROLE_META = {
+    authority: {
+      label: 'Local government',
+      short: 'Full command view',
+      icon: 'shield',
+      pages: ['map', 'overview', 'assets', 'data', 'method'],
+      tips: [
+        'Triage all exposed roads, bridges, railways, schools & settlements',
+        'Enforce safety guardrails G1–G5 before issuing closures or evacuations',
+        'Export offline Radio / SMS bulletins during telecom blackouts',
+      ],
+    },
+    road_operator: {
+      label: 'Road operator',
+      short: 'Transport network view',
+      icon: 'road',
+      pages: ['map', 'overview', 'assets', 'data'],
+      tips: [
+        'Prioritise road, bridge & railway closures + signed diversions (G2)',
+        'Dispatch culvert & drainage clearing crews on Level 2 (Inspect) corridors',
+        'Pause slope construction works during active >=120 mm storms (G3)',
+      ],
+    },
+    citizen: {
+      label: 'Resident',
+      short: 'Public safety guidance',
+      icon: 'home',
+      pages: ['map', 'assets', 'overview'],
+      tips: [
+        'Avoid steep hill roads & bridges marked Level 3 (Act now)',
+        'Check local advisories before travelling through mountain valleys',
+        'Follow local government radio & SMS alerts in an emergency',
+      ],
+    },
+  };
+  const roleMeta = r => ROLE_META[r || state.role] || ROLE_META.authority;
+
   LST.ui = {
     state, R, set, setMode, setBlackout, modeBadge, on, compute, load, fmt, esc, icon, CLS, CLS_BY_CODE, badge, TYPE, assetIcon,
     SCEN, FORECAST_SCENS, HISTORY_SCENS, NAMES, scenarioLine, $, $$, bar, isCitizen, canSeeInspections, visibleAsset, toast, shownClass,
+    ROLE_META, roleMeta,
   };
 })();

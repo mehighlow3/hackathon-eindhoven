@@ -17,7 +17,7 @@
     boreholes: { icon: 'drill', what: 'Geotechnical borehole records linked by URL to survey registries when available.' },
     landslides: { icon: 'slide', what: 'Real historical landslide events with dates, causes, terrain settings and source links.' },
     inspections: { icon: 'clipboard', what: 'Restricted transport operator inspections. Shared only through the data space under ODRL policy.' },
-    measures: { icon: 'euro', what: 'Engineering mitigation catalogue with published cost benchmarks for the budget planner.' },
+    measures: { icon: 'shield', what: 'Geotechnical reference measures catalogue used to validate safety guardrails G4 and G5.' },
     compartments: { icon: 'move', what: 'Moving slope compartments and the zones each reaches.' },
     movement: { icon: 'move', what: 'Published velocity readings per compartment (Cruden & Varnes / Cascini trend).' },
   };

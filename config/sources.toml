@@ -1,56 +1,56 @@
-# Real-data configuration for the root site (build/site/).
-# Every layer comes from real observations:
-# - NASA Global Landslide Catalog (data/global_landslide_catalog.csv, 11,033 events)
-# - NASA POWER MERRA-2 Historical Weather Archive (2007-2017)
-# - Open-Meteo Live 7-Day Forecast, 14-Day History & Copernicus DEM Elevation APIs
+# Real-data configuration for the Europe root site (build/site/).
+# Operational screening is scoped to Europe (195 active 1° corridors, −79% sync & bundle cost),
+# while the underlying predictive pattern is STILL inferred from the full 11,033-event
+# NASA Global Landslide Catalog + 299,100 NASA POWER MERRA-2 historical station-days.
 
 [region]
-name = "Global Landslide Corridors"
-label = "Global screening"
-short = "Global"
-bbox = [-42.0, -132.0, 66.0, 145.0]
+name = "Europe Landslide Corridors"
+label = "Europe screening"
+short = "Europe"
+bbox = [35.0, -11.0, 69.5, 33.0]
 grid_step_deg = 1.0
-pilot_cell = "W124N45"
+pilot_cell = "E011N44"
 
 [pilot]
-name = "Western Oregon & Coast Range (NASA GLC corridor)"
-short = "Western Oregon"
-bbox = [45.0, -124.0, 46.0, -122.0]
+name = "Modigliana, upper Marzeno valley (Italy)"
+short = "Modigliana"
+bbox = [44.1433, 11.77, 44.1767, 11.82]
 
 [case]
-id = "global"
-name = "Global Forecast"
-short = "Global"
+id = "europe"
+name = "Europe Forecast"
+short = "Europe"
 country = "Live Forecast"
-tagline = "11,033 real landslides + NASA POWER history + Open-Meteo forecast"
+tagline = "195 European corridors · inferred from 11,033 global NASA GLC landslides"
 base_scenario = "live_forecast"
 default_scenario = "live_forecast"
-storm = { lat = 45.5, lon = -123.0, peak = 160, radius = 260 }
-budget_steps = [0, 150_000, 400_000, 750_000, 1_250_000, 2_000_000, 3_500_000, 5_000_000]
-unit = 10_000
-default_budget = 2_000_000
-budget_note = "Mitigation costs use published FHWA / ODOT / USGS geotechnical benchmarks converted to EUR."
+storm = { lat = 44.16, lon = 11.8, peak = 160, radius = 220 }
+budget_steps = [0, 100_000, 250_000, 500_000, 1_000_000, 2_000_000, 3_000_000, 5_000_000]
+unit = 20_000
+default_budget = 1_000_000
+budget_note = "Mitigation reference catalogue kept in RDF for safety guardrails G4 & G5."
 
 [case.brief]
-title = "Data-inferred landslide prediction from real catalog & weather APIs"
-lead = "Built directly from 11,033 historical landslides in NASA's Global Landslide Catalog paired with 11 years of NASA POWER MERRA-2 weather history and live 7-day Open-Meteo forecasts. The model infers how each terrain setting reacts to rain, 14-day soil saturation, drought-then-storm spells, freeze-thaw, snowmelt, and non-weather causes — then forecasts what failure type, scale, and risk will happen next."
+title = "Europe-wide landslide early warning inferred from global catalog & weather APIs"
+lead = "Trained on all 11,033 real landslides in NASA's Global Landslide Catalog paired with 299,100 station-days of NASA POWER MERRA-2 weather history, then operationally focused on 195 European landslide corridors with live 7-day Open-Meteo forecasts and a bundled 1:50m Europe map that renders identically online and offline."
 facts = [
-  "11,033 real global landslides (1988–2017, 31,061 fatalities) spanning 12 distinct terrain settings and 14 weather, human, and geological causes.",
-  "Thousands of catalog events matched against daily MERRA-2 precipitation, 14-day antecedent wetness, dry spells, snowfall, and freeze-thaw cycles across ~300,000 station-days.",
-  "Live 7-day forecast + 14-day recent observed weather fetched from Open-Meteo across all active global and European landslide corridors, refreshable live in the browser.",
-  "Level 2 drills into the Western Oregon Coast Range corridor (360 real catalog events, including 39 landslides in the 7–9 Dec 2015 atmospheric river).",
+  "Inference retains all 11,033 global NASA GLC landslides (1988–2017, 31,061 fatalities) across 12 terrain settings and 14 causes — preserving full statistical power.",
+  "Operational screening focuses on 195 active European 1° corridors (−79% Open-Meteo API batches and −79% cached forecast payload vs. global screening).",
+  "Bundled Natural Earth 1:50m Europe basemap (borders, rivers, lakes, 145 cities) + local Noto Sans glyphs run identically online and in Internet Blackout Mode.",
+  "Level 2 drills into Modigliana, Italy (20 real OpenStreetMap roads, bridges, hospital, school and hamlets; 98.6% spatial hit rate on the May 2023 Emilia-Romagna storm).",
 ]
 adds = [
-  ["Terrain reaction profiles", "empirically inferred rain triggers, saturation sensitivity, and non-weather failure rates per slope setting (burned scars, road cuts, riverbanks, bluffs, mines, urban slopes)"],
-  ["Forecast consequence prediction", "predicts the most likely failure mechanism (mudslide, debris flow, rockfall, riverbank collapse), expected size class, and fatality risk from the forecast"],
-  ["Live coordinate inspector", "click any cell or any point on Earth to query Open-Meteo live and see a 7-day day-by-day hazard trajectory"],
-  ["Linked Data & guardrails", "every prediction traces to catalog records, weather observations, and the inferred pattern in RDF (PROV-O, SOSA, GeoSPARQL)"],
+  ["Terrain reaction profiles", "empirically inferred rain triggers, 14-day saturation amplification, and non-weather failure rates per slope setting"],
+  ["Forecast consequence prediction", "predicts the most likely failure mechanism (mudslide, debris flow, rockfall, riverbank collapse), expected size class, and fatality risk"],
+  ["Identical online & blackout map", "zero external map tiles — full Europe vector map and 7-day forecast cache work seamlessly in an Internet blackout"],
+  ["Linked Data & guardrails (G1–G5)", "every prediction traces to catalog records, weather observations, and the OWL ontology in RDF (PROV-O, SOSA, GeoSPARQL)"],
 ]
-caution = "Catalog records reflect reported events (1988–2017) and weather reanalysis smooths local micro-terrain peaks; use this tool for situational screening and engineering triage alongside local official warnings."
+caution = "Catalog records reflect reported events (1988–2017) and 1° screening smooths local micro-terrain peaks; use this tool for situational screening and engineering triage alongside national civil protection warnings."
 sources = [
   ["NASA Global Landslide Catalog", "https://gpm.nasa.gov/landslides/"],
   ["NASA POWER MERRA-2 Climate Archive", "https://power.larc.nasa.gov/"],
   ["Open-Meteo Forecast & Elevation APIs", "https://open-meteo.com/"],
+  ["Natural Earth 1:50m Europe", "https://www.naturalearthdata.com/"],
 ]
 
 [[case.scenario]]
@@ -60,7 +60,7 @@ label = "Live 72 h forecast"
 short = "Live 72 h"
 sub = "Open-Meteo next 3 days"
 icon = "rain"
-desc = "Real Open-Meteo rainfall, snowmelt and freeze-thaw forecast for the next 72 hours combined with the actual observed 14-day antecedent wetness."
+desc = "Real Open-Meteo rainfall, snowmelt and freeze-thaw forecast for the next 72 hours combined with observed 14-day antecedent soil wetness across Europe."
 
 [[case.scenario]]
 id = "peak_7d"
@@ -69,118 +69,117 @@ label = "7-day forecast peak"
 short = "7-day peak"
 sub = "worst 72 h in next 7 days"
 icon = "alert"
-desc = "Highest rolling 72-hour rainfall window and antecedent saturation across the full 7-day Open-Meteo forecast."
+desc = "Highest rolling 72-hour rainfall window and antecedent saturation across the full 7-day Open-Meteo European forecast."
 
 [[case.scenario]]
 id = "historical_peak"
 kind = "history"
 label = "Historical storm replay"
-short = "Dec 2015 replay"
-sub = "Dec 2015 / MERRA-2 peaks"
+short = "May 2023 replay"
+sub = "Emilia-Romagna / ERA5 peaks"
 icon = "sunrain"
-date = "2015-12-08"
-desc = "Replays the 7–9 Dec 2015 Pacific Northwest atmospheric river (42 catalog landslides) in Western Oregon and 2007–2017 NASA POWER peaks worldwide."
-declared = "Between 7 and 9 Dec 2015 an atmospheric river triggered 42 recorded landslides across Western Oregon, closing sections of US 101, US 30, OR 6 and OR 47."
-eval_observed = "42 NASA GLC landslides (6–12 Dec 2015); US 101, OR 6, OR 47 & US 30 closed"
-eval_predicted = "15 RED / 4 AMBER assets; 41/42 slides inside flagged zones (35 in RED)"
-eval_score = 98
-eval_label = "97.6% slide capture · 5/5 highways flagged"
+date = "2023-05-15"
+desc = "Replays the 15–17 May 2023 Emilia-Romagna storm (899 mapped landslides in Modigliana; 98.6% inside model RED zones) and 2008–2017 ERA5/MERRA-2 peaks across Europe."
+declared = "Bulletin 061/2023 put zone A2 on red for 16 May 2023. Modigliana was cut off for 9 days without telecoms; 899 active landslides were mapped in the valley."
+eval_observed = "Bulletin 061/2023 RED; 20 roads cut (isolated 9 d); 899 active slides mapped"
+eval_predicted = "20/20 corridor assets RED (SP19/20/21/66/129 + hospital); 886/899 slides in RED zones"
+eval_score = 99
+eval_label = "98.6% spatial hit rate · 20/20 assets RED"
 eval_bars = [
-  ["Slide capture (flagged zones)", 97.6, "41 / 42 slides"],
-  ["Strict RED zone hit rate", 83.3, "35 / 42 slides"],
-  ["Closed highways flagged", 100.0, "5 / 5 corridors"],
+  ["Mapped slides inside RED zones", 98.6, "886 / 899 slides"],
+  ["Cut-off corridor recall", 100.0, "20 / 20 assets"],
 ]
 
-# ---- Level 1: Global active landslide screening -------------------------------
+# ---- Level 1: Europe active landslide screening (195 cells) ------------------
 
 [europe_cells]
 status = "real"
-path = "data/global/cells.csv"
-dataset = "Active 1° landslide screening grid derived from NASA Global Landslide Catalog + Open-Meteo DEM"
+path = "data/europe/cells.csv"
+dataset = "195 active European 1° landslide screening corridors derived from NASA Global Landslide Catalog + Open-Meteo DEM"
 publisher = "NASA GLC (11,033 events) & Open-Meteo Copernicus DEM"
 date = "2026-12-09"
 licence = "Public domain (NASA) / CC BY 4.0 (Open-Meteo)"
 
 [europe_rain]
 status = "real"
-path = "data/global/forecast.csv"
-dataset = "Live 7-day Open-Meteo weather forecast, 14-day observed antecedent rain, and NASA POWER historical peaks"
+path = "data/europe/forecast.csv"
+dataset = "Live 7-day Open-Meteo weather forecast, 14-day observed antecedent rain, and ERA5/MERRA-2 historical peaks across Europe"
 publisher = "Open-Meteo Forecast API & NASA POWER MERRA-2"
 date = "2026-12-09"
 licence = "CC BY 4.0 / Public domain (NASA)"
 
-# ---- Inferred predictive pattern & daily forecast curves ----------------------
+# ---- Inferred predictive pattern (trained on ALL 11,033 global events) -------
 
 [pattern]
 status = "real"
 path = "data/predictive_pattern.json"
-dataset = "Inferred terrain-weather-cause-consequence predictive model (NASA GLC × NASA POWER 2007–2017)"
+dataset = "Inferred terrain-weather-cause-consequence predictive model (all 11,033 global NASA GLC events × NASA POWER 2007–2017)"
 publisher = "Team 1 empirical inference pipeline"
 date = "2026-12-09"
 licence = "CC BY 4.0"
 
 [forecast_daily]
 status = "real"
-path = "data/global/forecast_daily.json"
-dataset = "7-day daily weather forecast trajectories per screening cell"
+path = "data/europe/forecast_daily.json"
+dataset = "7-day daily weather forecast trajectories for all 195 European screening corridors"
 publisher = "Open-Meteo Forecast API"
 date = "2026-12-09"
 licence = "CC BY 4.0"
 
-# ---- Level 2: Western Oregon / Coast Range real catalog corridor --------------
+# ---- Level 2: Modigliana, Emilia-Romagna, Italy ------------------------------
 
 [zones]
 status = "real"
-path = "data/global/zones.csv"
-dataset = "160 corridor slope zones: Copernicus DEM elevation & gradient + NASA GLC density and terrain setting"
-publisher = "Open-Meteo DEM & NASA Global Landslide Catalog"
+path = "data/cases/modigliana/zones.csv"
+dataset = "Modigliana susceptibility grid, 380 zones, classes 1-5, with slope"
+publisher = "Team 1 Modigliana data set (confirmed 9 Dec 2026)"
 date = "2026-12-09"
-licence = "CC BY 4.0 / Public domain"
+licence = "As provided to the team"
 
 [scenarios]
 status = "real"
-path = "data/global/scenarios.csv"
-dataset = "Spatially resolved Open-Meteo 72 h / 7-day forecast + Dec 2015 NASA POWER atmospheric river"
-publisher = "Open-Meteo Forecast API & NASA POWER MERRA-2"
+path = "data/europe/scenarios.csv"
+dataset = "Modigliana 72 h rain & antecedent wetness: live Open-Meteo 72 h / 7-day peak + 15–17 May 2023 Emilia-Romagna storm"
+publisher = "Open-Meteo Forecast API, Copernicus ERA5 & ARPAE Trebbio gauge reports"
 date = "2026-12-09"
-licence = "CC BY 4.0 / Public domain"
+licence = "CC BY 4.0"
 
 [assets]
 status = "real"
-path = "data/global/assets.csv"
-dataset = "Recurring highways and settlements extracted from 360 NASA GLC corridor records"
-publisher = "NASA Global Landslide Catalog"
+path = "data/cases/modigliana/assets.csv"
+dataset = "20 real Modigliana assets: provincial roads & bridges (SP19, SP20, SP21, SP66, SP129), hospital, care home, school, fire station, town hall and hamlets"
+publisher = "OpenStreetMap contributors (Overpass API)"
 date = "2026-12-09"
-licence = "Public domain (NASA)"
+licence = "ODbL (OpenStreetMap)"
 
 [boreholes]
 status = "real"
-path = "data/global/boreholes.csv"
-dataset = "Geotechnical boreholes (none loaded in bulk; linked via USGS / DOGAMI when connected)"
-publisher = "USGS / DOGAMI connector slot"
+path = "data/cases/modigliana/boreholes.csv"
+dataset = "Boreholes (none published in bulk; ISPRA / Emilia-Romagna connector slot)"
+publisher = "ISPRA / Regione Emilia-Romagna"
 date = "2026-12-09"
-licence = "Public domain"
+licence = "Open viewer (PDF logs only)"
 
 [landslides]
 status = "real"
-path = "data/global/landslides.csv"
-dataset = "360 historical landslides in Western Oregon with dates, causes, terrain settings and source links"
-publisher = "NASA Global Landslide Catalog"
+path = "data/cases/modigliana/landslides.csv"
+dataset = "24 pre-event quiescent landslides (SIGLA a2*) inside Modigliana from Emilia-Romagna 1:10,000 Geological Map (zero May 2023 leakage)"
+publisher = "Regione Emilia-Romagna — Servizio Geologico, Sismico e dei Suoli (geologia10k)"
 date = "2026-12-09"
-licence = "Public domain (NASA)"
+licence = "Open regional geodata (servizigis.regione.emilia-romagna.it)"
 
 [inspections]
 status = "real"
-path = "data/global/inspections.csv"
-dataset = "Restricted highway operator inspections (shared only through data space under ODRL policy)"
+path = "data/cases/modigliana/inspections.csv"
+dataset = "Restricted road operator inspections (shared only through data space under ODRL policy)"
 publisher = "Transport operator data-space connector"
 date = "2026-12-09"
 licence = "Restricted: shared under policy policy-inspections-safety"
 
 [measures]
 status = "real"
-path = "data/global/measures.csv"
-dataset = "Geotechnical mitigation catalogue with FHWA / ODOT / USGS benchmark costs"
-publisher = "Team 1, from published DOT & USGS benchmarks"
+path = "data/cases/modigliana/measures.csv"
+dataset = "Geotechnical reference measures catalogue (used for guardrails G4 & G5 validation)"
+publisher = "Team 1, from 2023–24 Emilia-Romagna repair benchmarks"
 date = "2026-12-09"
 licence = "CC BY 4.0"

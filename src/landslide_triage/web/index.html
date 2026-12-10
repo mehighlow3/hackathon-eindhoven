@@ -3,34 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Landslide Triage · Real-Data Predictive Early Warning</title>
-<meta name="description" content="Data-inferred landslide predictive early warning built from 11,033 NASA Global Landslide Catalog events, NASA POWER weather history, and live 7-day Open-Meteo forecasts.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312355b'/%3E%3Cpath d='M5 24 13 10l5 8 3-4 6 10z' fill='%23fff'/%3E%3Ccircle cx='23.5' cy='9' r='3.5' fill='%23fbb315'/%3E%3C/svg%3E">
+<title>grip · Europe Landslide Early Warning</title>
+<meta name="description" content="grip — Europe-wide landslide early warning inferred from 11,033 NASA Global Landslide Catalog events, NASA POWER weather history, and live 7-day Open-Meteo forecasts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181512'/%3E%3Cpolygon points='17,4 25,9 26,20 18,27 8,23 6,12' fill='%23b45f26'/%3E%3Cpolygon points='17,4 6,12 16,16' fill='%23cf834f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="topbar">
-  <a class="brand" href="#/overview" aria-label="Landslide Triage, overview">
-    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12355b"/><path d="M5 24 13 10l5 8 3-4 6 10z" fill="#fff"/><circle cx="23.5" cy='9' r='3.5' fill='#fbb315'/></svg>
-    <span class="brand-text"><span class="brand-name">Landslide Triage</span><span class="brand-sub">Global · Real Data</span></span>
+<header class="topbar" id="topbar">
+  <a class="brand" id="brand-home" href="#/map" aria-label="grip — Live map (home)" title="grip · Live map">
+    <img class="brand-logo" src="img/grip-logo.png" alt="grip">
+    <span class="brand-home-pill" id="brand-home-pill">Live map</span>
   </a>
   <nav class="nav" id="nav" aria-label="Main">
-    <a href="#/overview" data-page="overview"><i data-icon="overview"></i><span>Overview</span></a>
-    <a href="#/map" data-page="map"><i data-icon="map"></i><span>Live map</span></a>
-    <a href="#/assets" data-page="assets"><i data-icon="list"></i><span>Assets &amp; actions</span></a>
-    <a href="#/data" data-page="data"><i data-icon="database"></i><span>Data &amp; sources</span></a>
-    <a href="#/method" data-page="method"><i data-icon="activity"></i><span>Pattern &amp; method</span></a>
+    <a href="#/overview" data-page="overview" data-roles="authority,road_operator,citizen"><i data-icon="overview"></i><span data-label-default="Overview" data-label-citizen="About grip">Overview</span></a>
+    <a href="#/assets" data-page="assets" data-roles="authority,road_operator,citizen"><i data-icon="list"></i><span data-label-default="Assets & actions" data-label-road-operator="Roads & closures" data-label-citizen="Safety alerts">Assets &amp; actions</span></a>
+    <a href="#/data" data-page="data" data-roles="authority,road_operator"><i data-icon="database"></i><span>Data &amp; sources</span></a>
+    <a href="#/method" data-page="method" data-roles="authority"><i data-icon="activity"></i><span>Method</span></a>
     <div class="nav-status" id="nav-status"></div>
   </nav>
   <div class="top-tools">
     <button class="blackout-btn" id="blackout-btn" type="button" title="Toggle Internet Blackout / Air-Gapped Offline Mode (0 external APIs or tile servers)"></button>
-    <button class="scen-pill" id="scen-pill" type="button" title="Active mode and forecast/scenario. Click to switch on the live map."></button>
-    <label class="role-select"><span>View as</span>
-      <select id="role" aria-label="View as">
-        <option value="authority">Civil protection</option>
+    <label class="role-select" id="role-wrap">
+      <span class="role-ic" id="role-ic" aria-hidden="true"></span>
+      <select id="role" aria-label="Active stakeholder role">
+        <option value="authority">Local government</option>
         <option value="road_operator">Road operator</option>
         <option value="citizen">Resident</option>
       </select>
@@ -48,15 +47,15 @@
     <div class="hero-text">
       <p class="eyebrow">Earth × Linked Data &amp; Data Spaces · Real Catalog + Live Forecast</p>
       <h1 id="ov-title">How will the terrain react to the incoming weather forecast?</h1>
-      <p class="lead">Built directly from <strong id="ov-n-events">11,033</strong> real landslides in NASA's Global Landslide Catalog paired with 11 years of NASA POWER weather history and live 7-day Open-Meteo forecasts<span id="ov-lead-move" hidden>, plus measured slope velocities</span>. The inferred model screens <span id="ov-lead-region">active global and European landslide corridors</span>, predicts the failure type, scale and fatality risk for each terrain and cause, and ranks roads and settlements as <strong>act now</strong>, <strong>inspect</strong> or <strong>monitor</strong>.</p>
+      <p class="lead">Built directly from <strong id="ov-n-events">11,033</strong> real global landslides in NASA's Global Landslide Catalog paired with 11 years of NASA POWER weather history and live 7-day Open-Meteo forecasts<span id="ov-lead-move" hidden>, plus measured slope velocities</span>. The inferred model screens <span id="ov-lead-region">195 European landslide corridors</span>, predicts the failure type, scale and fatality risk for each terrain and cause, and ranks roads and settlements as <strong>act now</strong>, <strong>inspect</strong> or <strong>monitor</strong>.</p>
       <div class="cta">
         <a class="btn btn-primary btn-lg" href="#/map"><i data-icon="map"></i>Open live forecast map</a>
         <a class="btn btn-lg" href="#/method"><i data-icon="activity"></i>Explore inferred pattern</a>
       </div>
       <ul class="hero-meta">
-        <li><i data-icon="globe"></i><span><span id="ov-n-cells">932</span> real cells across <span id="ov-n-region">global landslide corridors</span></span></li>
-        <li><i data-icon="mountain"></i><span><span id="ov-n-assets">20</span> assets in <span id="ov-n-pilot">the pilot corridor</span></span></li>
-        <li><i data-icon="link"></i>100% real data · Linked Data provenance</li>
+        <li><i data-icon="globe"></i><span><span id="ov-n-cells">195</span> real cells across <span id="ov-n-region">European landslide corridors</span></span></li>
+        <li><i data-icon="mountain"></i><span><span id="ov-n-assets">20</span> assets in <span id="ov-n-pilot">Modigliana</span></span></li>
+        <li><i data-icon="link"></i>100% real data · Identical online &amp; blackout map</li>
       </ul>
     </div>
     <div class="hero-card card" aria-live="polite">
@@ -84,7 +83,7 @@
     <div class="band-inner">
       <div class="section-head">
         <h2>Forecast &amp; replay scenarios</h2>
-        <p>Compare live Open-Meteo 72-hour and 7-day peak forecasts against real historical disasters, or stress-test custom storms and non-weather causes.</p>
+        <p>Compare live Open-Meteo 72-hour and 7-day peak forecasts against verified historical disasters.</p>
       </div>
       <div class="scen-cards" id="ov-scen-cards"></div>
     </div>
@@ -107,15 +106,15 @@
         <span class="step-n">2</span>
         <h3>Forecast what happens next</h3>
         <p class="step-q">Where &amp; what failure type?</p>
-        <p>Fetches live 7-day forecasts and 14-day recent observed weather from Open-Meteo across every corridor (or any clicked point on Earth) to predict hazard trajectories, failure mechanism, scale, and fatality risk.</p>
+        <p>Fetches live 7-day forecasts and 14-day recent observed weather from Open-Meteo across 195 European corridors (or any clicked point) — and runs identically from local cache in an Internet blackout.</p>
         <a class="link-arrow" href="#/map">Open live forecast map<i data-icon="arrow"></i></a>
       </li>
       <li class="step card">
         <span class="step-n">3</span>
-        <h3>Triage &amp; plan safely</h3>
-        <p class="step-q">What actions &amp; investments?</p>
-        <p>Ranks exposed roads, bridges, railways, and settlements under five safety guardrails (G1–G5), plans optimal mitigation budgets, and exports every decision as PROV-O / GeoSPARQL Linked Data.</p>
-        <a class="link-arrow" href="#/assets">Assets &amp; budget planner<i data-icon="arrow"></i></a>
+        <h3>Triage &amp; guardrails</h3>
+        <p class="step-q">What actions are safe now?</p>
+        <p>Ranks exposed roads, bridges, railways, and settlements under five hard safety guardrails (G1–G5) and exports every decision as PROV-O / GeoSPARQL Linked Data and offline radio/SMS bulletins.</p>
+        <a class="link-arrow" href="#/assets">Assets &amp; actions<i data-icon="arrow"></i></a>
       </li>
     </ol>
   </div>
@@ -128,13 +127,12 @@
     <div id="map" class="map" aria-label="Map of forecast triage results"></div>
     <div class="map-top-left">
       <div class="seg seg-level" id="level-seg" role="tablist" aria-label="Level">
-        <button type="button" role="tab" data-level="europe"><span class="seg-n">1</span>Global screening</button>
+        <button type="button" role="tab" data-level="europe"><span class="seg-n">1</span>Europe screening</button>
         <button type="button" role="tab" data-level="pilot"><span class="seg-n">2</span>Pilot corridor</button>
       </div>
       <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
     </div>
     <div class="map-tools" id="map-tools"></div>
-    <div class="legend card" id="legend"></div>
   </div>
   <aside class="panel panel-right" id="insights" aria-label="Forecast insights"></aside>
   <div class="mobile-tabs" id="mobile-tabs" role="tablist" aria-label="Panels">
@@ -149,7 +147,7 @@
     <div>
       <p class="eyebrow" id="as-eyebrow">Level 2 · Corridor triage</p>
       <h1 id="as-title">Assets &amp; actions</h1>
-      <p class="lead">Every road, bridge, railway and settlement in <span class="name-pilot">the corridor</span>, ranked with its predicted landslide mechanism, scale, guardrail-checked actions, and traceable real evidence.</p>
+      <p class="lead" id="as-lead">Every road, bridge, railway and settlement in <span class="name-pilot">the corridor</span>, ranked with its predicted landslide mechanism, scale, guardrail-checked actions, and traceable real evidence.</p>
     </div>
     <div class="page-head-side">
       <button class="btn" type="button" id="as-bulletin" hidden><i data-icon="fileText"></i>Radio / SMS bulletin</button>
@@ -162,7 +160,6 @@
       <div class="toolbar" id="as-toolbar"></div>
       <div id="as-table" class="table-wrap"></div>
     </div>
-    <aside class="card planner" id="planner" aria-labelledby="pl-title"></aside>
   </div>
 </section>
 
@@ -228,11 +225,10 @@
       <a href="#me-pattern">Inferred pattern</a>
       <a href="#me-terrains-sec">Terrain reactions</a>
       <a href="#me-causes-sec">Causes &amp; consequences</a>
-      <a href="#me-sandbox-sec">Forecast sandbox</a>
       <a href="#me-hazard">Hazard &amp; risk</a>
       <a href="#me-evidence">Local evidence</a>
       <a href="#me-move">Measured movement</a>
-      <a href="#me-rules">Guardrails &amp; planner</a>
+      <a href="#me-rules">Safety guardrails</a>
       <a href="#me-check">Model check</a>
     </nav>
     <div class="doc">
@@ -263,12 +259,6 @@
         <h2>Weather &amp; non-weather causes → consequences</h2>
         <p>Conditional failure-type, scale, and lethality profiles inferred from all 11,033 catalog events. When a forecast triggers an active cause (or a non-weather stressor is active), the model combines the terrain and cause profiles via smoothed empirical Bayes to predict what failure will occur.</p>
         <div class="table-wrap card"><table class="tbl" id="me-causes"></table></div>
-      </section>
-
-      <section id="me-sandbox-sec" class="doc-sec">
-        <h2>Interactive terrain × forecast × cause sandbox</h2>
-        <p>Test how any terrain reacts to forecast rainfall, prior 14-day wetness, dry spells, freeze–thaw, snowmelt, and non-weather causes (earthquake, wildfire burn scar, construction, mining).</p>
-        <div class="card sandbox" id="me-sandbox"></div>
       </section>
 
       <section id="me-hazard" class="doc-sec">
@@ -307,9 +297,8 @@
       </section>
 
       <section id="me-rules" class="doc-sec">
-        <h2>Guardrails &amp; budget planner</h2>
-        <div id="me-rules-body" class="rules" style="margin-bottom:18px"></div>
-        <div class="table-wrap card" id="me-plan"><table class="tbl" id="me-measures"></table></div>
+        <h2>Safety guardrails (G1–G5)</h2>
+        <div id="me-rules-body" class="rules"></div>
       </section>
 
       <section id="me-check" class="doc-sec">
@@ -324,16 +313,16 @@
 
 <footer class="foot" id="foot">
   <div class="foot-inner">
-    <div class="foot-brand"><b>Landslide Triage</b> · Team 1 · Earth × Linked Data &amp; Data Spaces</div>
+    <div class="foot-brand"><b>grip</b> · Team 1 · Earth × Linked Data &amp; Data Spaces</div>
     <nav class="foot-nav" aria-label="Footer">
       <a href="#/overview">Overview</a><a href="#/map">Live map</a><a href="#/assets">Assets &amp; actions</a><a href="#/data">Data &amp; sources</a><a href="#/method">Pattern &amp; method</a>
     </nav>
-    <p class="foot-note">Powered by NASA Global Landslide Catalog, NASA POWER MERRA-2 archive, and Open-Meteo Forecast API. Advisory prototype — in an emergency always follow your civil protection authority.</p>
+    <p class="foot-note">Powered by NASA Global Landslide Catalog, NASA POWER MERRA-2 archive, and Open-Meteo Forecast API. Advisory prototype — in an emergency always follow your local government authority.</p>
   </div>
 </footer>
 
 <script src="vendor/maplibre-gl.js"></script>
-<script src="vendor/land.js"></script>
+<script src="vendor/europe_basemap.js"></script>
 <script src="data/bundle.js"></script>
 <script src="js/model.js"></script>
 <script src="js/ui.js"></script>

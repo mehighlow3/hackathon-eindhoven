@@ -124,7 +124,7 @@ def test_modigliana_storm_turns_the_bridges_red():
 
 def test_every_case_is_listed_with_its_folder_and_all_layers_are_real():
     cases = case_list(ROOT)
-    assert [c["id"] for c in cases] == ["global", "brienz", "modigliana"]
+    assert [c["id"] for c in cases] == ["europe", "brienz", "modigliana"]
     assert cases[0]["path"] == "" and cases[1]["path"] == "brienz/"
     assert len(case_configs(ROOT)) == len(cases)
     for cfg in case_configs(ROOT):

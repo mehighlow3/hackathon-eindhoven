@@ -311,5 +311,5 @@ def _stamp_assets(out: Path) -> None:
             return m.group(0)
         return f'{m.group(1)}{m.group(2)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:10]}"'
 
-    html = re.sub(r'((?:src|href)=")((?:css|js|data|vendor)/[^"?]+)"', stamp, index.read_text(encoding="utf-8"))
+    html = re.sub(r'((?:src|href)=")((?:css|js|data|vendor|img)/[^"?]+)"', stamp, index.read_text(encoding="utf-8"))
     index.write_text(html, encoding="utf-8")

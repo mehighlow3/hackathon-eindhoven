@@ -1,0 +1,11 @@
+{
+  "screening_cells": 932,
+  "api_batches_per_sync": 19,
+  "bundle_js_kb": 1492.8,
+  "forecast_daily_kb": 923.2,
+  "root_graphs_kb": 4320.1,
+  "web_loc": 5733,
+  "map_modes": 3,
+  "has_whatif_simulator": true,
+  "has_budget_planner": true
+}

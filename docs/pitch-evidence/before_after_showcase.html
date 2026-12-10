@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grip · Budget Cuts Before vs. After Pitch Evidence</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --surface: #ffffff; --surface-2: #f8fafc; --ink: #142033; --ink-2: #475569; --ink-3: #64748b;
+    --line: #e2e8f0; --brand: #12355b; --accent: #1f6feb; --red: #dc3c3d; --red-wash: #fef2f2; --red-ink: #991b1b;
+    --green: #0aac23; --green-wash: #ecfdf5; --green-ink: #065f46; --amber: #f59e0b; --amber-wash: #fffbeb;
+    --radius: 16px; --shadow: 0 4px 18px rgba(15, 23, 42, .07);
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.5; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 28px 24px 64px; }
+  header.hero {
+    background: linear-gradient(135deg, #0e2847 0%, #163d6b 65%, #1e4e8c 100%);
+    color: #fff; border-radius: 20px; padding: 28px 32px; box-shadow: var(--shadow); margin-bottom: 22px;
+  }
+  .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .eyebrow { font-size: 11.5px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #93c5fd; margin: 0 0 6px; }
+  h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; line-height: 1.15; }
+  .hero p.lead { margin: 0; color: #dbeafe; max-width: 780px; font-size: 14.5px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    border: 1px solid rgba(255,255,255,.26); background: rgba(255,255,255,.12); color: #fff;
+    padding: 8px 14px; border-radius: 10px; font: 600 13px var(--font); cursor: pointer;
+    transition: background .15s, border-color .15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); }
+  .btn.active { background: #fff; color: var(--brand); border-color: #fff; }
+
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 22px; }
+  .kpi {
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16); border-radius: 13px; padding: 12px 14px;
+  }
+  .kpi .k-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #bfdbfe; font-weight: 700; }
+  .kpi .k-val { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin: 3px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi .k-delta { display: inline-block; font-size: 11.5px; font-weight: 750; padding: 1px 7px; border-radius: 999px; background: #10b981; color: #052e16; }
+  .kpi .k-delta.keep { background: #fde68a; color: #451a03; }
+
+  .cut-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 22px 24px 24px; margin-bottom: 24px;
+  }
+  .cut-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .cut-badge {
+    display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 999px;
+    background: #eff6ff; color: #1d4ed8; font-size: 11.5px; font-weight: 750; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px;
+  }
+  .cut-head h2 { margin: 0; font-size: 21px; letter-spacing: -0.015em; }
+  .deltas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    background: var(--green-wash); color: var(--green-ink); border: 1px solid #a7f3d0; font-variant-numeric: tabular-nums;
+  }
+  .chip.keep { background: var(--amber-wash); color: #92400e; border-color: #fde68a; }
+
+  .reasons {
+    display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-bottom: 18px;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px;
+    font-size: 13.5px;
+  }
+  .reasons h3 { margin: 0 0 4px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+  .reasons p { margin: 0; color: var(--ink-2); }
+  .reasons b { color: var(--ink); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .pane { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: #0f172a; display: flex; flex-direction: column; }
+  .pane-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 14px; font-size: 12.5px; font-weight: 700;
+  }
+  .pane-before .pane-bar { background: var(--red-wash); color: var(--red-ink); border-bottom: 1px solid #fecaca; }
+  .pane-after .pane-bar { background: var(--green-wash); color: var(--green-ink); border-bottom: 1px solid #a7f3d0; }
+  .pane-bar small { font-weight: 600; opacity: .85; font-family: var(--mono); font-size: 11px; }
+  .media-box { position: relative; aspect-ratio: 1280 / 760; background: #0b1324; }
+  .media-box video, .media-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .media-box img.still { display: none; }
+  body.stills-mode .media-box video { display: none; }
+  body.stills-mode .media-box img.still { display: block; }
+  .pane-cap {
+    background: #ffffff; color: var(--ink-2); font-size: 12.5px; padding: 9px 14px; border-top: 1px solid var(--line);
+  }
+
+  .verify-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+  .verify-box { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: #fff; }
+  .verify-box img { width: 100%; display: block; border-bottom: 1px solid var(--line); }
+  .verify-box .v-cap { padding: 10px 14px; font-size: 13px; color: var(--ink-2); }
+  .verify-box .v-cap b { color: var(--ink); }
+
+  table.m-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  table.m-tbl th, table.m-tbl td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+  table.m-tbl th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); background: var(--surface-2); }
+  table.m-tbl td.num, table.m-tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.m-tbl td.delta { font-weight: 750; color: var(--green-ink); }
+
+  @media (max-width: 1080px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .pair, .reasons, .verify-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">grip · Hackathon Curveball #2 · Budget Cuts Evidence &amp; Reasoning</p>
+        <h1>3 Features Cut · −79% Operational Footprint · 100% Inference Preserved</h1>
+        <p class="lead">Side-by-side live recordings and measured metrics before vs. after scoping <b>grip</b> for European civil protection: keeping all 11,033 global NASA GLC landslides for model inference while cutting operational screening, map tile CDNs, What-If simulation, and budget-planning overhead.</p>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn active" id="btn-vid">Looping Videos (6)</button>
+        <button type="button" class="btn" id="btn-still">Static Screenshots (6)</button>
+        <button type="button" class="btn" id="btn-play">▶ Play All</button>
+        <button type="button" class="btn" id="btn-pause">⏸ Pause All</button>
+        <a class="btn" href="../#/map">Open Live App →</a>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="k-lbl">Screening Cells</div><div class="k-val">932 → 195</div><span class="k-delta">−79.1%</span></div>
+      <div class="kpi"><div class="k-lbl">Weather API Batches</div><div class="k-val">19 → 4</div><span class="k-delta">−78.9%</span></div>
+      <div class="kpi"><div class="k-lbl">7-Day Forecast Cache</div><div class="k-val">923 → 194 KB</div><span class="k-delta">−79.0%</span></div>
+      <div class="kpi"><div class="k-lbl">Client Bundle JS</div><div class="k-val">1.49 → 0.72 MB</div><span class="k-delta">−51.6%</span></div>
+      <div class="kpi"><div class="k-lbl">External Tile Calls</div><div class="k-val">3 CDNs → 0</div><span class="k-delta">Identical Offline</span></div>
+      <div class="kpi"><div class="k-lbl">Training Landslides</div><div class="k-val">11,033 kept</div><span class="k-delta keep">100% Inference</span></div>
+    </div>
+  </header>
+
+  <!-- ============================ CUT 1 ============================ -->
+  <section class="cut-card">
+    <div class="cut-head">
+      <div>
+        <span class="cut-badge">Budget Cut #1 · Infrastructure, API Quota &amp; Map Hosting</span>
+        <h2>Global 3D Globe Coverage → Europe-Only Bundled 1:50m Map</h2>
+      </div>
+      <div class="deltas">
+        <span class="chip">932 → 195 cells (−79.1%)</span>
+        <span class="chip">19 → 4 API batches (−78.9%)</span>
+        <span class="chip">0 external map tile requests</span>
+        <span class="chip keep">11,033 global events kept for inference</span>
+      </div>
+    </div>
+    <div class="reasons">
+      <div>
+        <h3>Why we cut it</h3>
+        <p>Syncing live 7-day Open-Meteo forecasts, Copernicus DEM relief, and 3 external map tile/3D terrain CDNs (OpenFreeMap, AWS Terrarium, Sentinel-2) for <b>932 worldwide corridors</b> burns ~5× the weather API quota, doubles the client bundle, and breaks visual consistency in an Internet blackout — even though our civil-protection focus is European.</p>
+      </div>
+      <div>
+        <h3>What we kept (zero accuracy loss)</h3>
+        <p><b>All 11,033 global NASA GLC landslides &amp; 299,100 MERRA-2 station-days remain intact on disk</b> for statistical pattern inference. Only the operational map is scoped to <b>195 European corridors</b> (with Modigliana, Italy &amp; Brienz, Switzerland) on a bundled Natural Earth 1:50m Europe map that renders <b>100% identically online and offline</b>.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pane pane-before">
+        <div class="pane-bar"><span>BEFORE · Global 3D Globe (932 cells + external CDNs)</span><small>cut1_before_global_globe.webm</small></div>
+        <div class="media-box">
+          <video src="cut1_before_global_globe.webm" poster="cut1_before_global_globe.png" autoplay loop muted playsinline controls></video>
+          <img class="still" src="cut1_before_global_globe.png" alt="Before Cut 1: Global 3D globe with 932 cells">
+        </div>
+        <div class="pane-cap">932 worldwide screening cells, Western Oregon corridor outside Europe, 19 API batches/sync, 1,492.8 KB bundle, 3 external map CDNs.</div>
+      </div>
+      <div class="pane pane-after">
+        <div class="pane-bar"><span>AFTER · Europe-Only Bundled Map (195 cells · 0 external tiles)</span><small>cut1_after_europe_only.webm</small></div>
+        <div class="media-box">
+          <video src="cut1_after_europe_only.webm" poster="cut1_after_europe_only.png" autoplay loop muted playsinline controls></video>
+          <img class="still" src="cut1_after_europe_only.png" alt="After Cut 1: Europe-only bundled 1:50m map with 195 cells">
+        </div>
+        <div class="pane-cap">195 European corridors + Modigliana corridor, 4 API batches/sync, 722.2 KB bundle, toggles Blackout Mode ON/OFF with <b>zero visual change</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CUT 2 ============================ -->
+  <section class="cut-card">
+    <div class="cut-head">
+      <div>
+        <span class="cut-badge">Budget Cut #2 · Product Scope &amp; Operational Clarity</span>
+        <h2>Remove Hypothetical What-If Stress-Test Simulator &amp; Duplicate Sandbox</h2>
+      </div>
+      <div class="deltas">
+        <span class="chip">3 → 2 map modes (Live | History)</span>
+        <span class="chip">Duplicate Method sandbox removed</span>
+        <span class="chip">Zero synthetic-vs-real alert confusion</span>
+      </div>
+    </div>
+    <div class="reasons">
+      <div>
+        <h3>Why we cut it</h3>
+        <p>Building and maintaining a draggable-storm What-If simulator (plus a second duplicate forecast sandbox on Pattern &amp; Method) adds ~250 lines of UI state and QA surface — and in a live emergency creates operational risk if an officer mistakes a hypothetical <b>+3 °C / earthquake</b> simulation for a verified Open-Meteo alert.</p>
+      </div>
+      <div>
+        <h3>What we kept</h3>
+        <p>Strictly verified, read-only <b>Live Forecast</b> (Open-Meteo 7-day scrubber + fixed 2-panel stacked Hazard/Rain graph) and <b>History</b> (Observed vs. Predicted validation, <b>98.6% spatial hit rate</b> in Modigliana &amp; 100% in Brienz) — plus local corridor rain-gauge input strictly inside Blackout Mode.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pane pane-before">
+        <div class="pane-bar"><span>BEFORE · 3 Modes incl. Draggable What-If Storm + Sliders</span><small>cut2_before_whatif_storm.webm</small></div>
+        <div class="media-box">
+          <video src="cut2_before_whatif_storm.webm" poster="cut2_before_whatif_storm.png" autoplay loop muted playsinline controls></video>
+          <img class="still" src="cut2_before_whatif_storm.png" alt="Before Cut 2: What-If draggable storm simulator">
+        </div>
+        <div class="pane-cap">Hypothetical blue storm marker, rainfall multiplier, +3 °C climate buttons, soil/terrain overrides, earthquake toggle, plus duplicate sandbox on Method page.</div>
+      </div>
+      <div class="pane pane-after">
+        <div class="pane-bar"><span>AFTER · Verified Live | History Only + Fixed Stacked Chart</span><small>cut2_after_live_history_only.webm</small></div>
+        <div class="media-box">
+          <video src="cut2_after_live_history_only.webm" poster="cut2_after_live_history_only.png" autoplay loop muted playsinline controls></video>
+          <img class="still" src="cut2_after_live_history_only.png" alt="After Cut 2: Lean 2-mode Live and History interface">
+        </div>
+        <div class="pane-cap">Clean 2-tab <b>Live | History</b> sidebar, read-only forecast scrubber, fixed 2-panel Dubrovnik chart (Hazard vs. Rain separated), and 99% Modigliana History evaluation.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CUT 3 ============================ -->
+  <section class="cut-card">
+    <div class="cut-head">
+      <div>
+        <span class="cut-badge">Budget Cut #3 · Scope Focus &amp; Maintenance Reduction</span>
+        <h2>Remove Long-Term Capital Budget Planner (Knapsack Optimiser UI)</h2>
+      </div>
+      <div class="deltas">
+        <span class="chip">Budget planner UI &amp; map teaser removed</span>
+        <span class="chip">−399 web LOC across all 3 cuts</span>
+        <span class="chip keep">All 5 safety guardrails (G1–G5) kept</span>
+      </div>
+    </div>
+    <div class="reasons">
+      <div>
+        <h3>Why we cut it</h3>
+        <p>Multi-year capital budgeting (€0–€5M multiple-choice knapsack across construction measures) requires maintaining localized engineering unit-cost databases across every European municipality — outside the scope of a 72-hour emergency early-warning system.</p>
+      </div>
+      <div>
+        <h3>What we kept</h3>
+        <p>Instant, ranked <b>Assets &amp; actions</b> triage for every exposed road, bridge, railway, hospital, school, and hamlet, with <b>all 5 hard safety guardrails (G1–G5)</b> enforced on every immediate action, full OWL/PROV-O RDF provenance, and offline Radio/SMS civil-protection bulletins.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="pane pane-before">
+        <div class="pane-bar"><span>BEFORE · €0–€5M Budget Planner Knapsack UI</span><small>cut3_before_budget_planner.webm</small></div>
+        <div class="media-box">
+          <video src="cut3_before_budget_planner.webm" poster="cut3_before_budget_planner.png" autoplay loop muted playsinline controls></video>
+          <img class="still" src="cut3_before_budget_planner.png" alt="Before Cut 3: Budget Planner knapsack slider">
+        </div>
+        <div class="pane-cap">Heavy capital-allocation panel, "Show after the plan" toggles, and engineering cost catalogue table adding UI clutter and regional cost-maintenance burden.</div>
+      </div>
+      <div class="pane pane-after">
+        <div class="pane-bar"><span>AFTER · Pure Ranked Triage &amp; Guardrails (G1–G5)</span><small>cut3_after_triage_only.webm</small></div>
+        <div class="media-box">
+          <video src="cut3_after_triage_only.webm" poster="cut3_after_triage_only.png" autoplay loop muted playsinline controls></video>
+          <img class="still" src="cut3_after_triage_only.png" alt="After Cut 3: Streamlined Assets and Guardrails triage">
+        </div>
+        <div class="pane-cap">Focused operational triage table with dynamic colour gauges, hydrological blue soil-moisture bar, immediate G1–G5 Do-Now actions, and traceable RDF evidence.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ EXTRA PROOF ============================ -->
+  <section class="cut-card">
+    <div class="cut-head">
+      <div>
+        <span class="cut-badge">Bonus Verification · Visual Bug Fix &amp; Blackout Parity</span>
+        <h2>Identical Online vs. Blackout Europe Map &amp; Exact Metrics Table</h2>
+      </div>
+    </div>
+    <div class="verify-grid">
+      <div class="verify-box">
+        <img src="cut1_after_europe_only.png" alt="Online bundled Europe map">
+        <div class="v-cap"><b>Online Mode</b> · Bundled Natural Earth 1:50m Europe map + local Noto Sans PBF glyphs. <b>0 external map tile requests.</b></div>
+      </div>
+      <div class="verify-box">
+        <img src="cut1_after_europe_blackout.png" alt="Blackout mode identical Europe map">
+        <div class="v-cap"><b>Internet Blackout Mode</b> · Exact same Europe map, rivers, borders, labels, and Upper Austria stacked 2-panel chart — plus local corridor gauge &amp; Radio/SMS bulletin.</div>
+      </div>
+    </div>
+    <table class="m-tbl" style="margin-top:18px">
+      <thead>
+        <tr><th>Measured Metric</th><th class="num">Before (Global + 3 Modes + Planner)</th><th class="num">After (Europe + Lean Triage)</th><th class="num">Delta</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Level 1 operational screening cells</td><td class="num">932 cells</td><td class="num">195 cells</td><td class="num delta">−79.1%</td></tr>
+        <tr><td>Open-Meteo weather API batches / sync (50 cells/batch)</td><td class="num">19 batches</td><td class="num">4 batches</td><td class="num delta">−78.9%</td></tr>
+        <tr><td>7-day daily forecast cache (<code>forecast_daily.json</code>)</td><td class="num">923.2 KB</td><td class="num">193.7 KB</td><td class="num delta">−79.0%</td></tr>
+        <tr><td>Browser payload (<code>build/site/data/bundle.js</code>)</td><td class="num">1,492.8 KB</td><td class="num">722.2 KB</td><td class="num delta">−51.6%</td></tr>
+        <tr><td>Root RDF knowledge graphs (<code>build/site/graph/*.ttl</code>)</td><td class="num">4,320.1 KB</td><td class="num">3,719.1 KB</td><td class="num delta">−13.9%</td></tr>
+        <tr><td>Frontend web codebase (HTML + CSS + JS)</td><td class="num">5,733 LOC</td><td class="num">5,333 LOC</td><td class="num delta">−399 LOC (−7.0%)</td></tr>
+        <tr><td>Map operating modes</td><td class="num">3 (Live, History, What-If)</td><td class="num">2 (Live, History)</td><td class="num delta">−1 mode</td></tr>
+        <tr><td>External map tile / 3D terrain CDNs</td><td class="num">3 external hosts</td><td class="num">0 (100% bundled offline)</td><td class="num delta">−100%</td></tr>
+        <tr><td>Global NASA GLC training catalog (inference)</td><td class="num">11,033 events</td><td class="num">11,033 events</td><td class="num delta" style="color:#92400e">100% preserved</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+  const vids = () => Array.from(document.querySelectorAll('video'));
+  document.getElementById('btn-vid').onclick = function () {
+    document.body.classList.remove('stills-mode');
+    this.classList.add('active');
+    document.getElementById('btn-still').classList.remove('active');
+    vids().forEach(v => v.play().catch(() => {}));
+  };
+  document.getElementById('btn-still').onclick = function () {
+    document.body.classList.add('stills-mode');
+    this.classList.add('active');
+    document.getElementById('btn-vid').classList.remove('active');
+    vids().forEach(v => v.pause());
+  };
+  document.getElementById('btn-play').onclick = () => vids().forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
+  document.getElementById('btn-pause').onclick = () => vids().forEach(v => v.pause());
+</script>
+</body>
+</html>

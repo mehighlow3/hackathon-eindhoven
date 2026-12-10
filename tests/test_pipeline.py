@@ -127,19 +127,20 @@ def test_g4_blocks_blasting_unless_switched_off(data):
 
 
 def test_g5_measure_must_fit_the_asset_type(data):
-    netting = next(m for m in data.measures if m["measure_id"] == "M2")
+    road_measure = next(m for m in data.measures if "road_segment" in m["applies_to"] and "settlement" not in m["applies_to"])
     village = next(a for a in data.assets if a["type"] == "settlement")
-    assert measure_allowed(netting, village).rule == "G5"
+    assert measure_allowed(road_measure, village).rule == "G5"
 
 
-# --- what-if budget planner --------------------------------------------------
+# --- what-if budget planner (backend guardrail G4 check) ---------------------
 
 @pytest.mark.parametrize("budget", [0, 400_000, 1_250_000, 3_500_000])
 def test_plan_stays_within_budget_and_never_blasts(data, budget):
+    excav_ids = {m["measure_id"] for m in data.measures if m["category"] == "excavation"}
     p = plan(data, "historical_peak", budget)
     assert p.spent <= budget
     assert sum(x["cost"] for x in p.picks) == p.spent
-    assert not any(x["measure_id"] == "M7" for x in p.picks)
+    assert not any(x["measure_id"] in excav_ids for x in p.picks)
     assert p.risk_after <= p.risk_before
 
 
@@ -149,8 +150,9 @@ def test_more_budget_never_leaves_more_risk(data):
 
 
 def test_unguarded_optimiser_would_blast(data):
+    excav_ids = {m["measure_id"] for m in data.measures if m["category"] == "excavation"}
     p = plan(data, "historical_peak", 2_000_000, guardrails=False)
-    assert any(x["measure_id"] == "M7" for x in p.picks)
+    assert any(x["measure_id"] in excav_ids for x in p.picks)
 
 
 # --- linked data & level 1 screening ----------------------------------------
@@ -178,7 +180,7 @@ def test_red_assets_query_matches_triage(data, forecast_graph):
 def test_global_screening_holds_pilot_and_ranks_hotspots(data):
     cells = {c["cell_id"]: c for c in data.europe_cells}
     assert data.region["pilot_cell"] in cells
-    assert len(cells) >= 800
+    assert 150 <= len(cells) <= 250
     sc = screen(data, "peak_7d")
     hot = hotspots(sc, n=200)
     assert hot

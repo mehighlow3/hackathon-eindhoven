@@ -721,7 +721,7 @@
       : ('Cached local forecast (' + P.scenario + (fm.forecast_start ? ', window ' + fm.forecast_start + ' to ' + (fm.forecast_end || '') : '') + ')');
     const lines = [
       '================================================================',
-      'CIVIL PROTECTION LANDSLIDE TRIAGE BULLETIN — ' + (blackout ? 'OFFLINE BLACKOUT MODE' : 'LOCAL STANDALONE'),
+      'GRIP · LOCAL GOVERNMENT LANDSLIDE TRIAGE BULLETIN — ' + (blackout ? 'OFFLINE BLACKOUT MODE' : 'LOCAL STANDALONE'),
       'Corridor: ' + (pilotName || D.pilot.name) + ' | Cell: ' + D.region.pilot_cell,
       'Generated locally: ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC (0 cloud calls)',
       'Weather input: ' + weatherSrc,

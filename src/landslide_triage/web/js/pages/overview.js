@@ -147,8 +147,8 @@
     built = true;
     $('#ov-n-cells').textContent = fmt.int(M.NC);
     $('#ov-n-assets').textContent = fmt.int(D.assets.length);
-    $('#ov-lead-region').textContent = IS_GLOBAL ? 'active global and European landslide corridors' : ('the ' + U.NAMES.region);
-    $('#ov-n-region').textContent = IS_GLOBAL ? 'global landslide corridors' : ('the ' + U.NAMES.region);
+    $('#ov-lead-region').textContent = (D.region && D.region.name) || 'Europe landslide corridors';
+    $('#ov-n-region').textContent = (D.region && D.region.name) || 'European corridors';
     $('#ov-n-pilot').textContent = U.NAMES.pilot;
     if (D.pattern && D.pattern.meta) {
       const evEl = $('#ov-n-events');
@@ -161,14 +161,8 @@
       const b = e.target.closest('[data-s]');
       if (!b) return;
       const sid = b.dataset.s;
-      if (sid === 'custom') {
-        U.setMode('whatif', 'custom');
-        location.hash = '#/map';
-        LST.app.goEurope();
-      } else {
-        const kind = (U.SCEN[sid] && U.SCEN[sid].kind) || 'forecast';
-        U.setMode(kind, sid);
-      }
+      const kind = (U.SCEN[sid] && U.SCEN[sid].kind) || 'forecast';
+      U.setMode(kind, sid);
     });
     $('#ov-dots').addEventListener('click', () => { location.hash = '#/map'; });
     $('#ov-dots').style.cursor = 'pointer';
@@ -182,8 +176,8 @@
     if (eb) eb.innerHTML = '<span class="mode-tag ' + mb.cls + '">' + mb.tag + '</span>';
     $('#ov-scen-title').textContent = U.scenarioLine(P);
     $('#ov-kpis').innerHTML =
-      '<div class="kpi kpi-red"><div class="kpi-label"><span class="chipdot">3</span>Act now</div><div class="kpi-value">' + e.red + '</div><div class="kpi-sub">cells · ' + fmt.people(e.pRed) + ' people</div></div>' +
-      '<div class="kpi kpi-amber"><div class="kpi-label"><span class="chipdot">2</span>Inspect</div><div class="kpi-value">' + e.amber + '</div><div class="kpi-sub">cells · ' + fmt.people(e.pAmber) + ' people</div></div>' +
+      '<div class="kpi kpi-red"><div class="kpi-label"><span class="chipdot">3</span>Act now</div><div class="kpi-value">' + e.red + '</div><div class="kpi-sub">' + (e.red === 1 ? 'cell' : 'cells') + ' · ' + fmt.people(e.pRed) + ' people</div></div>' +
+      '<div class="kpi kpi-amber"><div class="kpi-label"><span class="chipdot">2</span>Inspect</div><div class="kpi-value">' + e.amber + '</div><div class="kpi-sub">' + (e.amber === 1 ? 'cell' : 'cells') + ' · ' + fmt.people(e.pAmber) + ' people</div></div>' +
       '<div class="kpi kpi-plain"><div class="kpi-label"><span class="chipdot">' + icon('mountain') + '</span>' + esc(U.NAMES.pilot) + '</div><div class="kpi-value">' + R.pilot.red + '<span style="font-size:15px;color:var(--ink-3);font-weight:600"> / ' + D.assets.length + '</span></div><div class="kpi-sub">assets to act on now</div></div>';
     $('#ov-dots-legend').innerHTML = U.badge('RED', { small: true }) + U.badge('AMBER', { small: true });
     const counts = presetCounts();
@@ -195,9 +189,6 @@
         '<div class="sc-stats">' + (c.red ? '<span class="lvl lvl-red lvl-sm"><b>3</b>' + c.red + ' cells</span>' : '') + (c.amber ? '<span class="lvl lvl-amber lvl-sm"><b>2</b>' + c.amber + ' cells</span>' : '') +
         (!c.red && !c.amber ? '<span class="lvl lvl-green lvl-sm"><b>1</b>all calm</span>' : '') + '</div>' + (on ? '<span class="sc-on">' + icon('check') + ' Showing now</span>' : '') + '</button>';
     });
-    const on = P.mode === 'whatif';
-    cards.push('<button class="scen-card' + (on ? ' on' : '') + '" type="button" data-s="custom" aria-pressed="' + on + '"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="sc-ic">' + icon('target') + '</span><span class="mode-tag mb-whatif">What-If sim</span></div><h3>What-If stress test</h3>' +
-      '<p>Drag a custom storm anywhere on the map, test +1.5/+3 °C rainfall, soil wetness, earthquakes, or wildfire burn scars.</p><div class="sc-stats"><span class="tag">' + icon('map') + 'opens simulator</span></div>' + (on ? '<span class="sc-on">' + icon('check') + ' Showing now</span>' : '') + '</button>');
     $('#ov-scen-cards').innerHTML = cards.join('');
     drawDots();
   }

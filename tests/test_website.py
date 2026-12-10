@@ -80,8 +80,20 @@ def test_index_only_links_files_that_exist(site):
     for path in local:
         assert (site / path.split("?v=")[0]).exists(), path
     assert all("?v=" in path for path in local)
-    for vendored in ("vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "vendor/land.js"):
+    for vendored in (
+        "vendor/maplibre-gl.js",
+        "vendor/maplibre-gl.css",
+        "vendor/europe_basemap.js",
+        "vendor/glyphs/Noto Sans Regular/0-255.pbf",
+        "vendor/glyphs/Noto Sans Bold/0-255.pbf",
+        "img/grip-logo.png",
+    ):
         assert (site / vendored).exists(), f"Missing vendored offline asset: {vendored}"
+    # Budget-cut & Europe-only offline-fallback assertions
+    assert 'id="planner"' not in html
+    assert 'id="me-sandbox-sec"' not in html
+    map_js = (site / "js" / "map.js").read_text(encoding="utf-8")
+    assert "downloadedEuropeStyle" in map_js and "MAX_EUROPE_BOUNDS" in map_js
 
 
 def test_a_threshold_changed_in_python_reaches_the_browser(tmp_path, monkeypatch):
@@ -96,6 +108,7 @@ def test_a_threshold_changed_in_python_reaches_the_browser(tmp_path, monkeypatch
 
 def test_bundle_holds_the_reference_results(bundle):
     cells = len(bundle["cells"]["id"])
+    assert 150 <= cells <= 250, f"Expected Europe-only screening grid (~195 cells), got {cells}"
     for sid in ("live_forecast", "peak_7d", "historical_peak"):
         ref = bundle["reference"][sid]
         assert len(ref["cell_classes"]) == cells

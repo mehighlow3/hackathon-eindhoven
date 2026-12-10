@@ -1,5 +1,8 @@
-/* The map: MapLibre GL JS (vendored locally) with seamless online + zero-network
- * Offline / Internet-Blackout basemap using bundled Natural Earth coastlines.
+/* The map: MapLibre GL JS (vendored locally) scoped strictly to Europe.
+ * Online: high-detail OpenFreeMap Positron vector tiles + AWS Terrarium DEM hillshade
+ * & 3D terrain + Sentinel-2 cloudless satellite.
+ * Offline / Blackout Mode: seamless zero-network fallback to bundled Natural Earth 1:50m
+ * Europe basemap (borders, rivers, lakes, country labels & 145 cities + local Noto Sans glyphs).
  */
 (function () {
   'use strict';
@@ -15,7 +18,7 @@
   const b = D.region.bbox, pb = D.pilot.bbox;
   const EU_BOUNDS = [[b[1], b[0]], [b[3], b[2]]];
   const PILOT_BOUNDS = [[pb[1], pb[0]], [pb[3], pb[2]]];
-  const IS_GLOBAL = (b[3] - b[1]) > 140;
+  const MAX_EUROPE_BOUNDS = [[-25.0, 26.0], [48.0, 74.0]];
   const STEP = M.STEP;
 
   const RAMP = {
@@ -31,41 +34,119 @@
     people: [3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7],
   };
   const CLASS_COLOR = ['match', ['coalesce', ['feature-state', 'c'], 0], 2, U.CLS.RED.color, 1, U.CLS.AMBER.color, U.CLS.GREEN.color];
+  const EMPTY_FC = { type: 'FeatureCollection', features: [] };
 
-  // Zero-network MapLibre style using locally bundled Natural Earth land polygons + graticule
-  function graticuleGeo() {
+  function europeGraticuleGeo() {
     const feats = [];
-    for (let lon = -180; lon <= 180; lon += 15) {
+    for (let lon = -20; lon <= 45; lon += 10) {
       const pts = [];
-      for (let lat = -75; lat <= 75; lat += 5) pts.push([lon, lat]);
+      for (let lat = 30; lat <= 75; lat += 3) pts.push([lon, lat]);
       feats.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: pts } });
     }
-    for (let lat = -60; lat <= 75; lat += 15) {
+    for (let lat = 35; lat <= 70; lat += 10) {
       const pts = [];
-      for (let lon = -180; lon <= 180; lon += 5) pts.push([lon, lat]);
+      for (let lon = -20; lon <= 45; lon += 3) pts.push([lon, lat]);
       feats.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: pts } });
     }
     return { type: 'FeatureCollection', features: feats };
   }
-  function offlineStyle() {
-    return {
+
+  // Zero-network high-detail Europe style for Internet Blackout Mode
+  function downloadedEuropeStyle() {
+    const bm = window.LST_EUROPE_MAP || {};
+    const useGlyphs = typeof location !== 'undefined' && location.protocol !== 'file:';
+    const baseUrl = useGlyphs ? new URL('./', location.href).href : '';
+    const style = {
       version: 8,
       sources: {
-        'ne-land': { type: 'geojson', data: window.LST_LAND || { type: 'FeatureCollection', features: [] } },
-        'ne-grat': { type: 'geojson', data: graticuleGeo() },
+        'eu-grat': { type: 'geojson', data: europeGraticuleGeo() },
+        'eu-countries': { type: 'geojson', data: bm.countries || EMPTY_FC },
+        'eu-lakes': { type: 'geojson', data: bm.lakes || EMPTY_FC },
+        'eu-rivers': { type: 'geojson', data: bm.rivers || EMPTY_FC },
+        'eu-country-labels': { type: 'geojson', data: bm.countryLabels || EMPTY_FC },
+        'eu-cities': { type: 'geojson', data: bm.cities || EMPTY_FC },
       },
       layers: [
-        { id: 'background', type: 'background', paint: { 'background-color': '#dce7f2' } },
-        { id: 'ne-grat-line', type: 'line', source: 'ne-grat', paint: { 'line-color': '#c7d7e8', 'line-width': 0.7 } },
-        { id: 'ne-land-fill', type: 'fill', source: 'ne-land', paint: { 'fill-color': '#f5f6f8' } },
-        { id: 'ne-land-line', type: 'line', source: 'ne-land', paint: { 'line-color': '#9eb1c4', 'line-width': 1.0 } },
+        { id: 'background', type: 'background', paint: { 'background-color': '#d7e5f2' } },
+        { id: 'eu-grat-line', type: 'line', source: 'eu-grat', paint: { 'line-color': '#c7d9ea', 'line-width': 0.7 } },
+        { id: 'eu-land-fill', type: 'fill', source: 'eu-countries', paint: { 'fill-color': '#f5f6f8' } },
+        { id: 'eu-lakes-fill', type: 'fill', source: 'eu-lakes', paint: { 'fill-color': '#cbe0f2' } },
+        { id: 'eu-rivers-line', type: 'line', source: 'eu-rivers', paint: { 'line-color': '#b4d1ea', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.6, 7, 1.3] } },
+        { id: 'eu-borders', type: 'line', source: 'eu-countries', paint: { 'line-color': '#9eb1c6', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.85, 7, 1.4] } },
+        {
+          id: 'eu-city-dots',
+          type: 'circle',
+          source: 'eu-cities',
+          minzoom: 3.6,
+          filter: ['any', ['==', ['get', 'cap'], 1], ['>=', ['get', 'rank'], 8], ['>=', ['zoom'], 5.2]],
+          paint: {
+            'circle-radius': ['case', ['==', ['get', 'cap'], 1], 2.7, 2.0],
+            'circle-color': '#3f5168',
+            'circle-stroke-color': '#ffffff',
+            'circle-stroke-width': 1.1,
+            'circle-opacity': 0.85,
+          },
+        },
       ],
     };
+    if (useGlyphs) {
+      style.glyphs = baseUrl + 'vendor/glyphs/{fontstack}/{range}.pbf';
+      style.layers.push(
+        {
+          id: 'eu-country-lbl',
+          type: 'symbol',
+          source: 'eu-country-labels',
+          minzoom: 2.5,
+          maxzoom: 8.5,
+          filter: ['!', ['in', ['get', 'name'], ['literal', ['Vatican', 'San Marino', 'Monaco', 'Andorra', 'Liechtenstein', 'Jersey', 'Guernsey', 'Isle of Man', 'Åland', 'Faeroe Is.', 'Gibraltar', 'Malta']]]],
+          layout: {
+            'text-field': ['upcase', ['get', 'name']],
+            'text-font': ['Noto Sans Bold'],
+            'text-size': ['interpolate', ['linear'], ['zoom'], 3, 9.5, 6, 12.5],
+            'text-letter-spacing': 0.08,
+            'text-max-width': 8,
+            'text-padding': 4,
+            'symbol-sort-key': [
+              'match', ['get', 'name'],
+              ['France', 'Germany', 'Italy', 'Spain', 'United Kingdom', 'Poland', 'Ukraine', 'Norway', 'Sweden', 'Finland', 'Romania', 'Greece', 'Austria', 'Switzerland', 'Turkey'], 1,
+              ['Netherlands', 'Belgium', 'Portugal', 'Czechia', 'Hungary', 'Croatia', 'Serbia', 'Bulgaria', 'Ireland', 'Denmark', 'Slovakia', 'Belarus', 'Iceland'], 2,
+              5,
+            ],
+          },
+          paint: {
+            'text-color': '#5d6e84',
+            'text-halo-color': 'rgba(255,255,255,0.88)',
+            'text-halo-width': 1.4,
+          },
+        },
+        {
+          id: 'eu-city-lbl',
+          type: 'symbol',
+          source: 'eu-cities',
+          minzoom: 3.6,
+          layout: {
+            'text-field': ['get', 'name'],
+            'text-font': ['case', ['==', ['get', 'cap'], 1], ['literal', ['Noto Sans Bold']], ['literal', ['Noto Sans Regular']]],
+            'text-size': ['interpolate', ['linear'], ['zoom'], 4, 10, 8, 12.5],
+            'text-anchor': 'left',
+            'text-offset': [0.55, 0],
+            'text-padding': 3,
+            'symbol-sort-key': ['-', 20, ['+', ['coalesce', ['get', 'rank'], 5], ['*', ['coalesce', ['get', 'cap'], 0], 4]]],
+          },
+          paint: {
+            'text-color': '#233349',
+            'text-halo-color': 'rgba(255,255,255,0.92)',
+            'text-halo-width': 1.5,
+          },
+        }
+      );
+    }
+    return style;
   }
 
   let map = null, ready = false, booted = false, usingOffline = false, eventsBound = false;
-  let stormMarker = null, pilotPin = null, liveMarker = null, tip = null;
-  let hoverCell = null, hoverAsset = null, hoverZone = null, dragging = false;
+  let pilotPin = null, liveMarker = null, tip = null;
+  let hoverCell = null, hoverAsset = null, hoverZone = null;
   const prev = { h: null, c: null, r: null };
 
   function wantOfflineStyle() {
@@ -145,17 +226,6 @@
     properties: { rid: r[idKey], label: r[idKey] }, geometry: { type: 'Point', coordinates: [r.lon, r.lat] } })) });
   const ASSET_INDEX = Object.fromEntries(D.assets.map((a, i) => [a.asset_id, i + 1]));
 
-  function circleGeo(lat, lon, rkm) {
-    const pts = [];
-    for (let k = 0; k <= 72; k++) {
-      const t = (k / 72) * 2 * Math.PI;
-      const dlat = (rkm / 111.32) * Math.sin(t);
-      const dlon = (rkm / (111.32 * Math.cos((lat + dlat) * Math.PI / 180))) * Math.cos(t);
-      pts.push([lon + dlon, lat + dlat]);
-    }
-    return { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [pts] } }] };
-  }
-
   function glyph(kind, fill) {
     const s = 44, c = document.createElement('canvas');
     c.width = c.height = s;
@@ -174,18 +244,26 @@
     usingOffline = true;
     ready = false;
     prev.h = prev.c = prev.r = null;
+    if (state.is3d) state.is3d = false;
     if (reason) U.toast(reason);
-    map.setStyle(offlineStyle());
+    map.setStyle(downloadedEuropeStyle());
   }
 
   function init(container) {
     if (!window.maplibregl) { offline(container); return null; }
     usingOffline = wantOfflineStyle();
-    const style = usingOffline ? offlineStyle() : STYLE;
-    const initOpts = IS_GLOBAL
-      ? { container, style, center: [8, 30], zoom: 1.75, attributionControl: false, maxPitch: 72, dragRotate: true, touchPitch: true }
-      : { container, style, bounds: EU_BOUNDS, fitBoundsOptions: { padding: 24 }, attributionControl: false, maxPitch: 72, dragRotate: true, touchPitch: true };
-    map = new maplibregl.Map(initOpts);
+    map = new maplibregl.Map({
+      container,
+      style: usingOffline ? downloadedEuropeStyle() : STYLE,
+      bounds: EU_BOUNDS,
+      fitBoundsOptions: { padding: 24 },
+      maxBounds: MAX_EUROPE_BOUNDS,
+      minZoom: 2.6,
+      maxPitch: 72,
+      dragRotate: true,
+      touchPitch: true,
+      attributionControl: false,
+    });
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 110 }), 'bottom-right');
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
@@ -194,18 +272,17 @@
     tip.setAttribute('role', 'tooltip');
     container.appendChild(tip);
 
-    // If online style fails to load within 4.5 s (e.g. air-gapped network), fall back automatically to offline style
+    // If online vector style fails to load within 4.5 s (air-gapped blackout), fall back to bundled 1:50m Europe map
     let bootTimer = !usingOffline ? setTimeout(() => {
       if (!ready && !usingOffline) {
         U.set({ blackout: true, basemap: 'offline' }, { recompute: false });
-        switchToOffline('No internet detected — switched to bundled offline map');
+        switchToOffline('No internet detected — switched to bundled 1:50m Europe map');
       }
     }, 4500) : null;
 
     map.on('style.load', () => {
       if (bootTimer) { clearTimeout(bootTimer); bootTimer = null; }
       prev.h = prev.c = prev.r = null;
-      try { map.setProjection({ type: 'globe' }); } catch (e) { /* mercator fallback */ }
       addLayers();
       if (!eventsBound) { bindEvents(); eventsBound = true; }
       ready = true;
@@ -214,13 +291,14 @@
         if (state.level === 'europe') goEurope(false);
       }
       refresh(true);
+      if (state.is3d && !usingOffline) map.setTerrain({ source: 'dem3d', exaggeration: 1.4 });
       document.dispatchEvent(new CustomEvent('lst:map-ready'));
     });
     map.on('error', e => {
       const msg = e && e.error ? (e.error.message || String(e.error)) : '';
       if (!ready && !usingOffline && /Failed to fetch|NetworkError|ERR_INTERNET|openfreemap/i.test(msg)) {
         U.set({ blackout: true, basemap: 'offline' }, { recompute: false });
-        switchToOffline('Offline detected — using bundled zero-network map');
+        switchToOffline('Offline detected — using bundled 1:50m Europe map');
       } else if (msg && !/AbortError|aborted/i.test(msg)) {
         console.warn('[map]', msg);
       }
@@ -230,7 +308,7 @@
 
   function offline(container) {
     container.classList.add('map-offline');
-    container.innerHTML = '<div class="offline-card">' + U.icon('globe') + '<h3>Map renderer unavailable</h3><p>Simulation, alerts, guardrails and tables continue locally.</p></div>';
+    container.innerHTML = '<div class="offline-card">' + U.icon('globe') + '<h3>Map renderer unavailable</h3><p>Forecasts, alerts, guardrails and tables continue locally.</p></div>';
   }
 
   function firstSymbolId() {
@@ -241,8 +319,12 @@
   function addLayers() {
     const styleObj = map.getStyle() || {};
     const hasGlyphs = !!styleObj.glyphs;
-    const before = map.getLayer('waterway') ? 'waterway' : firstSymbolId();
-    const labels = firstSymbolId();
+    const before = usingOffline
+      ? (map.getLayer('eu-lakes-fill') ? 'eu-lakes-fill' : firstSymbolId())
+      : (map.getLayer('waterway') ? 'waterway' : firstSymbolId());
+    const labels = usingOffline
+      ? (map.getLayer('eu-city-dots') ? 'eu-city-dots' : firstSymbolId())
+      : firstSymbolId();
 
     if (!usingOffline) {
       map.addSource('sat', { type: 'raster', tiles: [S2], tileSize: 256, maxzoom: 15, attribution: S2_ATTR });
@@ -257,7 +339,6 @@
     map.addSource('asset-labels', { type: 'geojson', data: assetLabelsGeo() });
     map.addSource('boreholes', { type: 'geojson', data: pointsGeo(D.boreholes, 'borehole_id') });
     map.addSource('landslides', { type: 'geojson', data: pointsGeo(D.landslides, 'event_id') });
-    map.addSource('storm', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addSource('comp', { type: 'geojson', data: compGeo() });
     map.addSource('comp-labels', { type: 'geojson', data: compLabelGeo() });
     if (!map.hasImage('g-slide')) map.addImage('g-slide', glyph('triangle', '#8a3b12'), { pixelRatio: 2 });
@@ -276,20 +357,18 @@
 
     map.addLayer({ id: 'zones-line', type: 'line', source: 'zones', layout: { visibility: 'none' }, minzoom: 9,
       paint: { 'line-color': '#ffffff', 'line-width': 0.6, 'line-opacity': 0.55 } }, labels);
-    map.addLayer({ id: 'cells-hover', type: 'line', source: 'cells', filter: ['==', ['id'], -1], paint: { 'line-color': '#142033', 'line-width': 1.2 } }, labels);
-    map.addLayer({ id: 'cells-sel', type: 'line', source: 'cells', filter: ['==', ['id'], -1], paint: { 'line-color': '#142033', 'line-width': 2.6 } }, labels);
+    map.addLayer({ id: 'cells-hover', type: 'line', source: 'cells', filter: ['==', ['id'], -1], paint: { 'line-color': '#142033', 'line-width': 1.4 } }, labels);
+    map.addLayer({ id: 'cells-sel', type: 'line', source: 'cells', filter: ['==', ['id'], -1], paint: { 'line-color': '#142033', 'line-width': 2.8 } }, labels);
     map.addLayer({ id: 'hot', type: 'circle', source: 'centers', layout: { visibility: 'none' },
       paint: {
         'circle-color': CLASS_COLOR,
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 1.5, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 4.5, 1, 3, 0], 7, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 8.5, 1, 6, 0]],
-        'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['match', ['coalesce', ['feature-state', 'c'], 0], 0, 0, 1.2],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 6, 1, 4.2, 0], 7, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 9, 1, 6.5, 0]],
+        'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['match', ['coalesce', ['feature-state', 'c'], 0], 0, 0, 1.4],
       } }, labels);
     map.addLayer({ id: 'pilot-cell', type: 'line', source: 'pilot-frame', filter: ['==', ['get', 'k'], 'cell'],
-      paint: { 'line-color': '#12355b', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.6, 8, 3], 'line-dasharray': [2, 1.2] } }, labels);
+      paint: { 'line-color': '#12355b', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 1.8, 8, 3], 'line-dasharray': [2, 1.2] } }, labels);
     map.addLayer({ id: 'pilot-valley', type: 'line', source: 'pilot-frame', filter: ['==', ['get', 'k'], 'valley'], minzoom: 6,
-      paint: { 'line-color': '#12355b', 'line-width': 1.4, 'line-opacity': 0.7, 'line-dasharray': [3, 2] } }, labels);
-    map.addLayer({ id: 'storm-fill', type: 'fill', source: 'storm', paint: { 'fill-color': '#1f6feb', 'fill-opacity': 0.08 } }, labels);
-    map.addLayer({ id: 'storm-line', type: 'line', source: 'storm', paint: { 'line-color': '#1f6feb', 'line-width': 1.6, 'line-dasharray': [2, 2] } }, labels);
+      paint: { 'line-color': '#12355b', 'line-width': 1.4, 'line-opacity': 0.75, 'line-dasharray': [3, 2] } }, labels);
 
     const vis = { visibility: 'none' };
     map.addLayer({ id: 'asset-sel-line', type: 'line', source: 'assets', filter: ['all', ['==', ['get', 'kind'], 'line'], ['==', ['id'], -1]],
@@ -344,7 +423,7 @@
     const C = D.cells, sc = R.screen, c = U.CLS_BY_CODE[sc.cls[i]];
     if (U.isCitizen()) return '<b>' + U.esc(C.near[i]) + '</b><div>' + U.badge(c, { small: true }) + '</div>';
     const terrain = (C.terrain && C.terrain[i]) || 'natural_slope';
-    const pred = M.predictOutcome(terrain, sc.rain[i], sc.ant14[i], sc.dry[i], sc.ft[i], sc.melt[i], state.P.extraCauses, state.P, C.lat[i]);
+    const pred = M.predictOutcome(terrain, sc.rain[i], sc.ant14[i], sc.dry[i], sc.ft[i], sc.melt[i], [], state.P, C.lat[i]);
     const evN = (C.events && C.events[i]) || 0;
     return '<b>' + U.esc(C.near[i]) + '</b><span class="tip-id">' + C.id[i] + '</span>' +
       '<div class="tip-row">' + U.badge(c, { small: true }) + (pred ? ' <span class="tag">' + U.esc(pred.top_category_label) + '</span>' : '') + '</div>' +
@@ -365,7 +444,7 @@
       }
     });
     map.on('mousemove', 'cells-fill', e => {
-      if (state.level !== 'europe' || dragging || !e.features.length) return;
+      if (state.level !== 'europe' || !e.features.length) return;
       const id = e.features[0].id;
       map.getCanvas().style.cursor = state.pinMode ? 'crosshair' : 'pointer';
       if (hoverCell !== id) { hoverCell = id; map.setFilter('cells-hover', ['==', ['id'], id]); }
@@ -431,11 +510,11 @@
 
   function cellPaint() {
     const m = state.colorBy;
-    if (m === 'class') return [CLASS_COLOR, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 0.82, 1, 0.72, 0.30]];
-    if (m === 'hazard') return [interp(['coalesce', ['feature-state', 'h'], 0], 'hazard'), 0.82];
-    if (m === 'rain') return [interp(['coalesce', ['feature-state', 'r'], 0], 'rain'), 0.82];
-    if (m === 'ground') return [interp(['get', 's'], 'ground'), 0.78];
-    return [interp(['get', 'lp'], 'people'), 0.78];
+    if (m === 'class') return [CLASS_COLOR, ['match', ['coalesce', ['feature-state', 'c'], 0], 2, 0.80, 1, 0.72, 0.28]];
+    if (m === 'hazard') return [interp(['coalesce', ['feature-state', 'h'], 0], 'hazard'), 0.80];
+    if (m === 'rain') return [interp(['coalesce', ['feature-state', 'r'], 0], 'rain'), 0.80];
+    if (m === 'ground') return [interp(['get', 's'], 'ground'), 0.76];
+    return [interp(['get', 'lp'], 'people'), 0.76];
   }
   function zonePaint() {
     const m = state.zoneColorBy;
@@ -487,8 +566,8 @@
   function applyLevel() {
     const eu = state.level === 'europe';
     setVis('cells-fill', true);
-    map.setPaintProperty('cells-fill', 'fill-opacity-transition', { duration: 400 });
-    setVis('hot', eu && (state.colorBy !== 'class' || IS_GLOBAL));
+    map.setPaintProperty('cells-fill', 'fill-opacity-transition', { duration: 350 });
+    setVis('hot', eu && state.colorBy !== 'class');
     setVis('cells-hover', eu); setVis('cells-sel', eu);
     ['zones-fill', 'zones-line', 'asset-sel-line', 'asset-casing', 'asset-line', 'asset-rail', 'asset-point', 'asset-label', 'landslides', 'boreholes', 'comp-line', 'comp-label']
       .forEach(id => setVis(id, !eu));
@@ -506,7 +585,6 @@
     if (map.getLayer('cells-sel')) map.setFilter('cells-sel', ['==', ['id'], state.selCell === null ? -1 : state.selCell + 1]);
     map.getCanvas().style.cursor = state.pinMode ? 'crosshair' : '';
     pin(eu);
-    storm();
     syncLiveMarker();
   }
 
@@ -535,49 +613,19 @@
     el.innerHTML = '<span class="pin-dot"></span>' + U.esc(U.NAMES.pilot) + U.icon('chevron');
     el.title = 'Open corridor triage for ' + U.NAMES.pilot;
     el.addEventListener('click', ev => { ev.stopPropagation(); LST.app.goPilot(); });
-    pilotPin = new maplibregl.Marker({ element: el, anchor: 'right', offset: [-6, 0] })
-      .setLngLat([D.cells.lon[i], D.cells.lat[i] + STEP / 2]).addTo(map);
-  }
-
-  function storm() {
-    const P = state.P;
-    const show = P.mode === 'whatif' && P.scenario === 'custom' && state.level === 'europe';
-    if (!show) {
-      if (stormMarker) { stormMarker.remove(); stormMarker = null; }
-      if (map.getSource('storm')) map.getSource('storm').setData({ type: 'FeatureCollection', features: [] });
-      return;
-    }
-    if (!stormMarker) {
-      const el = document.createElement('div');
-      el.className = 'storm-pin';
-      el.innerHTML = U.icon('rain') + '<span>Drag the storm</span>';
-      el.title = 'Drag to move the storm';
-      stormMarker = new maplibregl.Marker({ element: el, draggable: true }).setLngLat([P.storm.lon, P.storm.lat]).addTo(map);
-      let raf = 0;
-      stormMarker.on('drag', () => {
-        const ll = stormMarker.getLngLat();
-        map.getSource('storm').setData(circleGeo(ll.lat, ll.lng, P.storm.radius));
-        if (raf) return;
-        raf = requestAnimationFrame(() => { raf = 0; const p = stormMarker.getLngLat(); U.set({ P: { storm: Object.assign({}, state.P.storm, { lat: p.lat, lon: p.lng }) } }); });
-      });
-      stormMarker.on('dragstart', () => { dragging = true; hideTip(); });
-      stormMarker.on('dragend', () => { dragging = false; el.classList.add('moved'); });
-    } else {
-      stormMarker.setLngLat([P.storm.lon, P.storm.lat]);
-    }
-    map.getSource('storm').setData(circleGeo(P.storm.lat, P.storm.lon, P.storm.radius));
+    pilotPin = new maplibregl.Marker({ element: el, anchor: 'left', offset: [6, 0] })
+      .setLngLat([D.cells.lon[i] + STEP, D.cells.lat[i] + STEP / 2]).addTo(map);
   }
 
   function refresh() {
     if (!map) return;
-    // Dynamically swap between zero-network offline style and online vector tiles
     const wantOff = wantOfflineStyle();
     if (wantOff !== usingOffline) {
       usingOffline = wantOff;
       ready = false;
       prev.h = prev.c = prev.r = null;
       if (usingOffline && state.is3d) state.is3d = false;
-      map.setStyle(usingOffline ? offlineStyle() : STYLE);
+      map.setStyle(usingOffline ? downloadedEuropeStyle() : STYLE);
       return;
     }
     if (!ready) return;
@@ -589,7 +637,7 @@
 
   function goPilot(animate) {
     if (!map) return;
-    map.fitBounds(PILOT_BOUNDS, { padding: 48, duration: animate === false ? 0 : 2000, pitch: (state.is3d && !usingOffline) ? 58 : 0, bearing: (state.is3d && !usingOffline) ? -18 : 0, essential: true });
+    map.fitBounds(PILOT_BOUNDS, { padding: 48, duration: animate === false ? 0 : 1800, pitch: (state.is3d && !usingOffline) ? 58 : 0, bearing: (state.is3d && !usingOffline) ? -18 : 0, essential: true });
   }
   function fitView(bounds, pad) {
     const [[w, s], [e, n]] = bounds, c = map.getContainer(), W = c.clientWidth, H = c.clientHeight;
@@ -599,7 +647,7 @@
       edge.push([x, s], [x, n], [w, y], [e, y]);
     }
     const saved = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
-    let lo = 0, hi = 14;
+    let lo = 2.6, hi = 14;
     for (let it = 0; it < 16; it++) {
       const z = (lo + hi) / 2;
       map.jumpTo({ center, zoom: z, bearing: 0, pitch: 0 });
@@ -611,44 +659,28 @@
   }
   function euPad() {
     const h = map.getContainer().clientHeight;
-    return { top: h > 560 ? 64 : 52, bottom: h > 560 ? 36 : 16, left: 20, right: 20 };
+    return { top: h > 560 ? 64 : 52, bottom: h > 560 ? 28 : 16, left: 20, right: 20 };
   }
   function goEurope(animate) {
     if (!map) return;
     if (state.is3d) set3d(false, true);
-    if (IS_GLOBAL) {
-      const opts = { center: [8, 28], zoom: 1.75, pitch: 0, bearing: 0 };
-      if (animate === false) map.jumpTo(opts); else map.flyTo(Object.assign(opts, { duration: 1500, essential: true }));
-      return;
-    }
     const v = fitView(EU_BOUNDS, euPad());
     if (animate === false) map.jumpTo({ center: v.center, zoom: v.zoom, pitch: 0, bearing: 0 });
-    else map.flyTo({ center: v.center, zoom: v.zoom, pitch: 0, bearing: 0, duration: 1600, essential: true });
-  }
-  const REGIONS = {
-    world: { center: [8, 28], zoom: 1.75 },
-    europe: { center: [10, 48], zoom: 3.8 },
-    americas: { center: [-98, 36], zoom: 2.8 },
-    asia: { center: [102, 22], zoom: 3.0 },
-  };
-  function flyToRegion(name) {
-    if (!map || !REGIONS[name]) return;
-    if (state.level !== 'europe') U.set({ level: 'europe', selAsset: null }, { recompute: false });
-    map.flyTo(Object.assign({}, REGIONS[name], { pitch: 0, bearing: 0, duration: 1400, essential: true }));
+    else map.flyTo({ center: v.center, zoom: v.zoom, pitch: 0, bearing: 0, duration: 1500, essential: true });
   }
   function flyToCell(i) {
     if (!map) return;
     const C = D.cells;
-    map.flyTo({ center: [C.lon[i] + STEP / 2, C.lat[i] + STEP / 2], zoom: Math.max(map.getZoom(), 5.0), duration: 1100, essential: true });
+    map.flyTo({ center: [C.lon[i] + STEP / 2, C.lat[i] + STEP / 2], zoom: Math.max(map.getZoom(), 5.4), duration: 950, essential: true });
   }
   function flyToAsset(id) {
     if (!map) return;
     const a = M.ASSET[id], [lat, lon] = M.midpoint(a);
-    map.easeTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 11.2), duration: 800 });
+    map.easeTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 12.2), duration: 750 });
   }
   function set3d(on, silent) {
     if (on && usingOffline) {
-      U.toast('3D terrain tiles require online tiles — using flat offline map');
+      U.toast('3D terrain requires online tiles — using bundled 1:50m Europe map offline');
       state.is3d = false;
       return;
     }
@@ -665,7 +697,7 @@
   function resize() { if (map) map.resize(); }
 
   LST.map = {
-    init, refresh, goPilot, goEurope, flyToRegion, flyToCell, flyToAsset, set3d, resize,
-    RAMP, STOPS, IS_GLOBAL, isOffline: () => usingOffline, get: () => map, isReady: () => ready,
+    init, refresh, goPilot, goEurope, flyToCell, flyToAsset, set3d, resize,
+    RAMP, STOPS, IS_GLOBAL: false, isOffline: () => usingOffline, get: () => map, isReady: () => ready,
   };
 })();

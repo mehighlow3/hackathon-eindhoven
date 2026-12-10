@@ -1,6 +1,6 @@
-/* Live map page: streamlined 3-mode sidebar (Live | History | What-If + Blackout),
- * hero 7-day forecast graph, dynamic color-filling horizontal gauges, and
- * quantitative History (Observed vs Predicted) evaluation cards.
+/* Live map page: lean 2-mode sidebar (Live | History + Blackout),
+ * stacked 2-panel 7-day forecast graph (Hazard + Daily Rain), hydrological wet-soil
+ * gauge, and quantitative History (Observed vs Predicted) evaluation cards.
  */
 (function () {
   'use strict';
@@ -15,41 +15,10 @@
     return false;
   }
   const CELL_SAY = {
-    RED: 'Heavy rain or active triggers may set off landslides here. Follow civil protection advice and avoid slope roads until the all-clear.',
+    RED: 'Heavy rain or active triggers may set off landslides here. Follow local government advice and avoid slope roads until the all-clear.',
     AMBER: 'Landslides are possible here under the current conditions. Check local warnings before you travel.',
     GREEN: 'No raised landslide hazard expected under the current conditions.',
   };
-
-  function slider(o) {
-    return '<div class="ctl"><div class="ctl-top"><label for="' + o.id + '">' + o.label + '</label><output id="' + o.id + '-out"></output></div>' +
-      '<input type="range" id="' + o.id + '" min="' + o.min + '" max="' + o.max + '" step="' + o.step + '">' +
-      (o.scale ? '<div class="ctl-scale"><span>' + o.scale[0] + '</span><span>' + o.scale[1] + '</span></div>' : '') + '</div>';
-  }
-  const SLIDERS = [
-    { id: 's-peak', key: 'storm.peak', label: 'Rain at the centre', min: 40, max: 320, step: 5, out: v => v + ' mm in 72 h', scale: ['40 mm', '320 mm'] },
-    { id: 's-radius', key: 'storm.radius', label: 'Size of the storm', min: 60, max: 700, step: 10, out: v => v + ' km', scale: ['compact', 'continental'] },
-    { id: 's-scale', key: 'rainScale', label: 'Rainfall multiplier', min: 0.5, max: 2, step: 0.05, out: v => '×' + Number(v).toFixed(2) + (Number(v) === 1 ? ' · baseline' : ''), scale: ['half', 'double'] },
-    { id: 's-ant14', key: 'ant14', label: 'Prior 14-day wetness', min: 0, max: 260, step: 5, out: v => v + ' mm', scale: ['dry (0)', 'soaked (260 mm)'] },
-    { id: 's-dry', key: 'dryDays', label: 'Dry days before storm', min: 0, max: 60, step: 1, out: v => v + ' days', scale: ['0', '60 days'] },
-  ];
-  const byId = Object.fromEntries(SLIDERS.map(s => [s.id, s]));
-  const getKey = k => k.startsWith('storm.') ? state.P.storm[k.slice(6)] : state.P[k];
-
-  function extraCausesHtml() {
-    const pat = D.pattern;
-    if (!pat || !pat.extra_causes) return '';
-    return Object.entries(pat.extra_causes).map(([k, spec]) =>
-      '<label class="cause-chk"><input type="checkbox" data-cause="' + esc(k) + '"><span><b>' + esc(spec.label) + '</b><small>' + esc(spec.note) + '</small></span></label>'
-    ).join('');
-  }
-
-  function terrainOptionsHtml() {
-    const pat = D.pattern;
-    if (!pat || !pat.terrains) return '';
-    const keys = Object.keys(pat.terrains).filter(k => k !== 'default');
-    return '<option value="">As mapped in catalog</option>' +
-      keys.map(k => '<option value="' + esc(k) + '">' + esc(pat.terrains[k].label) + '</option>').join('');
-  }
 
   function forecastDaysHtml() {
     const fc = D.forecastDaily || {};
@@ -64,13 +33,7 @@
       ).join('') + '</div></div>';
   }
 
-  function whatIfBaseOptions() {
-    return '<option value="custom">Custom draggable storm (on map)</option>' +
-      D.scenarios.map(s => '<option value="' + esc(s.id) + '">Scale: ' + esc(U.SCEN[s.id].label) + '</option>').join('');
-  }
-
   function buildSim() {
-    const s = byId;
     const fScens = U.FORECAST_SCENS;
     const hScens = U.HISTORY_SCENS;
 
@@ -79,10 +42,9 @@
       '<div class="mode-tabs" id="mode-tabs" role="tablist" aria-label="Operating mode">' +
       '<button type="button" role="tab" data-mode="forecast">' + icon('rain') + '<span>Live</span></button>' +
       '<button type="button" role="tab" data-mode="history">' + icon('flag') + '<span>History</span></button>' +
-      '<button type="button" role="tab" data-mode="whatif">' + icon('sliders') + '<span>What-If</span></button>' +
       '</div></div>' +
 
-      // ---- PANE 1: LIVE FORECAST (lean, zero prose, read-only) ------------
+      // ---- PANE 1: LIVE FORECAST (lean, read-only) -------------------------
       '<div id="pane-forecast">' +
       '<div class="p-sec"><h3>Open-Meteo forecast <span class="mode-tag mb-forecast">Read-only</span></h3>' +
       '<div class="seg" id="fc-scen" style="width:100%">' +
@@ -92,7 +54,7 @@
       }).join('') + '</div>' +
       forecastDaysHtml() +
       '<button class="btn btn-sm btn-block" id="btn-pin-mode" type="button" style="margin-top:12px">' + icon('pin') + 'Inspect any coordinate (Live API)</button>' +
-      '<p class="lock-inline">' + icon('lock') + 'Live forecast locked · <button type="button" class="reset-link" data-go-mode="whatif">Stress-test in What-If →</button></p>' +
+      '<p class="lock-inline">' + icon('lock') + '<span>Live Open-Meteo feed · read-only verified forecast</span></p>' +
       '</div>' +
 
       // Blackout corridor sensor input — strictly hidden when online!
@@ -122,49 +84,16 @@
         return '<button class="opt opt-row" type="button" data-s="' + x.id + '"><span class="opt-t">' + icon(sc.icon) + esc(sc.short) + scoreTag + '</span>' +
           '<span class="opt-s">' + esc(sc.sub) + '</span></button>';
       }).join('') + '</div>' +
-      '<p class="lock-inline">' + icon('lock') + 'Recorded observations · <button type="button" class="reset-link" data-go-mode="whatif">Simulate in What-If →</button></p>' +
+      '<p class="lock-inline">' + icon('lock') + '<span>Verified historical observations · Observed vs. Predicted</span></p>' +
       '</div></div>' +
 
-      // ---- PANE 3: WHAT-IF SIMULATOR (stress-test controls) ---------------
-      '<div id="pane-whatif" hidden>' +
-      '<div class="p-sec"><div class="sim-banner"><span>' + icon('sliders') + '<b>Hypothetical simulator</b></span>' +
-      '<button class="btn btn-sm btn-ghost" id="sim-reset" type="button" title="Reset simulator">' + icon('reset') + 'Reset</button></div>' +
-      '<div class="ctl" style="margin-top:10px"><div class="ctl-top"><label for="wi-base">Weather driver</label></div>' +
-      '<select id="wi-base" style="width:100%">' + whatIfBaseOptions() + '</select></div>' +
-      '</div>' +
-      '<div class="p-sec" id="sim-custom"><h3>Custom storm</h3>' + slider(s['s-peak']) + slider(s['s-radius']) +
-      '<p class="p-note">Drag blue marker on map. <button class="reset-link" type="button" id="storm-here">Move to centre</button></p></div>' +
-      '<div class="p-sec" id="sim-scale"><h3>Rainfall &amp; climate</h3>' + slider(s['s-scale']) +
-      '<div class="ctl"><div class="ctl-top"><label>Warmer climate</label><output id="clim-out"></output></div>' +
-      '<div class="seg" id="clim-seg">' + [[0, 'Today'], [1.5, '+1.5°'], [2, '+2°'], [3, '+3°']].map(c => '<button type="button" data-c="' + c[0] + '">' + c[1] + '</button>').join('') + '</div></div></div>' +
-      '<div class="p-sec"><h3>Soil &amp; terrain <button class="reset-link" type="button" id="ground-reset">Reset</button></h3>' +
-      slider(s['s-ant14']) + slider(s['s-dry']) +
-      '<div class="ctl"><div class="ctl-top"><label for="sim-terrain">Terrain override</label></div>' +
-      '<select id="sim-terrain" style="width:100%">' + terrainOptionsHtml() + '</select></div></div>' +
-      '<div class="p-sec"><h3>Other causes <button class="reset-link" type="button" id="cause-clear">Clear</button></h3>' +
-      '<div class="cause-list" id="sim-causes">' + extraCausesHtml() + '</div></div>' +
-      '<div class="p-sec" id="sim-share"><h3>Data space</h3><label class="switch"><input type="checkbox" id="sim-shared"><span></span>Road operator inspections</label></div>' +
-      '<div class="p-sec"><p class="p-note" style="margin-top:0">Model thresholds live in <a href="#/method/me-hazard">Pattern &amp; method →</a></p></div>' +
-      '</div>';
+      // ---- DOCKED MAP LEGEND (lives cleanly inside left sidebar) ----------
+      '<div class="p-sec legend-sec" id="legend"></div>';
 
     // Mode tab switcher
     $('#mode-tabs').addEventListener('click', e => {
       const b = e.target.closest('button[data-mode]');
-      if (!b) return;
-      const m = b.dataset.mode;
-      if (m === 'whatif') {
-        U.setMode('whatif', 'custom');
-        if (state.level !== 'europe') LST.app.goEurope();
-      } else {
-        U.setMode(m);
-      }
-    });
-    $('#sim').addEventListener('click', e => {
-      const gm = e.target.closest('[data-go-mode]');
-      if (gm) {
-        U.setMode(gm.dataset.goMode, gm.dataset.goMode === 'whatif' ? 'custom' : undefined);
-        if (gm.dataset.goMode === 'whatif' && state.level !== 'europe') LST.app.goEurope();
-      }
+      if (b) U.setMode(b.dataset.mode);
     });
 
     // Live forecast window & 7-day scrubber
@@ -218,70 +147,11 @@
     });
     const bulBtn = $('#btn-bulletin');
     if (bulBtn) bulBtn.addEventListener('click', showBulletin);
-
-    // What-If controls
-    $('#wi-base').addEventListener('change', e => {
-      const sid = e.target.value;
-      U.set({ P: { mode: 'whatif', scenario: sid } });
-      if (sid === 'custom' && state.level !== 'europe') LST.app.goEurope();
-    });
-    SLIDERS.forEach(o => {
-      const el = $('#' + o.id);
-      if (!el) return;
-      el.addEventListener('input', () => {
-        const v = Number(el.value);
-        if (o.key.startsWith('storm.')) U.set({ P: { mode: 'whatif', storm: Object.assign({}, state.P.storm, { [o.key.slice(6)]: v }) } });
-        else U.set({ P: { mode: 'whatif', [o.key]: v } });
-        paintSlider(o);
-      });
-    });
-    $('#clim-seg').addEventListener('click', e => {
-      const b = e.target.closest('button[data-c]');
-      if (b) U.set({ P: { mode: 'whatif', climate: Number(b.dataset.c) } });
-    });
-    $('#ground-reset').addEventListener('click', () => U.set({ P: { dryDays: null, ant14: null, terrainOverride: '' } }));
-    $('#sim-terrain').addEventListener('change', e => U.set({ P: { mode: 'whatif', terrainOverride: e.target.value } }));
-    $('#sim-causes').addEventListener('change', () => {
-      const checked = U.$$('#sim-causes input:checked').map(i => i.dataset.cause);
-      U.set({ P: { mode: 'whatif', extraCauses: checked } });
-    });
-    $('#cause-clear').addEventListener('click', () => U.set({ P: { extraCauses: [] } }));
-    $('#sim-shared').addEventListener('change', e => U.set({ P: { shared: e.target.checked } }));
-    $('#storm-here').addEventListener('click', () => {
-      const m = LST.map.get();
-      if (!m) return;
-      const c = m.getCenter();
-      U.set({ P: { mode: 'whatif', storm: Object.assign({}, state.P.storm, { lat: c.lat, lon: c.lng }) } });
-    });
-    $('#sim-reset').addEventListener('click', () => {
-      const d = M.defaults();
-      U.set({ P: Object.assign({}, d, { mode: 'whatif', scenario: 'custom' }), showAfter: false, pinMode: false, livePoint: null });
-      U.toast('Simulator reset');
-    });
-  }
-
-  function scenarioGround(field) {
-    if (state.P.scenario === 'custom') return field === 'dry' ? 4 : 30;
-    const w = D.zoneRain[state.P.scenario];
-    return w && w[field] ? w[field][0] : (field === 'dry' ? 4 : 0);
-  }
-
-  function paintSlider(o) {
-    const el = $('#' + o.id);
-    if (!el) return;
-    let v = getKey(o.key);
-    const isNull = (o.key === 'dryDays' || o.key === 'ant14') && v === null;
-    if (isNull) v = scenarioGround(o.key === 'dryDays' ? 'dry' : 'ant14');
-    if (document.activeElement !== el) el.value = v;
-    const pct = Math.max(0, Math.min(100, (Number(el.value) - o.min) / (o.max - o.min) * 100));
-    el.style.setProperty('--fill', pct + '%');
-    const out = $('#' + o.id + '-out');
-    if (out) out.textContent = isNull ? 'base · ' + o.out(Math.round(v)) : o.out(Number(el.value));
   }
 
   function syncSim() {
     const P = state.P;
-    const mode = P.mode || 'forecast';
+    const mode = P.mode === 'history' ? 'history' : 'forecast';
     U.$$('#mode-tabs button').forEach(b => {
       const on = b.dataset.mode === mode;
       b.classList.toggle('on', on);
@@ -289,12 +159,10 @@
     });
     $('#pane-forecast').hidden = mode !== 'forecast';
     $('#pane-history').hidden = mode !== 'history';
-    $('#pane-whatif').hidden = mode !== 'whatif';
 
     // Forecast pane sync
     U.$$('#fc-scen button').forEach(b => b.classList.toggle('on', b.dataset.s === P.scenario && (P.forecastDay === null || P.forecastDay === undefined)));
     U.$$('#fc-days .fc-day').forEach(b => b.classList.toggle('on', P.forecastDay === Number(b.dataset.day)));
-    // Only show corridor mm inside scrubber buttons when on Level 2 (prevents Amazonas vs Oregon mm confusion!)
     U.$$('#fc-days .fc-day-mm').forEach(el => { el.hidden = state.level !== 'pilot'; });
     const dayOut = $('#fc-day-out');
     if (dayOut) {
@@ -307,9 +175,10 @@
     const pinBtn = $('#btn-pin-mode');
     if (pinBtn) {
       pinBtn.classList.toggle('btn-accent', state.pinMode);
-      pinBtn.innerHTML = icon('pin') + (state.pinMode
-        ? 'Click anywhere on map… (Cancel)'
-        : (state.blackout ? 'Inspect any coordinate (Cached)' : 'Inspect any coordinate (Live API)'));
+      const lbl = U.isCitizen()
+        ? (state.blackout ? 'Check my location (Cached)' : 'Check my location (Live)')
+        : (state.blackout ? 'Inspect any coordinate (Cached)' : 'Inspect any coordinate (Live API)');
+      pinBtn.innerHTML = icon('pin') + (state.pinMode ? 'Click anywhere on map… (Cancel)' : lbl);
     }
 
     const boSec = $('#sim-blackout');
@@ -330,22 +199,6 @@
 
     // History pane sync
     U.$$('#hi-scen .opt').forEach(b => b.classList.toggle('on', b.dataset.s === P.scenario));
-
-    // What-If pane sync
-    const wiBase = $('#wi-base');
-    if (wiBase) wiBase.value = P.scenario;
-    $('#sim-custom').hidden = P.scenario !== 'custom';
-    $('#sim-scale').hidden = P.scenario === 'custom';
-    SLIDERS.forEach(paintSlider);
-    U.$$('#clim-seg button').forEach(b => b.classList.toggle('on', Number(b.dataset.c) === P.climate));
-    $('#clim-out').textContent = P.climate ? '+' + Math.round(M.CLIMATE_PER_DEGREE * P.climate * 100) + ' % rain' : 'today';
-    $('#ground-reset').hidden = P.dryDays === null && P.ant14 === null && !P.terrainOverride;
-    $('#sim-terrain').value = P.terrainOverride || '';
-    const ec = P.extraCauses || [];
-    U.$$('#sim-causes input[data-cause]').forEach(cb => { cb.checked = ec.indexOf(cb.dataset.cause) >= 0; });
-    $('#cause-clear').hidden = !ec.length;
-    $('#sim-shared').checked = P.shared;
-    $('#sim-share').hidden = U.isCitizen() || !D.inspections.length;
   }
 
   // ---- map tools, level, crumbs -------------------------------------------
@@ -354,16 +207,26 @@
       '<div class="seg" id="basemap-seg" role="radiogroup" aria-label="Base map">' +
       [['light', 'map', 'Map'], ['terrain', 'terrain', 'Terrain'], ['satellite', 'satellite', 'Satellite']]
         .map(b => '<button type="button" role="radio" data-b="' + b[0] + '" title="' + b[2] + '">' + icon(b[1]) + '<span>' + b[2] + '</span></button>').join('') + '</div>' +
-      '<span class="offline-map-pill" id="offline-map-pill" hidden>' + icon('wifiOff') + 'Offline map</span>' +
-      '<button class="tool-btn" type="button" id="btn-3d" title="Tilt in 3D">' + icon('cube') + '3D</button>' +
+      '<span class="offline-map-pill is-blackout" id="offline-map-pill" hidden>' + icon('wifiOff') + 'Offline Europe</span>' +
+      '<button class="tool-btn" type="button" id="btn-3d" title="Tilt Europe / corridor in 3D">' + icon('cube') + '3D</button>' +
+      '<button class="tool-btn" type="button" id="btn-fit" title="Reset view" aria-label="Reset view">' + icon('reset') + '</button>' +
       '<button class="tool-btn tool-ins" type="button" id="btn-ins">' + icon('alert') + 'Results</button>';
     $('#basemap-seg').addEventListener('click', e => {
       const b = e.target.closest('button[data-b]');
       if (b) U.set({ basemap: b.dataset.b }, { recompute: false });
     });
     $('#btn-3d').addEventListener('click', () => {
-      if (state.level !== 'pilot') { LST.app.goPilot(); setTimeout(() => LST.map.set3d(true), 2100); return; }
+      if (state.level !== 'pilot') {
+        // Allow 3D terrain tilt directly on Europe or zoom into Modigliana corridor!
+        LST.map.set3d(!state.is3d);
+        syncTools();
+        return;
+      }
       LST.map.set3d(!state.is3d);
+      syncTools();
+    });
+    $('#btn-fit').addEventListener('click', () => {
+      if (state.level === 'pilot') LST.map.goPilot(); else LST.map.goEurope();
       syncTools();
     });
     $('#btn-ins').addEventListener('click', () => document.body.classList.toggle('ins-open'));
@@ -381,13 +244,14 @@
     $('#insights').classList.toggle('mob-on', t === 'insights');
   }
   function syncTools() {
-    const bmSeg = $('#basemap-seg'), offPill = $('#offline-map-pill');
+    const bmSeg = $('#basemap-seg'), offPill = $('#offline-map-pill'), b3 = $('#btn-3d');
     if (bmSeg) bmSeg.hidden = !!state.blackout;
     if (offPill) offPill.hidden = !state.blackout;
     U.$$('#basemap-seg button').forEach(b => { const on = b.dataset.b === state.basemap; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
-    const b3 = $('#btn-3d');
-    b3.classList.toggle('on', state.is3d && state.level === 'pilot');
-    b3.hidden = !!state.blackout;
+    if (b3) {
+      b3.classList.toggle('on', !!state.is3d);
+      b3.hidden = !!state.blackout;
+    }
     U.$$('#level-seg button').forEach(b => { const on = b.dataset.level === state.level; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     const C = D.cells;
     const cr = $('#crumbs');
@@ -413,7 +277,8 @@
     };
   }
 
-  // ---- legend -------------------------------------------------------------
+  // ---- docked map layer legend (left sidebar) -----------------------------
+  function plural(n, one, many) { return n === 1 ? one : many; }
   function ramp(key, ticks, marks) {
     const stops = LST.map.STOPS[key], cols = LST.map.RAMP[key];
     const lo = stops[0], hi = stops[stops.length - 1];
@@ -424,58 +289,61 @@
       '<div class="lg-ticks">' + ticks.map(t => '<span style="left:' + pos(t[0]).toFixed(1) + '%">' + t[1] + '</span>').join('') + '</div>';
   }
   function legendHead(id, modes, cur, label) {
-    return '<div class="lg-head"><div class="seg" id="' + id + '" role="radiogroup" aria-label="' + label + '">' +
-      modes.map(m => '<button type="button" role="radio" aria-checked="' + (cur === m[0]) + '" data-m="' + m[0] + '"' + (cur === m[0] ? ' class="on"' : '') + '>' + m[1] + '</button>').join('') + '</div>' +
-      '<button class="icon-btn lg-toggle" type="button" aria-label="Show or hide the legend">' + icon('chevronDown') + '</button></div>';
+    return '<h3>Map layer</h3><div class="lg-head"><div class="seg" id="' + id + '" role="radiogroup" aria-label="' + label + '">' +
+      modes.map(m => '<button type="button" role="radio" aria-checked="' + (cur === m[0]) + '" data-m="' + m[0] + '"' + (cur === m[0] ? ' class="on"' : '') + '>' + m[1] + '</button>').join('') + '</div></div>';
   }
-  function classGrid(n, unit) {
-    return '<div class="lg-cls">' + ['RED', 'AMBER', 'GREEN'].map(c => '<div>' + U.badge(c, { small: true }) + '<span>' + fmt.int(n[c]) + (unit ? ' ' + unit : '') + '</span></div>').join('') + '</div>';
+  function classGrid(n, one, many) {
+    return '<div class="lg-cls">' + ['RED', 'AMBER', 'GREEN'].map(c => '<div>' + U.badge(c, { small: true }) + '<span>' + fmt.int(n[c]) + (one ? ' ' + plural(n[c], one, many || (one + 's')) : '') + '</span></div>').join('') + '</div>';
   }
   const HOT_DOTS = '<div class="lg-sym"><span><span class="sym-dot" style="background:' + U.CLS.RED.color + '"></span>Act now</span><span><span class="sym-dot" style="background:' + U.CLS.AMBER.color + '"></span>Inspect</span></div>';
 
   function renderLegend() {
     const P = state.P;
+    const lg = $('#legend');
+    if (!lg) return;
     let h = '';
     if (state.level === 'europe') {
       const e = R.europe;
-      h += legendHead('lg-mode', [['class', 'Level'], ['hazard', 'Hazard'], ['rain', 'Rain'], ['ground', 'Ground'], ['people', 'People']], state.colorBy, 'Colour cells by') + '<div class="lg-body">';
-      if (state.colorBy === 'class') {
-        h += classGrid({ RED: e.red, AMBER: e.amber, GREEN: M.NC - e.red - e.amber }, 'cells');
-      } else if (state.colorBy === 'hazard') {
-        h += ramp('hazard', [[0, '0'], [0.25, '0.25'], [0.5, '0.5'], [0.75, '0.75'], [1, '1']], [[P.amberHazard, 'Inspect'], [P.redHazard, 'Act now']]) + HOT_DOTS;
-      } else if (state.colorBy === 'rain') {
-        h += ramp('rain', [[0, '0'], [60, '60'], [120, '120'], [220, '220'], [300, '300 mm']], [[P.rainThreshold, 'Full trigger']]) + HOT_DOTS;
-      } else if (state.colorBy === 'ground') {
-        h += ramp('ground', [[1, '1'], [3, '3'], [5, '5 prone']]) + HOT_DOTS;
+      if (U.isCitizen()) {
+        if (state.colorBy !== 'class') state.colorBy = 'class';
+        h += '<h3>Alert levels</h3><div class="lg-body" style="margin-top:6px">' +
+          classGrid({ RED: e.red, AMBER: e.amber, GREEN: M.NC - e.red - e.amber }, 'area', 'areas') + '</div>';
       } else {
-        h += ramp('people', [[3, '1k'], [4, '10k'], [5, '100k'], [6, '1M'], [7, '10M']]) + HOT_DOTS;
+        h += legendHead('lg-mode', [['class', 'Level'], ['hazard', 'Hazard'], ['rain', 'Rain'], ['ground', 'Ground'], ['people', 'People']], state.colorBy, 'Colour cells by') + '<div class="lg-body">';
+        if (state.colorBy === 'class') {
+          h += classGrid({ RED: e.red, AMBER: e.amber, GREEN: M.NC - e.red - e.amber }, 'cell', 'cells');
+        } else if (state.colorBy === 'hazard') {
+          h += ramp('hazard', [[0, '0'], [0.25, '0.25'], [0.5, '0.5'], [0.75, '0.75'], [1, '1']], [[P.amberHazard, 'Inspect'], [P.redHazard, 'Act now']]) + HOT_DOTS;
+        } else if (state.colorBy === 'rain') {
+          h += ramp('rain', [[0, '0'], [60, '60'], [120, '120'], [220, '220'], [300, '300 mm']], [[P.rainThreshold, 'Full trigger']]) + HOT_DOTS;
+        } else if (state.colorBy === 'ground') {
+          h += ramp('ground', [[1, '1'], [3, '3'], [5, '5 prone']]) + HOT_DOTS;
+        } else {
+          h += ramp('people', [[3, '1k'], [4, '10k'], [5, '100k'], [6, '1M'], [7, '10M']]) + HOT_DOTS;
+        }
+        h += '</div>';
       }
-      h += '</div>';
     } else {
-      const t = R.triage, cnt = c => t.filter(r => U.shownClass(r.id) === c).length;
-      const hasMove = (D.compartments || []).length > 0;
-      const modes = [['hazard', 'Hazard'], ['rain', 'Rain'], ['ground', 'Ground']].concat(hasMove ? [['move', 'Movement']] : []);
-      h += legendHead('lg-zmode', modes, state.zoneColorBy, 'Colour slope zones by') + '<div class="lg-body">';
-      if (state.zoneColorBy === 'hazard' || state.zoneColorBy === 'move') h += ramp('hazard', [[0, '0'], [0.5, '0.5'], [1, '1']], [[P.amberHazard, 'Inspect'], [P.redHazard, 'Act now']]);
-      else if (state.zoneColorBy === 'rain') h += ramp('rain', [[0, '0'], [120, '120'], [300, '300 mm']], [[P.rainThreshold, 'Full trigger']]);
-      else h += ramp('ground', [[1, '1'], [3, '3'], [5, '5 prone']]);
-      h += '<div style="margin-top:8px">' + classGrid({ RED: cnt('RED'), AMBER: cnt('AMBER'), GREEN: cnt('GREEN') }) + '</div>';
-      h += '<div class="lg-sym"><span><span class="sym-line"></span>road</span>' + (D.assets.some(a => a.type === 'railway_segment') ? '<span><span class="sym-line sym-rail"></span>rail</span>' : '') +
-        '<span><span class="sym-dot"></span>place</span>' + (D.landslides.length ? '<span><span class="sym-tri"></span>past slide</span>' : '') +
-        (D.boreholes.length ? '<span><span class="sym-sq"></span>borehole</span>' : '') + (hasMove ? '<span><span class="sym-comp"></span>moving</span>' : '') + '</div></div>';
+      const t = R.triage.filter(r => U.visibleAsset(r.asset)), cnt = c => t.filter(r => U.shownClass(r.id) === c).length;
+      if (U.isCitizen()) {
+        h += '<h3>Local safety levels</h3><div class="lg-body" style="margin-top:6px">' +
+          classGrid({ RED: cnt('RED'), AMBER: cnt('AMBER'), GREEN: cnt('GREEN') }, 'place', 'places') + '</div>';
+      } else {
+        const hasMove = (D.compartments || []).length > 0;
+        const modes = [['hazard', 'Hazard'], ['rain', 'Rain'], ['ground', 'Ground']].concat(hasMove ? [['move', 'Movement']] : []);
+        h += legendHead('lg-zmode', modes, state.zoneColorBy, 'Colour slope zones by') + '<div class="lg-body">';
+        if (state.zoneColorBy === 'hazard' || state.zoneColorBy === 'move') h += ramp('hazard', [[0, '0'], [0.5, '0.5'], [1, '1']], [[P.amberHazard, 'Inspect'], [P.redHazard, 'Act now']]);
+        else if (state.zoneColorBy === 'rain') h += ramp('rain', [[0, '0'], [120, '120'], [300, '300 mm']], [[P.rainThreshold, 'Full trigger']]);
+        else h += ramp('ground', [[1, '1'], [3, '3'], [5, '5 prone']]);
+        h += '<div style="margin-top:10px">' + classGrid({ RED: cnt('RED'), AMBER: cnt('AMBER'), GREEN: cnt('GREEN') }, 'asset', 'assets') + '</div>';
+        h += '<div class="lg-sym"><span><span class="sym-line"></span>road</span>' + (D.assets.some(a => a.type === 'railway_segment') ? '<span><span class="sym-line sym-rail"></span>rail</span>' : '') +
+          '<span><span class="sym-dot"></span>place</span>' + (D.landslides.length ? '<span><span class="sym-tri"></span>past slide</span>' : '') +
+          (D.boreholes.length ? '<span><span class="sym-sq"></span>borehole</span>' : '') + (hasMove ? '<span><span class="sym-comp"></span>moving</span>' : '') + '</div></div>';
+      }
     }
-    const lg = $('#legend');
-    if (!lg.dataset.ready) {
-      lg.dataset.ready = '1';
-      if (window.matchMedia('(max-width: 860px)').matches) lg.classList.add('collapsed');
-    }
-    const collapsed = lg.classList.contains('collapsed');
     lg.innerHTML = h;
-    lg.classList.toggle('collapsed', collapsed);
-    const tg = lg.querySelector('.lg-toggle');
-    tg.setAttribute('aria-expanded', String(!collapsed));
-    tg.onclick = () => { const c = lg.classList.toggle('collapsed'); tg.setAttribute('aria-expanded', String(!c)); };
-    ($('#lg-mode') || $('#lg-zmode')).onclick = e => {
+    const ctrl = $('#lg-mode') || $('#lg-zmode');
+    if (ctrl) ctrl.onclick = e => {
       const b = e.target.closest('button[data-m]');
       if (!b) return;
       if (state.level === 'europe') U.set({ colorBy: b.dataset.m }, { recompute: false });
@@ -490,6 +358,13 @@
     if (ratio >= 0.25) return '#2563eb';
     return '#0aac23';
   }
+  function soilColor(ant14) {
+    // Hydrological blues/indigos — never red, since wet soil amplifies incoming rain rather than firing Act now alone
+    if (ant14 >= 180) return '#3730a3';
+    if (ant14 >= 110) return '#1d4ed8';
+    if (ant14 >= 50) return '#2563eb';
+    return '#38bdf8';
+  }
   function gaugeRow(label, valueText, pct, color, ticks) {
     const w = Math.max(3, Math.min(100, Math.round(pct)));
     const tickHtml = (ticks || []).map(t => '<span class="gbar-tick" style="left:' + Math.min(99, Math.max(1, t)).toFixed(0) + '%"></span>').join('');
@@ -497,7 +372,7 @@
       '<div class="gbar-track"><i style="width:' + w + '%;background:' + color + '"></i>' + tickHtml + '</div></div>';
   }
 
-  // ---- streamlined visual prediction panel (NO long prose; hero chart + dynamic colour gauges) ----
+  // ---- streamlined visual prediction panel (stacked 2-panel chart + dynamic colour gauges) ----
   const SPLIT_COLS = ['#12355b', '#2563eb', '#0d9488', '#94a3b8'];
   function predictionBlock(pred, dailyPreds, ctx) {
     if (!pred) return '';
@@ -512,7 +387,7 @@
 
     let h = '<div class="pred-box">';
 
-    // 1. HERO: Large, clear 7-day forecast graph right at the top!
+    // 1. HERO: Large, clear 2-panel stacked 7-day forecast graph (Hazard top, Rain bottom)
     if (dailyPreds && dailyPreds.length) {
       const peak = dailyPreds.reduce((m, d) => (d.hazard > m.hazard || (d.hazard === m.hazard && d.rain_72h_mm > m.rain_72h_mm) ? d : m), dailyPreds[0]);
       const peakH7 = Math.max(0, ...dailyPreds.map(d => d.peak_mm_h || 0));
@@ -523,21 +398,24 @@
         LST.charts.forecastSparkline(dailyPreds, { P }) + '</div>';
     }
 
-    // 2. Dynamic colour-filling horizontal gauge bars (rain rate, soil wetness, hazard, relative risk)
+    // 2. Dynamic colour-filling horizontal gauge bars (rain rate, hydrological soil wetness, hazard, relative risk)
     const rainRatio = peakH > 0 ? Math.max(peakH / 16, rain72 / thr) : (rain72 / thr);
     const rainLabel = peakH > 0 ? 'Peak rainfall intensity' : 'Rainfall intensity (72 h)';
     const avgRate = rain72 / 72;
     const rainVal = peakH > 0
       ? (peakH.toFixed(1) + ' mm/h · ' + Math.round(rain72) + ' mm/72 h')
       : (Math.round(rain72) + ' mm · ' + avgRate.toFixed(1) + ' mm/h avg');
-    const antRatio = ant14 / 200;
+    const antRatio = ant14 / 240;
+    const satAmp = pred.sat_amp || 1.0;
+    const soilVal = Math.round(ant14) + ' mm' + (satAmp > 1.02 ? (' (×' + satAmp.toFixed(2) + ' rain amp)') : ' (dry/normal)');
     const rrRatio = Math.max(0, Math.min(1, Math.log10(Math.max(1, pred.relative_risk)) / Math.log10(40)));
     const hzCol = hz >= P.redHazard ? '#dc3c3d' : hz >= P.amberHazard ? '#f59e0b' : '#0aac23';
+    const hzLbl = hz >= P.redHazard ? 'Act now' : hz >= P.amberHazard ? 'Inspect' : 'Monitor';
 
     h += '<div class="g-bars">';
     h += gaugeRow(rainLabel, rainVal, rainRatio * 100, severityColor(rainRatio), [Math.min(95, (medThr / thr) * 100)]);
-    h += gaugeRow('14-day soil saturation', Math.round(ant14) + ' mm', antRatio * 100, severityColor(antRatio), [66]);
-    h += gaugeRow('Predicted slope hazard', hz.toFixed(2) + ' / 1.00', hz * 100, hzCol, [P.amberHazard * 100, P.redHazard * 100]);
+    h += gaugeRow('14-day soil moisture', soilVal, antRatio * 100, soilColor(ant14), [55]);
+    h += gaugeRow('Predicted slope hazard', hz.toFixed(2) + ' · ' + hzLbl, hz * 100, hzCol, [P.amberHazard * 100, P.redHazard * 100]);
     h += gaugeRow('Rate vs baseline day', pred.relative_risk.toFixed(1) + '× baseline', rrRatio * 100, severityColor(rrRatio));
     h += '</div>';
 
@@ -631,10 +509,10 @@
     wrap.className = 'bulletin-modal';
     wrap.setAttribute('role', 'dialog');
     wrap.setAttribute('aria-modal', 'true');
-    wrap.setAttribute('aria-label', 'Offline Radio and SMS Civil-Protection Bulletin');
+    wrap.setAttribute('aria-label', 'Offline Radio and SMS Local Government Bulletin');
     wrap.innerHTML =
       '<div class="bulletin-card">' +
-      '<div class="bulletin-head"><div><h3>' + icon('radio') + ' Offline Civil-Protection Bulletin</h3><p>Plain-text readout for VHF/FM radio, SMS gateway, or printed municipal noticeboard — generated 100% locally.</p></div>' +
+      '<div class="bulletin-head"><div><h3>' + icon('radio') + ' grip · Offline Local Government Bulletin</h3><p>Plain-text readout for VHF/FM radio, SMS gateway, or printed municipal noticeboard — generated 100% locally.</p></div>' +
       '<button type="button" class="icon-btn" id="bul-close" aria-label="Close">' + icon('close') + '</button></div>' +
       '<pre class="bulletin-pre" id="bul-pre">' + esc(text) + '</pre>' +
       '<div class="bulletin-acts">' +
@@ -657,41 +535,22 @@
       const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'landslide-triage-bulletin-' + ((D.case && D.case.id) || 'global') + '.txt';
+      a.download = 'grip-bulletin-' + ((D.case && D.case.id) || 'europe') + '.txt';
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       U.toast('Downloaded offline bulletin .txt');
     });
   }
 
-  // ---- History Mode: Observed vs Predicted Quantitative Evaluation Card ---
-  function evaluationBox() {
+  // ---- History Mode: compact match-rate indicator for top-right of panel --
+  function evalBadge() {
     if (state.P.mode !== 'history' || U.isCitizen()) return '';
     const sc = U.SCEN[state.P.scenario];
-    if (!sc) return '';
-    const ev = sc.eval;
-    if (!ev) {
-      if (!sc.declared) return '';
-      return '<div class="p-sec"><div class="happened">' + icon('flag') + '<div><b>What happened' + (sc.date ? ', ' + fmt.date(sc.date) : '') + '</b><p>' + esc(sc.declared) + '</p></div></div></div>';
-    }
-    const score = ev.score !== null && ev.score !== undefined ? ev.score : 100;
-    const scoreCol = score >= 90 ? '#0b6a1c' : score >= 75 ? '#7a4d00' : '#a3191b';
-    let h = '<div class="p-sec"><div class="eval-card">' +
-      '<div class="eval-head"><span>' + icon('check') + 'Observed vs. Model Evaluation</span><b class="eval-score" style="color:' + scoreCol + '">' + score + '% match</b></div>' +
-      '<div class="eval-cols">' +
-      '<div class="eval-col"><span>Actual event' + (sc.date ? ' · ' + fmt.shortDate(sc.date) : '') + '</span><p>' + esc(ev.observed) + '</p></div>' +
-      '<div class="eval-col eval-pred"><span>Our model predicted</span><p>' + esc(ev.predicted) + '</p></div>' +
-      '</div>';
-    if (ev.bars && ev.bars.length) {
-      h += '<div class="eval-bars">' + ev.bars.map(([lbl, pct, valTxt]) => {
-        const isLowerBetter = /false/i.test(lbl);
-        const col = isLowerBetter ? (pct <= 10 ? '#0aac23' : '#dc3c3d') : (pct >= 90 ? '#0aac23' : pct >= 70 ? '#f59e0b' : '#dc3c3d');
-        const fillW = isLowerBetter ? Math.max(4, pct) : Math.max(4, pct);
-        return gaugeRow(lbl, valTxt, fillW, col);
-      }).join('') + '</div>';
-    }
-    h += '</div></div>';
-    return h;
+    if (!sc || !sc.eval || sc.eval.score === null || sc.eval.score === undefined) return '';
+    const score = sc.eval.score;
+    const cls = score >= 90 ? 'ev-hi' : score >= 75 ? 'ev-mid' : 'ev-lo';
+    const tip = (sc.eval.label || (score + '% model match')) + (sc.eval.observed ? (' — ' + sc.eval.observed) : '');
+    return '<span class="eval-top-pill ' + cls + '" title="' + esc(tip) + '">' + icon('check') + score + '%</span>';
   }
 
   // ---- insights: Level 1 (Global / Regional) ------------------------------
@@ -730,19 +589,68 @@
     return h + '</div>';
   }
 
+  // ---- Role-tailored action banner (clear colour + suggestions per role) --
+  function roleBanner() {
+    const rm = U.roleMeta();
+    const isPilot = state.level === 'pilot';
+    const transport = R.triage.filter(r => r.asset.type === 'road_segment' || r.asset.type === 'bridge' || r.asset.type === 'railway_segment');
+    const trRed = transport.filter(r => U.shownClass(r.id) === 'RED').length;
+    const trAmb = transport.filter(r => U.shownClass(r.id) === 'AMBER').length;
+    let summary = '', tips = [], acts = '';
+
+    if (state.role === 'road_operator') {
+      summary = trRed
+        ? (trRed + ' transport ' + plural(trRed, 'link needs', 'links need') + ' immediate closure & diversion in ' + U.NAMES.pilot + '.')
+        : (trAmb ? (trAmb + ' road/bridge ' + plural(trAmb, 'corridor needs', 'corridors need') + ' culvert inspection within 48 h.') : ('All ' + transport.length + ' monitored roads & bridges in ' + U.NAMES.pilot + ' are open (routine check).'));
+      tips = [
+        'Full engineering scores shown for roads, bridges & railways (settlements: level only)',
+        'Guardrail G2 restricts closures to roads/rail; G3 pauses slope works during >=120 mm storms',
+      ];
+      acts = '<a class="rb-btn" href="#/assets">' + icon('road') + 'Roads &amp; closures →</a>' +
+        (!isPilot ? '<button type="button" class="rb-btn" data-go-pilot>' + icon('mountain') + 'Open ' + esc(U.NAMES.pilot) + '</button>' : '');
+    } else if (state.role === 'citizen') {
+      const redCount = isPilot ? R.pilot.red : R.europe.red;
+      const ambCount = isPilot ? R.pilot.amber : R.europe.amber;
+      summary = redCount
+        ? ('Elevated alert in ' + redCount + ' ' + plural(redCount, 'area', 'areas') + '. Avoid steep hill roads marked Level 3 (Act now) and follow local authorities.')
+        : (ambCount ? ('Advisory in ' + ambCount + ' ' + plural(ambCount, 'area', 'areas') + '. Check road status before mountain travel.') : 'No elevated landslide warnings right now — normal monitoring.');
+      tips = [
+        'Click any coloured area or use "Check my location" on the left for plain-language advice',
+        'In an emergency, follow local government radio & SMS instructions',
+      ];
+      acts = '<a class="rb-btn" href="#/assets">' + icon('alert') + 'Local safety alerts →</a>' +
+        (!isPilot ? '<button type="button" class="rb-btn" data-go-pilot>' + icon('home') + 'Check ' + esc(U.NAMES.pilot) + '</button>' : '');
+    } else {
+      summary = isPilot
+        ? (R.pilot.red + ' ' + plural(R.pilot.red, 'asset', 'assets') + ' at Act now · ' + R.pilot.amber + ' Inspect · all 5 guardrails (G1–G5) & ODRL data space active.')
+        : (R.europe.red + ' Act-now & ' + R.europe.amber + ' Inspect ' + plural(R.europe.red + R.europe.amber, 'corridor', 'corridors') + ' across Europe · click any cell to inspect 7-day forecast.');
+      tips = [
+        'Full access to hazard/risk scores, 7-day trajectories, G1–G5 guardrails & RDF evidence',
+      ];
+      acts = '<a class="rb-btn" href="#/assets">' + icon('list') + 'Triage &amp; guardrails →</a>' +
+        '<button type="button" class="rb-btn" data-open-bulletin>' + icon('fileText') + 'Radio / SMS bulletin</button>';
+    }
+
+    return '<div class="p-sec" style="padding-top:11px;padding-bottom:11px"><div class="role-banner">' +
+      '<div class="rb-head"><span class="rb-title">' + icon(rm.icon) + esc(rm.label) + '</span><span class="rb-tag">' + esc(rm.short) + '</span></div>' +
+      '<p class="rb-sum">' + esc(summary) + '</p>' +
+      '<ul class="rb-tips">' + tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
+      '<div class="rb-acts">' + acts + '</div></div></div>';
+  }
+
   function renderEurope(box) {
     const e = R.europe, sc = R.screen, C = D.cells, mb = U.modeBadge(state.P);
-    let h = '<div class="p-head"><div><h2>' + icon('globe') + esc(U.NAMES.regionLevel) + '</h2><p><span class="mode-tag ' + mb.cls + '">' + mb.tag + '</span> ' + esc(U.scenarioLine(state.P)) + '</p></div><button class="icon-btn ins-close" type="button" data-close-ins aria-label="Close">' + icon('close') + '</button></div>';
-    h += '<div class="p-sec"><div class="ins-kpis">' + kpi('red', 'Act now', e.red, 'cells') + kpi('amber', 'Inspect', e.amber, 'cells') +
+    let h = '<div class="p-head"><div><h2>' + icon('globe') + esc(U.NAMES.regionLevel) + '</h2><p><span class="mode-tag ' + mb.cls + '">' + mb.tag + '</span> ' + esc(U.scenarioLine(state.P)) + '</p></div><div class="p-head-r">' + evalBadge() + '<button class="icon-btn ins-close" type="button" data-close-ins aria-label="Close">' + icon('close') + '</button></div></div>';
+    h += roleBanner();
+    h += '<div class="p-sec"><div class="ins-kpis">' + kpi('red', 'Act now', e.red, plural(e.red, 'cell', 'cells')) + kpi('amber', 'Inspect', e.amber, plural(e.amber, 'cell', 'cells')) +
       kpi('plain', 'People', fmt.people(e.pRed), 'in act-now') + '</div></div>';
-    h += evaluationBox();
     if (state.blackout && M.hasCorridorGauge(state.P)) {
       h += '<div class="p-sec"><div class="corridor-note">' + icon('radio') + '<div><b>Local gauge on ' + esc(U.NAMES.pilot) + '</b> (' + Math.round(state.P.gaugeRain) + ' mm/72 h on <code>' + esc(D.region.pilot_cell) + '</code>). Other regions stay on cached forecast. <button type="button" class="reset-link" data-go-pilot>Open corridor →</button></div></div></div>';
     }
     if (state.livePoint) h += livePointCard();
     if (state.selCell !== null) h += '<div class="p-sec">' + cellDetail(state.selCell) + '</div>';
     const hot = R.hot.slice(0, 30);
-    h += '<div class="p-sec"><h3>Hotspots <span style="text-transform:none;letter-spacing:0;font-weight:600">' + R.hot.length + ' cells</span></h3>';
+    h += '<div class="p-sec"><h3>Hotspots <span style="text-transform:none;letter-spacing:0;font-weight:600">' + R.hot.length + ' ' + plural(R.hot.length, 'cell', 'cells') + '</span></h3>';
     if (!hot.length) {
       h += '<div class="empty">' + icon('check') + 'No hotspots under these conditions.</div>';
     } else {
@@ -799,7 +707,6 @@
       '<h3 class="dt">' + esc(a.name) + '</h3><div class="dt-sub">' + U.badge(c) + '<span class="tag">' + icon(U.assetIcon(a)) + U.TYPE[a.type].label + '</span>' +
       '<span class="tag">Risk ' + r.risk.toFixed(2) + '</span><span class="tag">Conf ' + fmt.pct(r.confidence) + '</span>' +
       (a.population ? '<span class="tag">' + icon('users') + fmt.int(a.population) + '</span>' : '') + '</div>';
-    if (state.showAfter && c !== r.cls) h += '<p class="p-note">' + icon('euro') + ' Level ' + U.CLS[r.cls].n + ' → ' + U.CLS[c].n + ' after plan.</p>';
     if (!fullAccess(a)) {
       h += '<div class="citizen-msg c-' + c.toLowerCase() + '">' + esc(M.citizenMessage(a.type, c)) + '</div>';
       return h + '</div>';
@@ -814,11 +721,12 @@
   function renderPilot(box) {
     const p = R.pilot, t = R.triage, mb = U.modeBadge(state.P);
     const shown = c => t.filter(r => U.shownClass(r.id) === c && U.visibleAsset(r.asset));
-    let h = '<div class="p-head"><div><h2>' + icon('mountain') + esc(U.NAMES.pilot) + '</h2><p><span class="mode-tag ' + mb.cls + '">' + mb.tag + '</span> ' + esc(U.scenarioLine(state.P)) + (state.showAfter ? ' · after plan' : '') + '</p></div><button class="icon-btn ins-close" type="button" data-close-ins aria-label="Close">' + icon('close') + '</button></div>';
+    let h = '<div class="p-head"><div><h2>' + icon('mountain') + esc(U.NAMES.pilot) + '</h2><p><span class="mode-tag ' + mb.cls + '">' + mb.tag + '</span> ' + esc(U.scenarioLine(state.P)) + '</p></div><div class="p-head-r">' + evalBadge() + '<button class="icon-btn ins-close" type="button" data-close-ins aria-label="Close">' + icon('close') + '</button></div></div>';
+    h += roleBanner();
     const red = shown('RED').length, amber = shown('AMBER').length;
-    h += '<div class="p-sec"><div class="ins-kpis">' + kpi('red', 'Act now', red, 'assets') + kpi('amber', 'Inspect', amber, 'assets') +
+    h += '<div class="p-sec"><div class="ins-kpis">' + kpi('red', 'Act now', red, plural(red, 'asset', 'assets')) + kpi('amber', 'Inspect', amber, plural(amber, 'asset', 'assets')) +
       kpi('plain', 'People', fmt.int(p.people), 'at level 2–3') + '</div></div>';
-    h += evaluationBox() + movementBox();
+    h += movementBox();
     if (state.livePoint) h += livePointCard();
     if (state.selAsset && R.byId[state.selAsset]) h += '<div class="p-sec">' + assetDetail(state.selAsset) + '</div>';
     h += '<div class="p-sec"><h3>Alerts</h3>';
@@ -835,16 +743,8 @@
       }).join('') + '</ul>';
     });
     h += '</div>';
-    if (!U.isCitizen()) {
-      const pl = R.plan;
-      h += '<div class="p-sec"><h3>Budget</h3><div class="teaser"><div><div class="ins-sub" style="margin:0">With ' + fmt.eur(state.budget) + ', act-now assets go</div>' +
-        '<div class="big">' + pl.red_before + icon('arrow') + pl.red_after + '</div></div><a class="btn btn-sm" style="margin-left:auto" href="#/assets/planner">' + icon('euro') + 'Planner</a></div>' +
-        '<label class="switch" style="margin-top:10px"><input type="checkbox" id="ins-after"' + (state.showAfter ? ' checked' : '') + '><span></span>Show after the plan</label></div>';
-    }
     box.innerHTML = h;
     LST.charts.bindForecastCharts(box);
-    const af = $('#ins-after');
-    if (af) af.onchange = e => U.set({ showAfter: e.target.checked }, { recompute: false });
   }
 
   function movementBox() {
@@ -891,6 +791,7 @@
         return;
       }
       if (e.target.closest('[data-go-pilot]')) LST.app.goPilot();
+      if (e.target.closest('[data-open-bulletin]')) showBulletin();
       if (e.target.closest('[data-close-ins]')) document.body.classList.remove('ins-open');
     });
   }

@@ -12,7 +12,7 @@ POLICIES = [
         "uid": "policy-inspections-safety",
         "target": "inspections",
         "assigner": "Provincial road operator",
-        "assignee": "Regional civil protection authority",
+        "assignee": "Local government",
         "action": "use",
         "constraint": {"purpose": "landslide safety triage", "until": "2027-12-31"},
         "duty": "Log every use; do not pass the raw reports to third parties",
@@ -22,7 +22,7 @@ POLICIES = [
 
 ROLES = {
     "authority": {
-        "label": "Regional civil protection authority",
+        "label": "Local government",
         "sees": "All assets, scores, evidence, and the operator's inspections when the policy is accepted",
         "types": None,
         "scores": True,
@@ -51,7 +51,7 @@ CITIZEN_MESSAGE = {
     ("road_segment", "RED"): "Road closed. Use the signed diversion.",
     ("bridge", "RED"): "Bridge closed. Use the signed diversion.",
     ("settlement", "RED"): "Leave the area now and follow the evacuation route.",
-    ("building", "RED"): "Building closed. Follow the instructions of civil protection.",
+    ("building", "RED"): "Building closed. Follow instructions from local government.",
     ("railway_segment", "RED"): "Line closed. Use the replacement bus.",
     ("road_segment", "AMBER"): "Open, but expect checks and short closures.",
     ("bridge", "AMBER"): "Open, but expect checks and short closures.",

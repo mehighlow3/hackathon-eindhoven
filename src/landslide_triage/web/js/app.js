@@ -14,13 +14,20 @@
   function parseHash() {
     const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     const [name, anchor] = h.split('/');
-    return { name: PAGES[name] ? name : 'overview', anchor: anchor || '' };
+    return { name: PAGES[name] ? name : 'map', anchor: anchor || '' };
   }
 
   function show(name, anchor) {
+    const allowed = U.roleMeta().pages;
+    if (allowed.indexOf(name) < 0) name = 'map';
     const changed = current !== name;
     current = name;
     $$('.page').forEach(s => s.classList.toggle('active', s.id === 'page-' + name));
+    const brand = $('#brand-home');
+    if (brand) {
+      brand.classList.toggle('active', name === 'map');
+      if (name === 'map') brand.setAttribute('aria-current', 'page'); else brand.removeAttribute('aria-current');
+    }
     $$('#nav a').forEach(a => {
       const on = a.dataset.page === name;
       a.classList.toggle('active', on);
@@ -29,7 +36,7 @@
     document.body.classList.toggle('on-map', name === 'map');
     document.body.classList.remove('menu-open', 'ins-open');
     $('#menu-btn').setAttribute('aria-expanded', 'false');
-    document.title = PAGES[name] + ' · ' + (D.case && D.case.short ? D.case.short + ' · ' : '') + 'Landslide Triage';
+    document.title = PAGES[name] + ' · ' + (D.case && D.case.short ? D.case.short + ' · ' : '') + 'grip';
     const page = LST.pages[name];
     if (page && page.init) page.init();
     if (page && page.render) page.render();
@@ -74,24 +81,38 @@
   }
 
   function renderHeader() {
-    const P = state.P, R = U.R;
+    const P = state.P;
     const mb = U.modeBadge(P);
-    const pill = $('#scen-pill');
-    if (pill) {
-      pill.className = 'scen-pill ' + mb.cls;
-      pill.innerHTML = '<span class="mode-tag">' + mb.tag + '</span><span>' + U.esc(U.scenarioLine(P)) + '</span>';
-    }
-    const fm = (D.meta && D.meta.forecastMeta) || {};
-    $('#nav-status').innerHTML = '<span class="mode-tag ' + mb.cls + '">' + mb.tag + '</span> <b>' + U.esc(U.scenarioLine(P)) + '</b>';
+    const rm = U.roleMeta();
+    document.body.dataset.role = state.role;
+    const ns = $('#nav-status');
+    if (ns) ns.innerHTML = '<span class="mode-tag ' + mb.cls + '">' + mb.tag + '</span> <b>' + U.esc(U.scenarioLine(P)) + '</b>';
     $('#role').value = state.role;
+    const rIc = $('#role-ic');
+    if (rIc) rIc.innerHTML = icon(rm.icon);
+    const rWrap = $('#role-wrap');
+    if (rWrap) rWrap.className = 'role-select role-' + state.role;
+
+    // Tailor header nav links & labels cleanly per active role
+    $$('#nav a[data-roles]').forEach(a => {
+      const roles = (a.dataset.roles || '').split(',');
+      a.hidden = roles.indexOf(state.role) < 0;
+      const sp = a.querySelector('span');
+      if (sp) {
+        const key = 'label' + state.role.replace(/(^|_)([a-z])/g, (_, __, c) => c.toUpperCase());
+        sp.textContent = sp.dataset[key] || sp.dataset.labelDefault || sp.textContent;
+      }
+    });
+
     const bBtn = $('#blackout-btn');
     if (bBtn) {
       bBtn.classList.toggle('on', !!state.blackout);
-      bBtn.innerHTML = icon(state.blackout ? 'wifiOff' : 'radio') + '<span>' + (state.blackout ? 'Blackout ON' : 'Offline test') + '</span>';
+      bBtn.innerHTML = icon(state.blackout ? 'wifiOff' : 'radio') + '<span>' + (state.blackout ? 'Blackout ON' : 'Offline') + '</span>';
     }
     document.body.classList.toggle('in-blackout', !!state.blackout);
     const bar = $('#blackout-bar');
     if (bar) {
+      const fm = (D.meta && D.meta.forecastMeta) || {};
       bar.hidden = !state.blackout;
       if (state.blackout) {
         const fcWin = fm.forecast_start ? (fm.forecast_start + ' → ' + (fm.forecast_end || '')) : 'cached scenarios';
@@ -121,7 +142,8 @@
   function applyCase() {
     const C = D.case || {}, N = U.NAMES;
     const fm = (D.meta && D.meta.forecastMeta) || {};
-    $('.brand-sub').textContent = (C.short || 'Global') + ' · Real Data';
+    const bSub = $('.brand-sub');
+    if (bSub) bSub.textContent = (C.short || 'Europe') + ' · Early Warning';
     const lv = $('#level-seg');
     lv.querySelector('[data-level="europe"]').innerHTML = '<span class="seg-n">1</span>' + U.esc(N.regionLevel);
     lv.querySelector('[data-level="pilot"]').innerHTML = '<span class="seg-n">2</span>' + U.esc(N.pilot);
@@ -158,7 +180,13 @@
     applyCase();
     U.load();
     U.compute();
-    $('#role').addEventListener('change', e => U.set({ role: e.target.value }, { recompute: false }));
+    $('#role').addEventListener('change', e => {
+      const nextRole = e.target.value;
+      const meta = U.roleMeta(nextRole);
+      U.set({ role: nextRole }, { recompute: false });
+      if (meta.pages.indexOf(current) < 0) location.hash = '#/map';
+      U.toast('Switched to ' + meta.label + ' — ' + meta.short);
+    });
     const bBtn = $('#blackout-btn');
     if (bBtn) bBtn.addEventListener('click', () => {
       const next = !state.blackout;
@@ -181,13 +209,6 @@
     });
     window.addEventListener('online', () => {
       if (state.blackout) U.toast('Connection detected — click "Exit blackout" whenever ready to reconnect');
-    });
-    $('#scen-pill').addEventListener('click', () => {
-      location.hash = '#/map';
-      if (window.matchMedia('(max-width: 860px)').matches) {
-        const b = document.querySelector('#mobile-tabs button[data-tab="sim"]');
-        if (b) b.click();
-      }
     });
     $('#menu-btn').addEventListener('click', () => {
       const open = !document.body.classList.contains('menu-open');

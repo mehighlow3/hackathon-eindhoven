@@ -1,4 +1,4 @@
-/* Pattern & Method page: empirical weather-terrain inference, reaction matrices, forecast sandbox, model check. */
+/* Pattern & Method page: empirical weather-terrain inference, reaction matrices, guardrails, model check. */
 (function () {
   'use strict';
   const LST = window.LST, M = LST.model, U = LST.ui, D = window.LST_DATA;
@@ -66,60 +66,6 @@
     }
   }
 
-  function buildSandbox() {
-    const box = $('#me-sandbox');
-    const pat = D.pattern;
-    if (!box || !pat) return;
-    const terrains = Object.values(pat.terrains).filter(t => t.setting !== 'default');
-    box.innerHTML =
-      '<div class="sb-grid"><div class="sb-controls">' +
-      '<div class="ctl"><div class="ctl-top"><label for="sb-terrain">Terrain setting</label></div>' +
-      '<select id="sb-terrain" style="width:100%">' + terrains.map(t => '<option value="' + esc(t.setting) + '">' + esc(t.label) + '</option>').join('') + '</select></div>' +
-      '<div class="ctl"><div class="ctl-top"><label for="sb-rain">Forecast 72 h rain</label><output id="sb-rain-out">65 mm</output></div>' +
-      '<input type="range" id="sb-rain" min="0" max="280" step="5" value="65"></div>' +
-      '<div class="ctl"><div class="ctl-top"><label for="sb-ant">Prior 14-day rain (wetness)</label><output id="sb-ant-out">90 mm</output></div>' +
-      '<input type="range" id="sb-ant" min="0" max="260" step="10" value="90"></div>' +
-      '<div class="ctl"><div class="ctl-top"><label for="sb-dry">Dry days before storm</label><output id="sb-dry-out">2 days</output></div>' +
-      '<input type="range" id="sb-dry" min="0" max="50" step="1" value="2"></div>' +
-      '<div class="sb-checks">' +
-      '<label class="switch"><input type="checkbox" id="sb-ft"><span></span>Freeze–thaw</label>' +
-      '<label class="switch"><input type="checkbox" id="sb-melt"><span></span>Snowmelt</label>' +
-      '<label class="switch"><input type="checkbox" id="sb-eq"><span></span>Earthquake</label>' +
-      '<label class="switch"><input type="checkbox" id="sb-burn"><span></span>Burn scar</label>' +
-      '<label class="switch"><input type="checkbox" id="sb-con"><span></span>Construction</label>' +
-      '<label class="switch"><input type="checkbox" id="sb-mine"><span></span>Mining</label>' +
-      '</div></div><div id="sb-out"></div></div>';
-
-    const update = () => {
-      const terrain = $('#sb-terrain').value;
-      const rain = Number($('#sb-rain').value);
-      const ant = Number($('#sb-ant').value);
-      const dry = Number($('#sb-dry').value);
-      $('#sb-rain-out').textContent = rain + ' mm';
-      $('#sb-ant-out').textContent = ant + ' mm';
-      $('#sb-dry-out').textContent = dry + ' days';
-      const extras = [];
-      if ($('#sb-eq').checked) extras.push('earthquake');
-      if ($('#sb-burn').checked) extras.push('wildfire_burn');
-      if ($('#sb-con').checked) extras.push('construction');
-      if ($('#sb-mine').checked) extras.push('mining');
-      const ft = $('#sb-ft').checked ? 2 : 0;
-      const melt = $('#sb-melt').checked ? 1 : 0;
-      const Q = Object.assign({}, state.P, { extraCauses: extras, terrainOverride: '' });
-      const pred = M.predictOutcome(terrain, rain, ant, dry, ft, melt, extras, Q, 45.0);
-      const hz = M.zoneHazard(4, rain, dry, Q, { ant14: ant, ft, melt, terrain, lat: 45.0 });
-      const rk = M.pyRound(hz * 0.8, 3);
-      const cls = M.classify(hz, rk, Q);
-      $('#sb-out').innerHTML =
-        '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">' + U.badge(cls) +
-        '<span class="muted">Susceptibility 4/5 slope · Hazard <b>' + hz.toFixed(2) + '</b> · Risk <b>' + rk.toFixed(2) + '</b></span></div>' +
-        LST.pages.map.predictionBlock(pred, null, { rain, ant14: ant, hazard: hz });
-    };
-    box.addEventListener('input', update);
-    box.addEventListener('change', update);
-    update();
-  }
-
   function factors() {
     const S = K.SOIL_FACTOR;
     const cal = (D.pattern && D.pattern.calibration) || {};
@@ -133,13 +79,6 @@
 
   function rules() {
     $('#me-rules-body').innerHTML = Object.entries(D.rules).map(([k, v]) => '<div class="rule card"><span class="tag tag-rule">' + k + '</span><div><p>' + esc(v) + '</p><small>' + esc(RULE_EXAMPLE[k] || '') + '</small></div></div>').join('');
-  }
-
-  function measures() {
-    const cat = { drainage: 'drainage', structural: 'structural', nature_based: 'nature-based', monitoring: 'monitoring', excavation: 'excavation', resettlement: 'resettlement' };
-    $('#me-measures').innerHTML = '<thead><tr><th>Measure</th><th>Fits</th><th>Kind</th><th class="num">Cost</th><th class="num">Cuts hazard by</th></tr></thead><tbody>' +
-      D.measures.map(m => '<tr><td><b>' + esc(m.name) + '</b>' + (m.category === 'excavation' ? ' <span class="tag tag-rule" title="' + esc(D.rules.G4) + '">blocked: G4</span>' : '') + '</td>' +
-        '<td>' + m.applies_to.map(t => t === 'any' ? 'any asset' : U.TYPE[t].label.toLowerCase()).join(', ') + '</td><td>' + cat[m.category] + '</td><td class="num">' + fmt.eur(m.cost_eur) + (m.cost_source ? '<br><small class="muted">' + esc(m.cost_source) + '</small>' : '') + '</td><td class="num">' + Math.round(m.hazard_reduction * 100) + ' %</td></tr>').join('') + '</tbody>';
   }
 
   const THR_SLIDERS = [
@@ -206,7 +145,7 @@
     const ok = !check.fails.length;
     $('#me-check-body').innerHTML = '<div class="card check-ok' + (ok ? '' : ' check-bad') + '"><span class="big-ic">' + icon(ok ? 'check' : 'alert') + '</span><div>' +
       '<h3>' + (ok ? 'Browser model and predictive pattern match Python exactly' : 'The browser and Python pipeline disagree') + '</h3>' +
-      '<p>' + check.passed + ' of ' + check.total + ' checks pass (' + check.ms + ' ms): every cell, every asset triage score, predicted landslide category, active cause, and budget plan at ' + K.BUDGET_STEPS.length + ' budgets.</p>' +
+      '<p>' + check.passed + ' of ' + check.total + ' checks pass (' + check.ms + ' ms): every European screening cell, every asset triage score, predicted landslide category, and active cause.</p>' +
       (ok ? '' : '<ul class="reasons" style="margin-top:8px">' + check.fails.slice(0, 6).map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>') + '</div></div>';
   }
 
@@ -221,11 +160,9 @@
     if (built) return;
     built = true;
     patternTables();
-    buildSandbox();
     buildThresholds();
     factors();
     rules();
-    measures();
     const empSeg = $('#emp-seg');
     if (empSeg) empSeg.addEventListener('click', e => {
       const b = e.target.closest('button[data-em]');
